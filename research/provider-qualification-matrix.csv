@@ -1,0 +1,12 @@
+candidate,preliminary_bucket_from_handoff,evm_execution_evidence,ledger_or_network_identity,participation_and_access_model,offer_type,current_operational_status,confidentiality_surface,primary_source_url,source_revision_or_access_date,evidence_status,scope_and_limitations,next_verification
+Rayls Sovereign,claimed private EVM chain product,,,,,,,,,UNKNOWN,Stage 1 discovery lead only; no independent verification recorded,verify architecture and no-Hub support
+ZKsync Prividium,private or permissioned Validium chain product,,,,,,,,,UNKNOWN,Stage 1 discovery lead only; no independent verification recorded,verify current offer access model and deployment evidence
+Hyperledger Besu,EVM client or software for building private networks,,,,,,,,,UNKNOWN,Stage 1 discovery lead only; not a turnkey chain classification,verify official permissioning documentation and current releases
+Avalanche L1,custom L1 framework or configuration,,,,,,,,,UNKNOWN,Stage 1 discovery lead only,verify validator access controls and confidentiality model
+Polygon CDK,custom-chain framework or toolkit,,,,,,,,,UNKNOWN,Stage 1 discovery lead only; framework is not a deployed chain,verify supported configurations and named deployments
+Oasis Sapphire,confidential EVM execution environment,,,,,,,,,UNKNOWN,Stage 1 discovery lead only; not automatically a private blockchain,verify network access and confidential execution model
+Ten Protocol,encrypted EVM L2 lead,,,,,,,,,UNKNOWN,Stage 1 discovery lead only; documentation access/status unresolved in Stage 1,verify official docs repository and current network status
+Energy Web Chain or Energy Web X,potential EVM chain; network versions must be separated,,,,,,,,,UNKNOWN,Stage 1 discovery lead only; do not assume Energy Web X is EVM-compatible,verify EVM compatibility separately for each network/version
+Kaleido,BaaS or infrastructure platform,,,,,,,,,UNKNOWN,Stage 1 discovery lead only; platform is not itself a blockchain,verify current supported clients and services
+GoQuorum or ConsenSys Quorum,historical private Ethereum client/network architecture,,,,,,,,,UNKNOWN,Stage 1 says archived; current official archive and maintenance status not freshly checked,verify official repository archive and release status
+Polygon Edge,older chain framework,,,,,,,,,UNKNOWN,Stage 1 says status uncertain; no current status verification,verify current official maintenance/discontinuation status
