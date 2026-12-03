@@ -136,3 +136,58 @@ Kaleido's product page advertises managed permissioned networks, member/governan
 - `analysis/claim-ledger-stage6-2026-12-03.csv`
 
 These are additive stage records. Stage 4, Stage 5, and the original discovery matrix are not overwritten.
+
+
+---
+
+## 7. Dated follow-up — Prividium operating layer and Rayls identifier discrepancy
+
+**Follow-up access date:** 3 December 2026  
+**Method:** read-only inspection of current vendor documentation and official source repositories. No containers were launched, no software was built, and no transaction was sent.
+
+### 7.1 Prividium is not only one ZKsync-chain configuration
+
+The current Prividium documentation describes the product as a private blockchain operating layer. It says Prividium Commander applies role-based and argument-aware policies to contract deployment, contract calls, explorers and operational tooling on either the Prividium Ledger **or a supported existing private EVM chain**.
+
+The official `matter-labs/prividium-core` source repository contains an EVM target registry with exactly two supported target types: `zksync-os` and `besu`. Its environment configuration defaults `TARGET_CHAIN_TYPE` to `zksync-os`. The local Prividium reference Compose file also explicitly sets `TARGET_CHAIN_TYPE=zksync-os` and directs the API to a local ZKsync OS sequencer.
+
+This evidence supports a two-mode product description:
+
+1. **Prividium Ledger mode:** a private ledger stack using the ZKsync OS target in the inspected local reference configuration.
+2. **Existing private EVM mode:** Prividium Core/Commander operating over a supported existing private EVM backend, with Besu explicitly listed in the Core source.
+
+Do not merge these modes into a single claim that every Prividium deployment creates its own chain. Conversely, do not reduce the full product to a mere RPC proxy: the vendor documentation describes the Prividium Ledger as part of the product.
+
+### 7.2 Besu adapter does not provide the same feature set as ZKsync OS
+
+The Core source maps ZKsync system contracts, L1 settlement, sequencer callbacks and disclosure methods to the `zksync-os` adapter. Those capabilities are set to false for the `besu` adapter. The Core source also checks for incompatible settings and rejects unsupported configuration at startup.
+
+Therefore, the existence of a Besu adapter does not establish feature parity with a Prividium Ledger deployment using ZKsync OS. The exact privacy, selective-disclosure and settlement capabilities must be attributed to the selected target chain and enabled modules.
+
+### 7.3 ZKsync OS compatibility statement
+
+Current ZKsync OS documentation says it is fully EVM equivalent, initially targeting Cancun, while listing Blake2f and KZG point-evaluation precompiles as not yet supported. This is a provider statement in Developer Preview documentation, not an independent conformance test. The local Prividium Compose stack is also explicitly a local development environment and is not deployment evidence for a named production customer.
+
+Older generic EraVM/EVM-interpreter material must not be used to infer the VM in a specific Prividium deployment. The current local reference uses ZKsync OS; for any production Prividium instance, record the configured target chain and exact runtime/image separately.
+
+### 7.4 Rayls chain identifier discrepancy — unresolved
+
+The current Rayls Sovereign architecture page lists:
+- Mainnet: `487`
+- Testnet: `2017`
+
+The inspected Axyl source at commit `580419b6394b083f55bbd32c1ae2396c4a459d65` maps:
+- Mainnet: `72957`
+- Testnet: `7295799`
+- Devnet: `503`
+- Local: `487`
+
+The Axyl source includes code and unit-test assertions for its mapping. These sources conflict. The finding is recorded as `SOURCE_DISCREPANCY`, not resolved as a documentation mistake or a network migration. No live RPC `eth_chainId` request was made as part of this follow-up.
+
+**Resolution required:** map the architecture page to a dated product release, the exact Axyl node version and the matching RPC endpoint; then compare the RPC-returned chain ID with the source mapping for that node version. Until then, do not publish either table as the definitive current production mapping.
+
+### 7.5 Stage 6 impact
+
+- **Rayls Sovereign:** EVM implementation evidence is strengthened by the current architecture document's Reth and Homestead-through-Prague description, and by inspected Reth/revm source. The chain identifier discrepancy is now an explicit open issue.
+- **ZKsync Prividium:** Gate B now has source evidence for its supported `zksync-os` and `besu` adapters; the local reference profile selects `zksync-os`. Runtime/version mapping for a named production deployment remains unknown. Classify the offer as a private-chain stack plus an operating/control layer, not as one invariant VM configuration.
+- **Deployment status:** no named customer production deployment has been independently verified in this follow-up.
