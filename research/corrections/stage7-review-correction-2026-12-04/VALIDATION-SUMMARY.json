@@ -1,0 +1,40 @@
+{
+  "package_type": "final_review_candidate_additive_correction_layer",
+  "review_date": "2026-12-04",
+  "repository": "akira01111/rayls-week1-private-evm-research",
+  "proposed_target_branch": "stage7-correction-integration-2026-12-04",
+  "base_branch": "stage6-provider-verification-2026-12-03",
+  "expected_base_head": "1e5b884a2bd707a6f6799a447e55b4861c1b828c",
+  "branch_created": false,
+  "commit_created": false,
+  "remote_mutations": 0,
+  "package_files_including_manifest_and_original_archive": 12,
+  "claim_rows": 42,
+  "claim_status_counts": {
+    "OFFICIAL_CLAIM": 28,
+    "SOURCE_OBSERVATION": 9,
+    "INFERENCE": 1,
+    "UNKNOWN": 4
+  },
+  "source_rows": 30,
+  "matrix_rows": 31,
+  "stage6_source_rows": 45,
+  "stage7_cross_references": "PASS",
+  "matrix_claim_references": "PASS",
+  "duplicate_ids": "NONE",
+  "csv_row_widths": "PASS",
+  "R07_R08_documentation_vs_source_observation_split": "PASS",
+  "auditing_exact_url_status": "UNKNOWN_ROUTE_OR_VERSION_CONFLICT_NOT_LABELLED_STALE",
+  "current_rayls_substance_source_routes": [
+    "https://docs.rayls.com/docs/private-network-roles",
+    "https://docs.rayls.com/docs/operating-a-rayls-private-network",
+    "https://docs.rayls.com/docs/enygma-privacy-and-auditing"
+  ],
+  "direct_origin_fetch": "FAILED_DNS_FROM_REVIEWER_ENVIRONMENT",
+  "raw_rpc_json": "BYTE_FOR_BYTE_UNCHANGED_FROM_USER_UPLOAD",
+  "no_new_claim_promoted_to_runtime_verified": true,
+  "original_eight_file_archive_sha256": "5beef04cd6b6cd214f1788ca9c3af8a95ff904e27fa64b0e08ab512420dafcaa",
+  "stage7_status": "OPEN_PENDING_USER_REVIEW_AND_SIGNOFF",
+  "stage8_status": "HELD",
+  "source_route_reconciliation": "ST7-R07/R08 documentation claims only; setup-script observations split into ST7-R07-SRC/ST7-R08-SRC; exact /docs/auditing route conflict remains ST7-R16 UNKNOWN"
+}
