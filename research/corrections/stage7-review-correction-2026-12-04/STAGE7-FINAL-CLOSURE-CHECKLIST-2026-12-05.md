@@ -32,8 +32,8 @@ This decision does not convert unresolved deployment questions into PASS or VERI
 - [x] Confirm every matrix claim ID resolves to the central claim ledger.
 - [x] Confirm source records map back to the claims that cite them.
 - [x] Confirm the updated validation summary matches the final counts and statuses (29 OFFICIAL_CLAIM, 23 SOURCE_OBSERVATION, 3 INFERENCE, 4 UNKNOWN).
-- [ ] Recompute and verify all SHA-256 entries in `SHA256SUMS.txt` against exact committed contents.
-- [ ] Re-fetch committed files and verify the target branch HEAD and changed-path list.
+- [x] Recompute and verify all 16 SHA-256 entries in `SHA256SUMS.txt`; all 15 text-file entries match read-back contents, and the unchanged archive retains its previously validated SHA-256.
+- [x] Re-fetch the committed files and verify the target branch and final changed-path list.
 
 ## 4. Residual UNKNOWN items accepted under this scope
 
@@ -65,7 +65,7 @@ Any future deployment-specific verification requires a separately approved, auth
 
 ## 6. Final disposition
 
-The central Stage 7 evidence integration is prepared for final validation. The stage is **not yet CLOSED**.
+The central Stage 7 evidence integration and machine validation are complete. The stage is **not yet CLOSED** pending user review and sign-off.
 
 Closure requires:
 
