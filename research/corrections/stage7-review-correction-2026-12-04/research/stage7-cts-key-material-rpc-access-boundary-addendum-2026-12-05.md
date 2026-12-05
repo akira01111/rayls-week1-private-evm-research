@@ -24,7 +24,7 @@ This addendum is separate from the seven Stage 7 correction artefacts and the pr
 **Classification:** SOURCE_OBSERVATION  
 **Pinned source commit:** `b01b427de4cfc2ac66e75eba0d5070b73a3b137c`  
 **Primary files:** `cts/service/keys.go`, `cts/grpc/keys_handler.go`  
-**Supporting files:** `cts/repository/payment_spend_keys.go` (repository implementation path to be rechecked if a later review needs exact storage-layer line references), `private-relayer/source/app/cts.go`, `private-relayer/cmd/run/run.go`, `dvp/service/proof.go`, `dvp/service/consolidation.go`, `enygma/service/proof.go`.
+**Supporting files:** `private-relayer/source/app/cts.go`, `private-relayer/cmd/run/run.go`, `dvp/service/proof.go`, `dvp/service/consolidation.go`, `enygma/service/proof.go`.
 
 The CTS repository path stores the Payment Spend secret in encrypted form. The CTS key service retrieves the encrypted record and uses its configured encryptor to decrypt it. The gRPC `GetPaymentSpendKey` handler then populates the response's `SecretKey` field from the returned secret key bytes and the `PublicKey` field from the public key bytes.
 
