@@ -66,3 +66,32 @@ The existing RPC evidence, original archive, Stage 6 source register and other s
 **Stage 7 remains OPEN pending user review and sign-off. Stage 8 remains HELD.** The `/docs/auditing` route/version discrepancy remains UNKNOWN; do not describe it as a stale source. No claim has been elevated to runtime-verified.
 
 The review is source/documentation-level only. The architecture-level Hub-validator decryption proposition is no longer `UNKNOWN`; deployment-specific key custody, process isolation, network/API ACLs, and access to governance services or decrypted data remain `UNKNOWN` in ST7-R17. No named production deployment, deployed service configuration, Polygon AltDA recovery operation, or the other provider-specific production configurations were independently tested.
+
+## Additive integration — four Stage 7 source-review addenda (5 December 2026)
+
+Following the original seven-file correction integration, the user accepted closure at **documentation/source-review scope**. The four addenda previously maintained separately are now integrated into the central Stage 7 evidence set. This is an additive extension; it does not rewrite the historical scope or validation record of the original seven-file integration.
+
+### Integrated findings
+
+- Governance Audit API audit route groups are registered without the application's `RequireAuth` middleware argument in the reviewed router source. Deployment ingress/proxy controls remain uninspected.
+- CTS gRPC uses client-certificate mTLS and TLS 1.3 in the inspected source. Per-method certificate-identity authorization is not visible in the reviewed registration/handler path; that bounded absence does not establish reachability or unauthorized access.
+- Reviewed CTS RPC responses include Payment Spend Secret Key bytes, ECDSA private signing-key material, decrypt plaintext bytes, and other cryptographic outputs. These are distinct materials and are not evidence of unauthorized retrieval.
+- On-chain `RELAYER` signing-address authorization is distinct from CTS RPC caller authorization.
+- CLI-generated Compose/NATS findings (shared writable certificate volume and `verify:false`) are limited to the inspected generator/demo configuration.
+- Governance Listener source imports the operator Rayls View ML-KEM-768 key and processes participant view-key material in the audit path. API/Flagger share the complete configuration type; conditional structural access is recorded as an inference, not proof that a populated secret is deployed to those processes.
+
+### Central evidence record extension
+
+- Added 16 claims: `ST7-API-001`, `ST7-CTS-001` through `ST7-CTS-010`, and `ST7-GOV-001` through `ST7-GOV-005`.
+- Added 11 actor/control-surface rows to the access-visibility matrix.
+- Added 8 pinned source records to the Stage 7 source register.
+- Added `STAGE7-FINAL-CLOSURE-CHECKLIST-2026-12-05.md`.
+- Updated the Stage 7 architecture review, this correction record, validation summary, and SHA-256 manifest.
+
+### Accepted closure scope and residuals
+
+Named-production-deployment verification is no longer a prerequisite for closing this documentation/source-review stage. The original provider deployment checks remain residual UNKNOWN work. In particular ST7-R16, ST7-R17, ST7-P05 and ST7-PC05 remain UNKNOWN. No claim is promoted to runtime-verified, no vulnerability or production exposure is asserted, and Stage 8 remains HELD.
+
+### Current validation disposition
+
+The final claim/source/matrix counts and checksum result are recorded in `VALIDATION-SUMMARY.json` and `SHA256SUMS.txt`. Stage 7 remains OPEN until the user reviews the completed checklist and explicitly signs off.
