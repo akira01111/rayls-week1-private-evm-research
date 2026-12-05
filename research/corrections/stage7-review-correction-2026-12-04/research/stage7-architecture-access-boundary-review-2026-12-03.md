@@ -286,3 +286,48 @@ Stage 7 may be closed when all of the following are satisfied:
 6. The user has reviewed the completed package and explicitly signed off on closing Stage 7.
 
 **Current disposition:** Stage 7 remains OPEN pending final machine validation and user sign-off. Stage 8 remains HELD.
+
+## 13. Accepted Stage 7 closure scope — documentation/source review
+
+**Scope decision:** On 5 December 2026, the user accepted closure at the documentation/source-review level rather than requiring named-production-deployment verification as a Stage 7 exit condition. This changes the closure standard; it does not change the evidence status of any unresolved proposition.
+
+The four separately recorded Stage 7 addenda have now been integrated into the central evidence records:
+
+- Governance API and CTS access-boundary review.
+- CTS deployment, signing authorization, and client access-boundary review.
+- CTS key-material and RPC-response review.
+- Governance view-key and configuration-boundary review.
+
+The central claim ledger now includes **ST7-API-001; ST7-CTS-001–ST7-CTS-010; and ST7-GOV-001–ST7-GOV-005**. The access-visibility matrix and source register include the corresponding actor/control surfaces and pinned source records. Source observations remain `SOURCE_OBSERVATION`; conditional interpretations remain `INFERENCE`. No source-only finding is promoted to runtime verification.
+
+### 13.1 Revised treatment of the original open deployment checks
+
+Under the accepted scope, the named-deployment checks listed in Section 10 for Rayls, Prividium, Polygon CDK, Avalanche L1, Besu and cross-cutting production evidence are retained as **residual UNKNOWN / future deployment-verification work**. They are no longer required to close this documentation/source-review stage. No named production deployment is claimed or implied.
+
+The same residual treatment applies to:
+
+- **ST7-R16:** the exact `/docs/auditing` route/version discrepancy remains unresolved. It is not labelled stale.
+- **ST7-R17:** named-deployment ML-KEM key custody, Governance/Hub process isolation, network/API ACLs, and access to Governance services or decrypted data remain UNKNOWN.
+- **ST7-P05:** Prividium's exact target/runtime and named deployment configuration remain UNKNOWN.
+- **ST7-PC05:** the current Polygon OP Stack private Validium/AltDA documentation is not mapped to an exact maintained release and named production deployment in this evidence set.
+
+Residual UNKNOWN means the reviewed documentation/source set does not establish the proposition. It is not a pass, a negative finding, or proof that the deployment/configuration does not exist.
+
+### 13.2 Review boundary
+
+This review includes source observations about CTS transport, RPC response material, Governance API route registration, Governance Listener key handling, shared configuration structures, and development Compose settings. It does **not** establish production internet exposure, unauthorized RPC access, compromise, production key leakage, cryptographic correctness, deployed runtime behavior, or the security posture of any named customer deployment.
+
+No live service, production environment, private key, certificate private key, customer payload, or secret value was accessed.
+
+### 13.3 Revised exit criteria
+
+Stage 7 may be closed when all of the following are satisfied:
+
+1. The four Stage 7 addenda are represented in the central claim ledger, access-visibility matrix, and source register.
+2. Every added claim has a source ID, exact pinned source revision/path, evidence class, and explicit limitation.
+3. Claim/source and matrix/claim references resolve; duplicate IDs and CSV schema errors are absent.
+4. The validation summary and SHA-256 manifest are refreshed and checked against committed file contents.
+5. The Final Closure Checklist records residual UNKNOWNs and the accepted documentation/source-review scope.
+6. The user has reviewed the completed package and explicitly signed off on closing Stage 7.
+
+**Current disposition:** Stage 7 remains OPEN pending final machine validation and user sign-off. Stage 8 remains HELD.
