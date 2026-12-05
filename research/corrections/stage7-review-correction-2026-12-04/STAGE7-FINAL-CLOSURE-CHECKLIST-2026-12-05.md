@@ -26,12 +26,12 @@ This decision does not convert unresolved deployment questions into PASS or VERI
 
 ## 3. Final validation requirements
 
-- [ ] Parse all three central CSV files and confirm consistent row widths.
-- [ ] Confirm no duplicate claim IDs or source IDs.
-- [ ] Confirm every claim source ID resolves to the Stage 7 source register.
-- [ ] Confirm every matrix claim ID resolves to the central claim ledger.
-- [ ] Confirm source records map back to the claims that cite them.
-- [ ] Confirm the updated validation summary matches the final counts and statuses.
+- [x] Parse all three central CSV files and confirm consistent row widths (59 claims / 13 columns; 43 matrix rows / 8 columns; 41 source records / 14 columns).
+- [x] Confirm no duplicate claim IDs or source IDs.
+- [x] Confirm every claim source ID resolves to the Stage 7 source register.
+- [x] Confirm every matrix claim ID resolves to the central claim ledger.
+- [x] Confirm source records map back to the claims that cite them.
+- [x] Confirm the updated validation summary matches the final counts and statuses (29 OFFICIAL_CLAIM, 23 SOURCE_OBSERVATION, 3 INFERENCE, 4 UNKNOWN).
 - [ ] Recompute and verify all SHA-256 entries in `SHA256SUMS.txt` against exact committed contents.
 - [ ] Re-fetch committed files and verify the target branch HEAD and changed-path list.
 
