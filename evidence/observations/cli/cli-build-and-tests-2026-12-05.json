@@ -1,0 +1,76 @@
+{
+  "record_id": "RAYLS-CLI-BUILD-TEST-2026-12-05",
+  "project": "Rayls Deep Answer — Week 1",
+  "research_question": "What is a private EVM blockchain, and who offers one?",
+  "observation_date": "2026-12-05",
+  "timezone": "Asia/Jakarta",
+  "date_precision": "Date known; exact terminal execution time not recorded.",
+  "evidence_class": "OBSERVED",
+  "observation_origin": "User-executed commands in GitHub Codespaces; terminal output supplied in the research conversation.",
+  "review_repository": "https://github.com/raylsnetwork/rayls-sovereign-cli",
+  "review_commit": "c356f9211b168c643d8f25d26df709af7dc4dd92",
+  "review_checkout": "detached",
+  "working_tree_before_build": {
+    "command": "git status --short",
+    "result": "No output; working tree was clean at the time of the check."
+  },
+  "binary": {
+    "build_command": "go build -o /tmp/rayls-cli-review .",
+    "path": "/tmp/rayls-cli-review",
+    "later_verification_command": "ls -lh /tmp/rayls-cli-review",
+    "reported_size": "13M",
+    "permissions_reported": "-rwxr-xrw-",
+    "result": "Build completed successfully; the binary was later confirmed to exist."
+  },
+  "cli_help": {
+    "command": "/tmp/rayls-cli-review init --help",
+    "result": "Help output displayed successfully.",
+    "relevant_flags_observed": [
+      "--full",
+      "--members",
+      "--no-blockscout",
+      "--local",
+      "--public-chain",
+      "--with-hub",
+      "--privacy-node-only",
+      "--monitoring",
+      "--no-pull"
+    ],
+    "relevant_help_observation": "The help states that only --full with pulled images can run without a public chain; --full --local defaults to the in-stack local public chain."
+  },
+  "targeted_tests": [
+    {
+      "command": "go test ./internal/docker",
+      "package": "github.com/raylsnetwork/rayls-sovereign-cli/internal/docker",
+      "output": "ok",
+      "duration": "0.058s",
+      "result": "PASS"
+    },
+    {
+      "command": "go test ./internal/envfile",
+      "package": "github.com/raylsnetwork/rayls-sovereign-cli/internal/envfile",
+      "output": "ok",
+      "duration": "0.005s",
+      "result": "PASS"
+    }
+  ],
+  "invocation_path_correction": {
+    "attempted_command": "./rayls init --full --members 2 --no-blockscout",
+    "observed_error": "bash: ./rayls: No such file or directory",
+    "cause": "The build command wrote the executable to /tmp/rayls-cli-review, not ./rayls in the current repository directory.",
+    "later_check": "ls -lh /tmp/rayls-cli-review confirmed the binary exists.",
+    "effect": "The failed path lookup did not initialize the Rayls stack."
+  },
+  "interpretation": [
+    "The pinned CLI source built successfully in the user's Codespaces environment.",
+    "The CLI init help was executable at the pinned revision.",
+    "Both selected Go test packages passed.",
+    "These outcomes do not establish that a Docker deployment works or that deployment security boundaries are enforced."
+  ],
+  "limitations": [
+    "Only internal/docker and internal/envfile were tested; go test ./... was not run.",
+    "The addendum explicitly excludes the broader stack-state test at this stage because it has Docker side effects.",
+    "No stack deployment, image pull, container creation, transaction, or production deployment inspection is recorded.",
+    "The observations are from the user's terminal output, not commands executed by the assistant."
+  ]
+}

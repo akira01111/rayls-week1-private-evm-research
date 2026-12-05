@@ -1,0 +1,117 @@
+{
+  "record_id": "RAYLS-CLI-RESOURCE-PREFLIGHT-2026-12-05",
+  "project": "Rayls Deep Answer — Week 1",
+  "observation_date": "2026-12-05",
+  "timezone": "Asia/Jakarta",
+  "date_precision": "Date known; exact terminal execution time not recorded.",
+  "evidence_class": "OBSERVED",
+  "observation_origin": "User-executed read-only commands in GitHub Codespaces; terminal output supplied in the research conversation.",
+  "cli_repository": "https://github.com/raylsnetwork/rayls-sovereign-cli",
+  "cli_commit": "c356f9211b168c643d8f25d26df709af7dc4dd92",
+  "docker": {
+    "version": "29.8.0-1",
+    "context": "default",
+    "root_directory": "/var/lib/docker",
+    "storage_driver": "overlayfs",
+    "cgroup_driver": "cgroupfs",
+    "cgroup_version": 2,
+    "cpus": 2,
+    "memory_total_bytes_reported_by_docker": 8328060928,
+    "root_filesystem": {
+      "device": "/dev/loop4",
+      "mount": "/var/lib/docker",
+      "total_bytes": 33636024320,
+      "used_bytes": 19652276224,
+      "available_bytes": 12248993792,
+      "use_percent": 62
+    },
+    "system_df": {
+      "images": {
+        "count": 0,
+        "active": 0,
+        "reported_size": "0B",
+        "reclaimable": "0B"
+      },
+      "containers": {
+        "count": 0,
+        "active": 0,
+        "reported_size": "0B",
+        "reclaimable": "0B"
+      },
+      "local_volumes": {
+        "count": 0,
+        "active": 0,
+        "reported_size": "0B",
+        "reclaimable": "0B"
+      },
+      "build_cache": {
+        "reported_size": "0B",
+        "entries": 0
+      }
+    },
+    "container_list": "Empty",
+    "image_list": "Empty",
+    "volume_list": "Empty",
+    "networks": [
+      {
+        "name": "bridge",
+        "driver": "bridge",
+        "scope": "local"
+      },
+      {
+        "name": "host",
+        "driver": "host",
+        "scope": "local"
+      },
+      {
+        "name": "none",
+        "driver": "null",
+        "scope": "local"
+      }
+    ]
+  },
+  "operating_system_memory": {
+    "mem_total_kib": 8132872,
+    "mem_available_kib": 6124648,
+    "swap_total_kib": 0,
+    "swap_free_kib": 0,
+    "interpretation": "Approximately 7.76 GiB total memory, 5.84 GiB available memory, and no swap."
+  },
+  "other_filesystems": {
+    "workspaces": {
+      "device": "/dev/loop4",
+      "total_human_report": "32G",
+      "used_human_report": "19G",
+      "available_human_report": "12G",
+      "use_percent": 62
+    },
+    "tmp": {
+      "device": "/dev/sdb1",
+      "total_human_report": "44G",
+      "used_human_report": "3.0G",
+      "available_human_report": "39G",
+      "use_percent": 7,
+      "note": "Separate filesystem from /var/lib/docker; its free capacity must not be added to Docker's available capacity."
+    }
+  },
+  "assessment": {
+    "docker_available_disk_bytes": 12248993792,
+    "docker_available_disk_gib": 11.41,
+    "memory_available_gib_approx": 5.84,
+    "swap_available": false,
+    "docker_state_clean": true,
+    "deployment_decision": "NO_GO_PENDING_REVIEW",
+    "rationale": [
+      "The target stack has multiple services and persistent data volumes.",
+      "Compressed registry manifest blob size is not equivalent to extracted Docker storage usage.",
+      "Actual extracted image footprint, database and chain-data growth, writable-layer demand, and peak stack memory have not been measured.",
+      "The addendum requires disk headroom and resource uncertainty to be resolved before deployment."
+    ]
+  },
+  "limitations": [
+    "Resource values are a point-in-time observation of the Codespaces environment.",
+    "The 39G available on /tmp is on a separate filesystem and does not establish additional Docker capacity.",
+    "No containers or images were started or pulled during these checks.",
+    "No peak-memory test or extracted-image storage measurement was performed."
+  ]
+}

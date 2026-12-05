@@ -1,0 +1,133 @@
+{
+  "record_id": "RAYLS-CLI-IMAGE-MANIFEST-2026-12-05",
+  "project": "Rayls Deep Answer — Week 1",
+  "observation_date": "2026-12-05",
+  "timezone": "Asia/Jakarta",
+  "date_precision": "Date known; exact terminal execution time not recorded.",
+  "evidence_class": "OBSERVED",
+  "observation_origin": "User-executed Python script in GitHub Codespaces; terminal output supplied in the research conversation.",
+  "method": {
+    "tool": "docker buildx imagetools inspect",
+    "operation": "Read raw registry manifests and resolve linux/amd64 platform manifest when an image index was returned.",
+    "platform_reported_by_docker": "linux/x86_64",
+    "target_platform": "linux/amd64",
+    "operation_scope": "Registry manifest inspection only; no docker pull or layer extraction was performed.",
+    "script_aggregation": "Per-image total is config descriptor size plus layer descriptor sizes. Unique-blob total deduplicates descriptors by digest across the image set."
+  },
+  "summary": {
+    "image_references": 13,
+    "unique_blob_count": 104,
+    "sum_per_image_compressed_mib": 1880.08,
+    "unique_compressed_blob_mib": 1879.84,
+    "sum_per_image_compressed_gib_approx": 1.84,
+    "unique_compressed_blob_gib_approx": 1.84,
+    "docker_filesystem_available_bytes_at_check": 12248993792,
+    "docker_filesystem_available_gib_at_check": 11.41,
+    "unique_compressed_blob_share_of_available_docker_disk_percent_approx": 16.1
+  },
+  "images": [
+    {
+      "reference": "public.ecr.aws/w0k9o1t3/rayls-demo/rayls-privacy-axyl:latest",
+      "digest": "sha256:cfa069479c2f45bb242eb907ad335716ef378a3bcae92f939a090b64a89c3f40",
+      "layers": 4,
+      "compressed_size_mib": 61.22
+    },
+    {
+      "reference": "public.ecr.aws/w0k9o1t3/rayls-demo/rayls-private-network-hub:latest",
+      "digest": "sha256:4015b53bb9b3e330c2e9e9c8e1ded05176dffa8596209c91e8c791bf8ee6db71",
+      "layers": 7,
+      "compressed_size_mib": 376.22
+    },
+    {
+      "reference": "public.ecr.aws/w0k9o1t3/rayls-demo/rayls-audit-explorer:latest",
+      "digest": "sha256:213b7ee18fd83e3fafbf720a1c6758d665167daeff339a71186402073fe98f50",
+      "layers": 11,
+      "compressed_size_mib": 76.55
+    },
+    {
+      "reference": "public.ecr.aws/w0k9o1t3/rayls-demo/rayls-governance-api:latest",
+      "digest": "sha256:69592a3f600a46ad03ae223d53e69d6e477dee6cc13bdcfb80e22534640b3504",
+      "layers": 4,
+      "compressed_size_mib": 21.72
+    },
+    {
+      "reference": "public.ecr.aws/w0k9o1t3/rayls-demo/rayls-governance-listener:latest",
+      "digest": "sha256:c6067545f2f156e28b287793f830e7ff82ea7d2d39dd6855548ebb81c93a87ac",
+      "layers": 4,
+      "compressed_size_mib": 17.62
+    },
+    {
+      "reference": "public.ecr.aws/w0k9o1t3/rayls-demo/rayls-governance-flagger:latest",
+      "digest": "sha256:28ef86271620abfa0757c0ff15553f7cb46f3baaf93cf6a07a37d3c453f85a58",
+      "layers": 4,
+      "compressed_size_mib": 12.49
+    },
+    {
+      "reference": "public.ecr.aws/w0k9o1t3/rayls-demo/rayls-proof-api:latest",
+      "digest": "sha256:08ed92f412085daeb78e23ff58aacb8609f6bd89c7b1403449771099e6b60dfe",
+      "layers": 14,
+      "compressed_size_mib": 306.33
+    },
+    {
+      "reference": "public.ecr.aws/w0k9o1t3/rayls-demo/rayls-kos:latest",
+      "digest": "sha256:5c4ea0dc28ae834ed98c20b647ff32369a24e02b7cf43863ec934e0fceef5991",
+      "layers": 3,
+      "compressed_size_mib": 26.25
+    },
+    {
+      "reference": "public.ecr.aws/w0k9o1t3/rayls-demo/rayls-relayer:latest",
+      "digest": "sha256:0521e0fac41cd0a9957750ebab92dfe41d1e06616c47f465fbe9e9c5778e1def",
+      "layers": 5,
+      "compressed_size_mib": 23.85
+    },
+    {
+      "reference": "public.ecr.aws/w0k9o1t3/rayls-demo/rayls-contracts:latest",
+      "digest": "sha256:9fddef320c933eb49ecbda125b2ed48735f1f1277ba9720f5ba15cc071005763",
+      "layers": 26,
+      "compressed_size_mib": 794.79
+    },
+    {
+      "reference": "public.ecr.aws/w0k9o1t3/rayls-demo/rayls-nats:latest",
+      "digest": "sha256:f1b693bc222958d1cb9a78c6358b15f7aa8c9a56e84f25d21b0ce2fb9841a757",
+      "layers": 5,
+      "compressed_size_mib": 10.55
+    },
+    {
+      "reference": "postgres:17.3-bookworm",
+      "digest": "sha256:e366371d957315076aa46904bbbe3b6a6c2069b5ffdb8fb39d07d25e8f995389",
+      "layers": 14,
+      "compressed_size_mib": 149.03
+    },
+    {
+      "reference": "alpine:3.20",
+      "digest": "sha256:c64c687cbea9300178b30c95835354e34c4e4febc4badfe27102879de0483b5e",
+      "layers": 1,
+      "compressed_size_mib": 3.46
+    }
+  ],
+  "largest_images": [
+    {
+      "reference": "public.ecr.aws/w0k9o1t3/rayls-demo/rayls-contracts:latest",
+      "compressed_size_mib": 794.79
+    },
+    {
+      "reference": "public.ecr.aws/w0k9o1t3/rayls-demo/rayls-private-network-hub:latest",
+      "compressed_size_mib": 376.22
+    },
+    {
+      "reference": "public.ecr.aws/w0k9o1t3/rayls-demo/rayls-proof-api:latest",
+      "compressed_size_mib": 306.33
+    }
+  ],
+  "interpretation": [
+    "The inventory contains 13 image references for the examined two-participant, full-stack configuration with Blockscout and monitoring disabled and no public-chain preset selected.",
+    "The three largest image references are rayls-contracts, rayls-private-network-hub, and rayls-proof-api.",
+    "The 1,879.84 MiB unique-blob figure is compressed registry blob size, not the disk space required by extracted Docker images."
+  ],
+  "limitations": [
+    "The tag references use latest for Rayls images; these tags are mutable. The recorded digests identify what the manifest inspection returned at the time of the check.",
+    "Compressed blob sizes do not establish extracted image size, actual Docker storage consumption, writable-layer demand, database growth, or chain-data growth.",
+    "The image manifest inspection did not perform a pull, container creation, deployment, or runtime test.",
+    "Registry authentication or rate-limit conditions may affect a later pull; this inspection does not establish that all image layers can be pulled successfully."
+  ]
+}
