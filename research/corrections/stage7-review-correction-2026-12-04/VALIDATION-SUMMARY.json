@@ -1,19 +1,19 @@
 {
-  "package_type": "integrated_stage7_correction_layer",
+  "package_type": "integrated_stage7_correction_plus_source_review_addenda",
   "review_date": "2026-12-05",
   "repository": "akira01111/rayls-week1-private-evm-research",
   "base_branch": "stage6-provider-verification-2026-12-03",
   "commit_created": true,
   "package_files_including_manifest_and_original_archive": 12,
-  "claim_rows": 43,
+  "claim_rows": 59,
   "claim_status_counts": {
     "OFFICIAL_CLAIM": 29,
-    "SOURCE_OBSERVATION": 9,
-    "INFERENCE": 1,
+    "SOURCE_OBSERVATION": 23,
+    "INFERENCE": 3,
     "UNKNOWN": 4
   },
-  "source_rows": 33,
-  "matrix_rows": 32,
+  "source_rows": 41,
+  "matrix_rows": 43,
   "stage6_source_rows": 45,
   "stage7_cross_references": "PASS",
   "matrix_claim_references": "PASS",
@@ -72,6 +72,52 @@
   "source_code_classification": "Pinned governance decryptor and relayer code are SOURCE_OBSERVATION only; no build, runtime, or deployment conformance testing.",
   "source_to_claim_backlinks": "PASS",
   "json_parsing": "PASS",
-  "checksum_entries": 11,
-  "checksum_validation": "PASS"
+  "checksum_entries": 16,
+  "checksum_validation": "PASS",
+  "accepted_closure_scope": "DOCUMENTATION_AND_SOURCE_REVIEW_ONLY; named-production-deployment verification remains residual UNKNOWN and is not an exit condition for this Stage 7 scope.",
+  "source_review_addenda_integrated": [
+    "stage7-api-cts-access-boundary-addendum-2026-12-05.md",
+    "stage7-cts-deployment-signing-authorization-addendum-2026-12-05.md",
+    "stage7-cts-key-material-rpc-access-boundary-addendum-2026-12-05.md",
+    "stage7-governance-view-key-config-boundary-addendum-2026-12-05.md"
+  ],
+  "additional_claim_ids": [
+    "ST7-API-001",
+    "ST7-CTS-001",
+    "ST7-CTS-002",
+    "ST7-CTS-003",
+    "ST7-CTS-004",
+    "ST7-CTS-005",
+    "ST7-CTS-006",
+    "ST7-CTS-007",
+    "ST7-CTS-008",
+    "ST7-CTS-009",
+    "ST7-CTS-010",
+    "ST7-GOV-001",
+    "ST7-GOV-002",
+    "ST7-GOV-003",
+    "ST7-GOV-004",
+    "ST7-GOV-005"
+  ],
+  "additional_source_ids": [
+    "S7-GOV-API-AUTH",
+    "S7-CTS-GRPC-BOUNDARY",
+    "S7-CTS-RPC-KEYS",
+    "S7-CTS-SIGNING-AUTH",
+    "S7-RELAYER-CLI-DEPLOY",
+    "S7-GOV-VIEWKEY",
+    "S7-GOV-SHARED-CONFIG",
+    "S7-GOV-DEV-CONFIG"
+  ],
+  "additional_matrix_rows": 11,
+  "residual_unknowns": [
+    "ST7-R16",
+    "ST7-R17",
+    "ST7-P05",
+    "ST7-PC05"
+  ],
+  "user_signoff_recorded": false,
+  "closure_checklist_path": "STAGE7-FINAL-CLOSURE-CHECKLIST-2026-12-05.md",
+  "final_machine_validation": "PASS",
+  "stage7_closure": "PENDING_USER_SIGNOFF"
 }
