@@ -173,14 +173,14 @@ The prior CTS key-material addendum already records the Payment Spend Secret Key
 - [`public-relayer/app/cts.go`](https://github.com/raylsnetwork/rayls-sovereign-relayer/blob/b01b427de4cfc2ac66e75eba0d5070b73a3b137c/public-relayer/app/cts.go)
 - [`private-relayer/source/app/cts.go`](https://github.com/raylsnetwork/rayls-sovereign-relayer/blob/b01b427de4cfc2ac66e75eba0d5070b73a3b137c/private-relayer/source/app/cts.go)
 
-### Deployment documentation — pinned commit `fb802b267a200771de61a89a3cebf14da708c6d8)
+### Deployment documentation — pinned commit `fb802b267a200771de61a89a3cebf14da708c6d8`
 
 - [Deployment overview](https://github.com/raylsnetwork/rayls-sovereign-docs/blob/fb802b267a200771de61a89a3cebf14da708c6d8/docs/deploy/network/index.md)
 - [Configuration](https://github.com/raylsnetwork/rayls-sovereign-docs/blob/fb802b267a200771de61a89a3cebf14da708c6d8/docs/deploy/network/configuration.md)
 - [Security](https://github.com/raylsnetwork/rayls-sovereign-docs/blob/fb802b267a200771de61a89a3cebf14da708c6d8/docs/deploy/network/security.md)
 - [Smart-contract deployment](https://github.com/raylsnetwork/rayls-sovereign-docs/blob/fb802b267a200771de61a89a3cebf14da708c6d8/docs/deploy/network/smart-contracts.md)
 
-### CLI Compose generator — pinned commit `c356f9211b168c643d8f25d26df709af7dc4dd92)
+### CLI Compose generator — pinned commit `c356f9211b168c643d8f25d26df709af7dc4dd92`
 
 - [`internal/docker/docker_config.go`](https://github.com/raylsnetwork/rayls-sovereign-cli/blob/c356f9211b168c643d8f25d26df709af7dc4dd92/internal/docker/docker_config.go)
 - [`internal/docker/sources.go`](https://github.com/raylsnetwork/rayls-sovereign-cli/blob/c356f9211b168c643d8f25d26df709af7dc4dd92/internal/docker/sources.go)
