@@ -1,12 +1,13 @@
 # Stage 7 — Architecture and Access-Boundary Evidence Pack
 
 **Research date:** 3 December 2026  
-**Correction review:** 4 December 2026  
+**Correction review:** 4–5 December 2026  
 **Baseline branch reviewed:** `stage6-provider-verification-2026-12-03`  
 **Baseline HEAD reviewed:** `1e5b884a2bd707a6f6799a447e55b4861c1b828c`  
-**Proposed integration branch:** `stage7-correction-integration-2026-12-04` (not created)  
+**Integration target branch:** `stage7-correction-integration-2026-12-04` (pre-existing branch)  
+**Integration parent HEAD:** `ea582cc82e00a2b8ff52b348e9dc836a9e7f2815`  
 **Scope:** Documentation- and source-level review of Rayls, ZKsync Prividium, Polygon CDK, Avalanche L1 and Hyperledger Besu.  
-**Status:** Evidence pack prepared for local review. This is not a production deployment audit, a cryptographic implementation audit, or an independent security assessment.
+**Status:** Integrated Stage 7 documentation/source correction. Stage 7 remains open pending user review and sign-off. This is not a production deployment audit, a cryptographic implementation audit, or an independent security assessment.
 
 ## 1. Executive correction
 
@@ -89,9 +90,11 @@ That is an `OFFICIAL_CLAIM` about the documented Enygma observer view. Do not ge
 
 Separately, the current roles and operating-a-network pages assign the network view secret key and message-decryption workflow to the Private Network operator's governance services/listener. The Auditor Explorer then reads already-decrypted governance API data. Therefore the evidence distinguishes three layers: (1) Hub validators/members' documented ledger/Enygma view; (2) operator governance services' documented decryption capability; and (3) the Explorer's presentation of decrypted API data.
 
-The high-level architecture page says the Hub never sees message contents. The least-assumptive reconciliation is that this describes the Hub ledger/validator observation boundary, not a denial of the separately documented operator governance listener path. Whether an individual Hub validator process can independently access the operator secret key, governance listener, or arbitrary decrypted payloads is `UNKNOWN` from the materials reviewed. The actual topology, process isolation, key custody, memory separation and deployment ACLs were not independently inspected.
+The high-level architecture page says the Hub does not see message contents. A Reddit thread carries a clarification attributed to a Rayls team/moderator: an individual Hub validator cannot decrypt Private Network traffic merely by participating in consensus. Decryption requires access to the operator ML-KEM-768 secret key, which the clarification says is configured within operator governance services rather than Hub validator nodes. The governance listener uses the network secret key to recover participant view keys and decrypt cross-network messages and Enygma transfers. Hub validators can observe on-chain metadata, cryptographic commitments, nullifiers and encrypted messages, but cannot independently decrypt confidential transfer details on that basis. The account identity behind the Reddit clarification has not been independently authenticated; the attribution is recorded as presented in the thread.
 
-Claim ledger: `ST7-R12` (`INFERENCE`), `ST7-R14` (`OFFICIAL_CLAIM`), and `ST7-R15` (`UNKNOWN`).
+Pinned source-code observations are separate from that attributed statement: the governance listener decryptor at commit `2f2bf83ab08805e42c7d4f0f60cbb232572c6ac3` shows operator-key configuration, participant key recovery and payload decryption; the relayer source at commit `b01b427de4cfc2ac66e75eba0d5070b73a3b137c` shows message/Enygma encryption-decryption paths and participant view-private-key encryption for governance services. These are `SOURCE_OBSERVATION` only. Neither the thread nor source code establishes runtime behavior or the configuration of a named deployment, including actual key custody, process isolation, network/API ACLs or access to governance services/decrypted data.
+
+Claim ledger: `ST7-R12` (`INFERENCE`), `ST7-R14` (`OFFICIAL_CLAIM`), `ST7-R15` (`OFFICIAL_CLAIM`), and `ST7-R17` (`UNKNOWN`).
 
 ### 3.4 Auditor Explorer exposure
 
@@ -106,6 +109,10 @@ At `raylsnetwork/rayls-sovereign-contracts` commit `ed8863885c8ed5d5d317d47a34c0
 - `RaylsAccessManagerV1.sol` documents that each Privacy Node and each Private Network Hub deploys an independent manager.
 - PNH role activation task registers `PRIVATE_NETWORK_OPERATOR` and `NETWORK_AUDITOR`, maps selected contract functions and sets `PRIVATE_NETWORK_OPERATOR` as administrator of `NETWORK_AUDITOR` (`ST7-R07-SRC`). This is a source observation of one setup script, not proof of all function mappings or deployed state.
 - Sovereign role activation task registers `PRIVACY_NODE_OPERATOR`, `BANK_EMPLOYEE`, `AUDITOR` and `COMPLIANCE_OFFICER`; it maps selected functions and makes `PRIVACY_NODE_OPERATOR` administrator of `AUDITOR` (`ST7-R08-SRC`). The task does not establish a live on-chain role assignment.
+- `rayls-sovereign-pnh-governance/cmd/listener/adapters/crypto/decryptor.go` at commit `2f2bf83ab08805e42c7d4f0f60cbb232572c6ac3` shows operator key import/config (lines 52–68), participant audit/shared-secret recovery (100–117), operator decapsulation/participant key recovery (146–188), and payload GCM decryption (271–300).
+- `rayls-sovereign-relayer/cts/service/encrypt.go` at commit `b01b427de4cfc2ac66e75eba0d5070b73a3b137c` shows message encryption/decryption (lines 38–104, 114–136), Enygma encryption/decryption (139–172, 236–290), and participant view-private-key encryption for governance services (298–335).
+
+These two files are `SOURCE_OBSERVATION` only. No build, execution, runtime, deployment configuration, process isolation, key custody, ACL or production conformance was tested. The Reddit team/moderator attribution remains unauthenticated independently.
 
 The code observations align with the role distinction in the current docs, but no contract addresses, deployed bytecode, storage values, role assignments, service configuration or ML-KEM runtime behavior were examined for a customer deployment.
 
@@ -185,7 +192,7 @@ See `analysis/access-visibility-matrix-stage7-2026-12-03.csv` for the row-by-row
 
 | Candidate | Read/visibility boundary | Submission/deployment boundary | Important bypass or limit | Evidence class |
 |---|---|---|---|---|
-| Rayls | Enygma Hub validators/members see commitments, nullifiers and encrypted messages but not transfer amounts/recipients/sender wallet; operator governance listener is documented to decrypt Hub-crossing traffic | Hub and Sovereign have independent chain-specific AccessManagers | Individual validator possession of operator view key/arbitrary-message decryption remains `UNKNOWN`; Explorer exposes decrypted API output if reachable | Docs: `OFFICIAL_CLAIM`; contracts/setup tasks: `SOURCE_OBSERVATION`; validator decryption: `UNKNOWN` |
+| Rayls | Hub validators see metadata, commitments, nullifiers and encrypted messages; attributed team/moderator clarification says consensus participation alone does not grant decryption; operator governance listener decrypts Hub-crossing messages and Enygma transfers | Hub and Sovereign have independent chain-specific AccessManagers | Deployment-specific key custody, process isolation, network/API ACLs and access to governance services/decrypted data remain `UNKNOWN` (ST7-R17); Explorer exposes decrypted API output if reachable | Docs and Reddit clarification: `OFFICIAL_CLAIM`; pinned governance/relayer code: `SOURCE_OBSERVATION`; deployment conformity: `UNKNOWN` |
 | Prividium | Off-chain Validium data; Proxy RPC identity/function authorization | Proxy RPC permissions; separate forced L1 route can bypass | Forced L1-to-L2 transactions can bypass Proxy RPC | Docs: `OFFICIAL_CLAIM`; Core adapters: `SOURCE_OBSERVATION` |
 | Polygon CDK | OP Stack private Validium data sits with an AltDA server; operator may be institution or managed provider; CDK Besu state sits on QBFT validators | Gated RPC, sequencer policies and optional contract ACL depend on mode/implementation | AltDA is marked experimental; missing data can halt proof production with no documented recovery path; version pinning required | Docs: `OFFICIAL_CLAIM`; source/runbooks: `SOURCE_OBSERVATION`; deployment maturity/version: `UNKNOWN` |
 | Avalanche L1 | `validatorOnly`/`allowedNodes` determine P2P block-content exposure | Transaction AllowList and Contract Deployer AllowList are separate | Public by default; all validator node configs matter | Docs: `OFFICIAL_CLAIM`; precompile source: `SOURCE_OBSERVATION` |
@@ -195,8 +202,9 @@ See `analysis/access-visibility-matrix-stage7-2026-12-03.csv` for the row-by-row
 
 The claim ledger is the authoritative row-by-row record. Its important status groups are:
 
-- Rayls operator read scope, ML-KEM-768 escrow model, read-only view keys and Auditor Explorer behavior: `OFFICIAL_CLAIM`; Enygma Hub validator/member visibility: `OFFICIAL_CLAIM`; individual validator possession of operator secret key or arbitrary-message decryption: `UNKNOWN`; Hub/monitoring documentation reconciliation: `INFERENCE`.
-- Rayls contract data structure, storage path, independent AccessManager declaration and role setup tasks: `SOURCE_OBSERVATION`; ST7-R07 and ST7-R08 are documentation-only `OFFICIAL_CLAIM` rows, with their task-script findings separated as ST7-R07-SRC and ST7-R08-SRC.
+- Rayls operator read scope, ML-KEM-768 escrow model, read-only view keys and Auditor Explorer behavior: `OFFICIAL_CLAIM`; Enygma Hub validator/member visibility: `OFFICIAL_CLAIM`; the attributed team/moderator clarification that consensus participation alone does not grant an individual Hub validator decryption capability: `OFFICIAL_CLAIM` (ST7-R15; Reddit account identity not independently authenticated).
+- Rayls governance-listener decryptor and relayer encryption/decryption paths at pinned commits: `SOURCE_OBSERVATION` only; no build, runtime or deployment conformance testing. Contract data structure, storage path, independent AccessManager declaration and role setup tasks also remain `SOURCE_OBSERVATION`; ST7-R07 and ST7-R08 are documentation-only `OFFICIAL_CLAIM` rows, with their task-script findings separated as ST7-R07-SRC and ST7-R08-SRC.
+- Named-deployment key custody, governance/validator process isolation, network/API ACLs, and access to governance services or decrypted data: `UNKNOWN` (ST7-R17).
 - Exact `/docs/auditing` route/version identity: `UNKNOWN` (ST7-R16); no origin snapshot or runtime fact inferred.
 - Prividium architecture and forced L1 bypass: `OFFICIAL_CLAIM`; two target types and their capability differences: `SOURCE_OBSERVATION`.
 - Polygon privacy modes, OP Stack Validium, managed/institution AltDA deployment patterns, AltDA experimental status, availability/recovery limits and CDK Besu differences: `OFFICIAL_CLAIM`; repo lifecycle and dev/test scope: `SOURCE_OBSERVATION`; exact maintained implementation mapping and named production deployment: `UNKNOWN`.
@@ -212,11 +220,11 @@ The claim ledger is the authoritative row-by-row record. Its important status gr
 4. **Avalanche:** inspect a named L1's VM/plugin, all validators' `validatorOnly`/`allowedNodes`, and genesis/state of both allowlist precompiles.
 5. **Besu:** inspect a concrete network's node configs, account permissioning, coordinated enforcement, consensus and publicly reachable RPC surfaces.
 6. **Cross-cutting:** obtain independent deployment evidence for any claim of `NAMED_PRODUCTION_DEPLOYMENT`; none is established in this pack.
-7. **Rayls visibility language:** preserve the documented Enygma Hub validator/member view separately from operator governance listener decryption. Individual validator access to the operator view secret key or arbitrary decrypted payloads remains `UNKNOWN`; inspect only with authorized deployment evidence.
+7. **Rayls deployment conformity:** the architecture-level statement that individual Hub validators cannot decrypt traffic merely by participating in consensus is an attributed `OFFICIAL_CLAIM` in ST7-R15; retain `UNKNOWN` only for named-deployment key custody, governance/validator process isolation, network/API ACLs, and access to governance services or decrypted data (ST7-R17).
 
 ## 11. Stage 7 disposition
 
-**Stage 7 remains OPEN.** The `/docs/auditing` route/version discrepancy remains explicitly unresolved (ST7-R16), not mislabelled as a stale source. No claim is raised to runtime-verified by this documentation reconciliation. This 4 December correction layer resolves identified source-to-claim backlink errors, narrows Rayls Hub validator visibility to the exact documented Enygma view, adds explicit unknown status for individual-validator decryption, and records Polygon AltDA experimental and operational limitations. The five provider deployment configurations remain unverified, and no candidate is assigned a named production deployment from this evidence. Stage 8 remains on hold until the corrected pack passes user review and the remaining Stage 7 acceptance criteria are explicitly dispositioned.
+**Stage 7 remains OPEN.** The `/docs/auditing` route/version discrepancy remains explicitly unresolved (ST7-R16), not mislabelled as a stale source. ST7-R15 now records the Reddit clarification attributed to a Rayls team/moderator as an architecture-level `OFFICIAL_CLAIM`; the account identity is not independently authenticated. Pinned governance-listener and relayer code are recorded separately as `SOURCE_OBSERVATION`, not runtime proof. ST7-R17 retains `UNKNOWN` only for named-deployment key custody, process isolation, network/API ACLs, and access to governance services or decrypted data. The five provider deployment configurations remain unverified, and no candidate is assigned a named production deployment from this evidence. No new acceptance criteria are introduced. Stage 8 remains HELD pending user review and sign-off.
 
 ## 12. Stage 7 files
 
