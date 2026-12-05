@@ -1,4 +1,4 @@
-# What Is a Private EVM Blockchain, and Who Offers One?
+# What is a private EVM blockchain, and who offers one?
 
 **Research synthesis date:** 5 December 2026  
 **Project:** Rayls Deep Answer — Week 1  
