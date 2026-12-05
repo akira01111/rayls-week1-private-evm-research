@@ -30,7 +30,7 @@
   "raw_rpc_json": "BYTE_FOR_BYTE_UNCHANGED_FROM_USER_UPLOAD",
   "no_new_claim_promoted_to_runtime_verified": true,
   "original_eight_file_archive_sha256": "5beef04cd6b6cd214f1788ca9c3af8a95ff904e27fa64b0e08ab512420dafcaa",
-  "stage7_status": "OPEN_PENDING_USER_REVIEW_AND_SIGNOFF",
+  "stage7_status": "CLOSED_AT_DOCUMENTATION_SOURCE_REVIEW_SCOPE",
   "stage8_status": "HELD",
   "source_route_reconciliation": "ST7-R07/R08 documentation claims only; setup-script observations split into ST7-R07-SRC/ST7-R08-SRC; exact /docs/auditing route conflict remains ST7-R16 UNKNOWN",
   "target_branch": "stage7-correction-integration-2026-12-04",
@@ -116,8 +116,12 @@
     "ST7-P05",
     "ST7-PC05"
   ],
-  "user_signoff_recorded": false,
+  "user_signoff_recorded": true,
   "closure_checklist_path": "STAGE7-FINAL-CLOSURE-CHECKLIST-2026-12-05.md",
   "final_machine_validation": "PASS",
-  "stage7_closure": "PENDING_USER_SIGNOFF"
+  "stage7_closure": "CLOSED",
+  "signoff_date": "2026-12-05",
+  "signoff_scope": "DOCUMENTATION_AND_SOURCE_REVIEW_ONLY",
+  "signoff_text": "Saya sign-off, tutup Stage 7",
+  "closure_authority": "Explicit user sign-off received on 2026-12-05"
 }

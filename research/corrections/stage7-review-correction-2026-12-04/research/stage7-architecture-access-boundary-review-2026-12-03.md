@@ -7,7 +7,7 @@
 **Integration target branch:** `stage7-correction-integration-2026-12-04` (pre-existing branch)  
 **Integration parent HEAD:** `ea582cc82e00a2b8ff52b348e9dc836a9e7f2815`  
 **Scope:** Documentation- and source-level review of Rayls, ZKsync Prividium, Polygon CDK, Avalanche L1 and Hyperledger Besu.  
-**Status:** Integrated Stage 7 documentation/source correction. Stage 7 remains open pending user review and sign-off. This is not a production deployment audit, a cryptographic implementation audit, or an independent security assessment.
+**Status:** Stage 7 CLOSED at the accepted documentation/source-review scope as of 5 December 2026, following explicit user sign-off. This is not a production deployment audit, a cryptographic implementation audit, or an independent security assessment.
 
 ## 1. Executive correction
 
@@ -224,7 +224,7 @@ The claim ledger is the authoritative row-by-row record. Its important status gr
 
 ## 11. Stage 7 disposition
 
-**Stage 7 remains OPEN.** The `/docs/auditing` route/version discrepancy remains explicitly unresolved (ST7-R16), not mislabelled as a stale source. ST7-R15 now records the Reddit clarification attributed to a Rayls team/moderator as an architecture-level `OFFICIAL_CLAIM`; the account identity is not independently authenticated. Pinned governance-listener and relayer code are recorded separately as `SOURCE_OBSERVATION`, not runtime proof. ST7-R17 retains `UNKNOWN` only for named-deployment key custody, process isolation, network/API ACLs, and access to governance services or decrypted data. The five provider deployment configurations remain unverified, and no candidate is assigned a named production deployment from this evidence. No new acceptance criteria are introduced. Stage 8 remains HELD pending user review and sign-off.
+**Stage 7 is CLOSED at the accepted documentation/source-review scope as of 5 December 2026, following explicit user sign-off.** The `/docs/auditing` route/version discrepancy remains explicitly unresolved (ST7-R16), not mislabelled as a stale source. ST7-R15 records the Reddit clarification attributed to a Rayls team/moderator as an architecture-level `OFFICIAL_CLAIM`; the account identity is not independently authenticated. Pinned governance-listener and relayer code remain `SOURCE_OBSERVATION`, not runtime proof. ST7-R17 retains `UNKNOWN` for named-deployment key custody, process isolation, network/API ACLs, and access to governance services or decrypted data. The five provider deployment configurations remain unverified, and no candidate is assigned a named production deployment from this evidence. Closure does not resolve these residual items or authorize Stage 8. **Stage 8 remains HELD.**
 
 ## 12. Stage 7 files
 
@@ -276,7 +276,7 @@ It does **not** establish production internet exposure, unauthorized RPC access,
 
 ### 13.3 Revised exit criteria
 
-Stage 7 may be closed when all of the following are satisfied:
+The following Stage 7 closure criteria were satisfied by the integrated evidence package and final machine validation; explicit user sign-off was received on 5 December 2026:
 
 1. The four Stage 7 addenda are represented in the central claim ledger, access-visibility matrix, and source register.
 2. Every added claim has a source ID, exact pinned source revision/path, evidence class, and explicit limitation.
@@ -285,7 +285,7 @@ Stage 7 may be closed when all of the following are satisfied:
 5. The Final Closure Checklist identifies residual UNKNOWNs and confirms the accepted documentation/source-review scope.
 6. The user has reviewed the completed package and explicitly signed off on closing Stage 7.
 
-**Current disposition:** Stage 7 remains OPEN pending final machine validation and user sign-off. Stage 8 remains HELD.
+**Current disposition:** Stage 7 is CLOSED at the accepted documentation/source-review scope as of 5 December 2026. Residual UNKNOWN items remain unresolved and are not converted to PASS. Stage 8 remains HELD; this sign-off does not authorize Stage 8 work.
 
 ## 13. Accepted Stage 7 closure scope — documentation/source review
 
@@ -321,7 +321,7 @@ No live service, production environment, private key, certificate private key, c
 
 ### 13.3 Revised exit criteria
 
-Stage 7 may be closed when all of the following are satisfied:
+The following Stage 7 closure criteria were satisfied by the integrated evidence package and final machine validation; explicit user sign-off was received on 5 December 2026:
 
 1. The four Stage 7 addenda are represented in the central claim ledger, access-visibility matrix, and source register.
 2. Every added claim has a source ID, exact pinned source revision/path, evidence class, and explicit limitation.
@@ -330,4 +330,4 @@ Stage 7 may be closed when all of the following are satisfied:
 5. The Final Closure Checklist records residual UNKNOWNs and the accepted documentation/source-review scope.
 6. The user has reviewed the completed package and explicitly signed off on closing Stage 7.
 
-**Current disposition:** Stage 7 remains OPEN pending final machine validation and user sign-off. Stage 8 remains HELD.
+**Current disposition:** Stage 7 is CLOSED at the accepted documentation/source-review scope as of 5 December 2026. Residual UNKNOWN items remain unresolved and are not converted to PASS. Stage 8 remains HELD; this sign-off does not authorize Stage 8 work.

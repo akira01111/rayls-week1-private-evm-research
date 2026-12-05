@@ -3,7 +3,7 @@
 **Repository:** `akira01111/rayls-week1-private-evm-research`  
 **Target branch:** `stage7-correction-integration-2026-12-04`  
 **Accepted scope:** Documentation/source review and architecture/access-boundary evidence review  
-**Stage 7 status:** OPEN — pending final user sign-off  
+**Stage 7 status:** CLOSED — documentation/source-review scope (5 December 2026)  
 **Stage 8 status:** HELD
 
 ## 1. Scope decision
@@ -65,12 +65,10 @@ Any future deployment-specific verification requires a separately approved, auth
 
 ## 6. Final disposition
 
-The central Stage 7 evidence integration and machine validation are complete. The stage is **not yet CLOSED** pending user review and sign-off.
+The central Stage 7 evidence integration and machine validation are complete. On **5 December 2026**, the user explicitly signed off on closure at the accepted documentation/source-review scope. **Stage 7 is CLOSED at that scope.**
 
-Closure requires:
+The sign-off does not resolve or reclassify any residual UNKNOWN item, and it does not constitute a production deployment audit, penetration test, cryptographic audit, or deployment-conformance assessment.
 
-1. all checks in Section 3 to pass;
-2. a final review of the updated claim ledger, matrix, source register, validation summary and checksum manifest; and
-3. explicit user sign-off.
+**User sign-off record:** “Saya sign-off, tutup Stage 7” — received 5 December 2026.
 
-**Until then: Stage 7 = OPEN; Stage 8 = HELD.**
+**Final status: Stage 7 = CLOSED (documentation/source-review scope); Stage 8 = HELD.**
