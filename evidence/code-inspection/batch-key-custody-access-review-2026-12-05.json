@@ -1,0 +1,615 @@
+{
+  "record_id": "RAYLS-BATCH-SOURCE-KEY-CUSTODY-ACCESS-2026-12-05",
+  "project": "Rayls Deep Answer — Week 1",
+  "research_question": "What is a private EVM blockchain, and who offers one?",
+  "observation_date": "2026-12-05",
+  "timezone": "Asia/Jakarta",
+  "evidence_scope": "Read-only inspection of exact pinned public source revisions named by the Batch Verification Plan. No source was executed in this review.",
+  "evidence_class": "SOURCE_OBSERVATION",
+  "method": {
+    "access_method": "Read-only GitHub repository tree, commit and file retrieval at exact supplied commit SHAs.",
+    "action_performed": "Reviewed governance listener operator decryptor/configuration; CTS participant view-key generation, encryption, persistence and registrar flow; PNH ParticipantStorage/AuditManager getters and setters; AccessManager and PNH business-role setup; deployment configuration output.",
+    "commands_executed_by_assistant": "None in a shell. Source files were read through GitHub repository file retrieval.",
+    "tests_executed": false,
+    "deployments_executed": false,
+    "transactions_sent": false,
+    "repository_writes_to_upstream_sources": false
+  },
+  "source_revisions": [
+    {
+      "repository": "raylsnetwork/rayls-sovereign-pnh-governance",
+      "commit": "2f2bf83ab08805e42c7d4f0f60cbb232572c6ac3",
+      "commit_subject": "Initial public release",
+      "ownership_note": "Repository is under the raylsnetwork GitHub organization and is one of the exact repositories listed in the Batch Verification Plan. Independent domain-to-organization ownership authentication was not separately repeated in this batch."
+    },
+    {
+      "repository": "raylsnetwork/rayls-sovereign-relayer",
+      "commit": "b01b427de4cfc2ac66e75eba0d5070b73a3b137c",
+      "commit_subject": "fix: Addressing security report issues (#9)",
+      "ownership_note": "Repository is under the raylsnetwork GitHub organization and is one of the exact repositories listed in the Batch Verification Plan. Independent domain-to-organization ownership authentication was not separately repeated in this batch."
+    },
+    {
+      "repository": "raylsnetwork/rayls-sovereign-contracts",
+      "commit": "ed8863885c8ed5d5d317d47a34c063907192687a",
+      "commit_subject": "fix: Addressing security report issues (#8)",
+      "ownership_note": "Repository is under the raylsnetwork GitHub organization and is one of the exact repositories listed in the Batch Verification Plan. Independent domain-to-organization ownership authentication was not separately repeated in this batch."
+    }
+  ],
+  "findings": [
+    {
+      "id": "BV-KEY-001",
+      "title": "Governance listener loads the operator ML-KEM decapsulation key and uses it to recover participant view keys",
+      "evidence_class": "SOURCE_OBSERVATION",
+      "evidence_strength": "High for the reviewed source path; no deployment/runtime claim",
+      "observations": [
+        "The governance PrivateHub configuration maps PNH_RAYLS_VIEW_SECRET_KEY into PrivateHub.RaylsViewSecretKey. The example environment file lists this alongside PNH_RAYLS_VIEW_PUBLIC_KEY.",
+        "Decryptor.getOperatorDK imports that configured value as an ML-KEM-768 decapsulation key once, using sync.Once, then retains the resulting key object on the Decryptor instance.",
+        "GatherParticipantsData reads ParticipantStorage.getParticipantDataBatch and key agreements directed at the operator chain ID. For each participant audit entry, processAuditEntry decapsulates the operator-directed ciphertext, verifies/decrypts the encrypted participant view private key and reconstructs the participant ML-KEM decapsulation key.",
+        "The decryptor then processes participant-to-participant key agreements with participant decapsulation keys and stores recovered participant key bytes and shared-secret material in its in-memory data structure.",
+        "The listener app constructs the Decryptor and calls GatherParticipantsData during Run startup, then passes the resulting pnData into event handlers."
+      ],
+      "interpretation": "The reviewed source implements a governance-listener operator-key path that can recover participant view private keys and pairwise secrets used by the listener's payload-decryption paths. This is a source-level capability, not proof that a particular production service is the exclusive holder of the key.",
+      "limitations": [
+        "The inspected files do not establish production secret-injection controls, host/process access controls, memory isolation, API ACLs, or whether any other component or operator can obtain the same secret.",
+        "No named production deployment or runtime memory inspection was performed.",
+        "No explicit zeroization is visible in the cited decryptor methods; this review does not establish the process-wide memory lifecycle."
+      ],
+      "sources": [
+        {
+          "repository": "raylsnetwork/rayls-sovereign-pnh-governance",
+          "commit": "2f2bf83ab08805e42c7d4f0f60cbb232572c6ac3",
+          "path": "config/config.go",
+          "lines": [
+            15,
+            24
+          ],
+          "url": "https://github.com/raylsnetwork/rayls-sovereign-pnh-governance/blob/2f2bf83ab08805e42c7d4f0f60cbb232572c6ac3/config/config.go#L15-L24"
+        },
+        {
+          "repository": "raylsnetwork/rayls-sovereign-pnh-governance",
+          "commit": "2f2bf83ab08805e42c7d4f0f60cbb232572c6ac3",
+          "path": ".env.docker.example",
+          "lines": [
+            6,
+            17
+          ],
+          "url": "https://github.com/raylsnetwork/rayls-sovereign-pnh-governance/blob/2f2bf83ab08805e42c7d4f0f60cbb232572c6ac3/.env.docker.example#L6-L17"
+        },
+        {
+          "repository": "raylsnetwork/rayls-sovereign-pnh-governance",
+          "commit": "2f2bf83ab08805e42c7d4f0f60cbb232572c6ac3",
+          "path": "cmd/listener/adapters/crypto/decryptor.go",
+          "lines": [
+            25,
+            64
+          ],
+          "url": "https://github.com/raylsnetwork/rayls-sovereign-pnh-governance/blob/2f2bf83ab08805e42c7d4f0f60cbb232572c6ac3/cmd/listener/adapters/crypto/decryptor.go#L25-L64"
+        },
+        {
+          "repository": "raylsnetwork/rayls-sovereign-pnh-governance",
+          "commit": "2f2bf83ab08805e42c7d4f0f60cbb232572c6ac3",
+          "path": "cmd/listener/adapters/crypto/decryptor.go",
+          "lines": [
+            66,
+            141
+          ],
+          "url": "https://github.com/raylsnetwork/rayls-sovereign-pnh-governance/blob/2f2bf83ab08805e42c7d4f0f60cbb232572c6ac3/cmd/listener/adapters/crypto/decryptor.go#L66-L141"
+        },
+        {
+          "repository": "raylsnetwork/rayls-sovereign-pnh-governance",
+          "commit": "2f2bf83ab08805e42c7d4f0f60cbb232572c6ac3",
+          "path": "cmd/listener/adapters/crypto/decryptor.go",
+          "lines": [
+            146,
+            260
+          ],
+          "url": "https://github.com/raylsnetwork/rayls-sovereign-pnh-governance/blob/2f2bf83ab08805e42c7d4f0f60cbb232572c6ac3/cmd/listener/adapters/crypto/decryptor.go#L146-L260"
+        },
+        {
+          "repository": "raylsnetwork/rayls-sovereign-pnh-governance",
+          "commit": "2f2bf83ab08805e42c7d4f0f60cbb232572c6ac3",
+          "path": "cmd/listener/app/app.go",
+          "lines": [
+            28,
+            82
+          ],
+          "url": "https://github.com/raylsnetwork/rayls-sovereign-pnh-governance/blob/2f2bf83ab08805e42c7d4f0f60cbb232572c6ac3/cmd/listener/app/app.go#L28-L82"
+        },
+        {
+          "repository": "raylsnetwork/rayls-sovereign-pnh-governance",
+          "commit": "2f2bf83ab08805e42c7d4f0f60cbb232572c6ac3",
+          "path": "cryptography/service.go",
+          "lines": [
+            39,
+            61
+          ],
+          "url": "https://github.com/raylsnetwork/rayls-sovereign-pnh-governance/blob/2f2bf83ab08805e42c7d4f0f60cbb232572c6ac3/cryptography/service.go#L39-L61"
+        },
+        {
+          "repository": "raylsnetwork/rayls-sovereign-pnh-governance",
+          "commit": "2f2bf83ab08805e42c7d4f0f60cbb232572c6ac3",
+          "path": "cryptography/service.go",
+          "lines": [
+            87,
+            114
+          ],
+          "url": "https://github.com/raylsnetwork/rayls-sovereign-pnh-governance/blob/2f2bf83ab08805e42c7d4f0f60cbb232572c6ac3/cryptography/service.go#L87-L114"
+        }
+      ],
+      "next_action": "Seek sanitized deployment evidence for where PNH_RAYLS_VIEW_SECRET_KEY is injected, which processes can read it, and what operator/validator process and network controls enforce separation."
+    },
+    {
+      "id": "BV-KEY-002",
+      "title": "Participant view private keys are encrypted for local persistence and separately wrapped for the VEN operator audit path",
+      "evidence_class": "SOURCE_OBSERVATION",
+      "evidence_strength": "High for the reviewed key lifecycle source path; configuration and deployment controls remain open",
+      "observations": [
+        "KeysService.CreateRaylsViewKeyPair generates a Rayls view-key pair, encrypts the private key using the configured Encryptor, and stores the encrypted pair through RaylsViewKeysRepository.",
+        "The repository reads/writes encrypted_secret_key and public_key; the migration defines separate plaintext-, AWS-, and GCP-prefixed view-key tables.",
+        "ParticipantRegistrar.ensureViewKeys registers the participant's view public key in ParticipantStorage when it is not already present.",
+        "ParticipantRegistrar.ensureKeyAgreements iterates participant view data, generates ML-KEM key-agreement ciphertexts for peer public keys, writes key-agreement data to ParticipantStorage, and stores the corresponding shared secret locally through KeysService.",
+        "ParticipantRegistrar.ensureAuditInfo obtains the VEN operator chain view information and calls EncryptPrivateKey before writing the public key, encrypted private key and MAC to ParticipantStorage.",
+        "EncryptService.EncryptPrivateKey retrieves the participant's view private key and the shared secret for the operator chain, derives a symmetric key, JSON-encodes the private-key bytes, encrypts them with AES-GCM, computes a KMAC, and returns the public key, ciphertext, MAC and initial block."
+      ],
+      "interpretation": "The source describes two distinct protections/flows: participant private view keys are encrypted through the CTS-selected persistence encryptor, while an encrypted copy is prepared for the VEN operator using the operator-participant shared secret and recorded in ParticipantStorage. The governance listener source reviewed in BV-KEY-001 implements the corresponding operator-side recovery flow.",
+      "limitations": [
+        "The source does not establish which encryptor mode is selected in a particular deployment or the IAM policy governing AWS/GCP KMS.",
+        "The source does not establish database ACLs, backup controls, host access, process isolation, or whether production configuration disables plaintext mode.",
+        "Registration code is not evidence that the corresponding transaction succeeded on a named live deployment."
+      ],
+      "sources": [
+        {
+          "repository": "raylsnetwork/rayls-sovereign-relayer",
+          "commit": "b01b427de4cfc2ac66e75eba0d5070b73a3b137c",
+          "path": "cts/service/keys.go",
+          "lines": [
+            85,
+            180
+          ],
+          "url": "https://github.com/raylsnetwork/rayls-sovereign-relayer/blob/b01b427de4cfc2ac66e75eba0d5070b73a3b137c/cts/service/keys.go#L85-L180"
+        },
+        {
+          "repository": "raylsnetwork/rayls-sovereign-relayer",
+          "commit": "b01b427de4cfc2ac66e75eba0d5070b73a3b137c",
+          "path": "cts/keymanager/participantregistrar.go",
+          "lines": [
+            176,
+            217
+          ],
+          "url": "https://github.com/raylsnetwork/rayls-sovereign-relayer/blob/b01b427de4cfc2ac66e75eba0d5070b73a3b137c/cts/keymanager/participantregistrar.go#L176-L217"
+        },
+        {
+          "repository": "raylsnetwork/rayls-sovereign-relayer",
+          "commit": "b01b427de4cfc2ac66e75eba0d5070b73a3b137c",
+          "path": "cts/keymanager/participantregistrar.go",
+          "lines": [
+            218,
+            319
+          ],
+          "url": "https://github.com/raylsnetwork/rayls-sovereign-relayer/blob/b01b427de4cfc2ac66e75eba0d5070b73a3b137c/cts/keymanager/participantregistrar.go#L218-L319"
+        },
+        {
+          "repository": "raylsnetwork/rayls-sovereign-relayer",
+          "commit": "b01b427de4cfc2ac66e75eba0d5070b73a3b137c",
+          "path": "cts/keymanager/participantregistrar.go",
+          "lines": [
+            320,
+            350
+          ],
+          "url": "https://github.com/raylsnetwork/rayls-sovereign-relayer/blob/b01b427de4cfc2ac66e75eba0d5070b73a3b137c/cts/keymanager/participantregistrar.go#L320-L350"
+        },
+        {
+          "repository": "raylsnetwork/rayls-sovereign-relayer",
+          "commit": "b01b427de4cfc2ac66e75eba0d5070b73a3b137c",
+          "path": "cts/service/encrypt.go",
+          "lines": [
+            298,
+            345
+          ],
+          "url": "https://github.com/raylsnetwork/rayls-sovereign-relayer/blob/b01b427de4cfc2ac66e75eba0d5070b73a3b137c/cts/service/encrypt.go#L298-L345"
+        },
+        {
+          "repository": "raylsnetwork/rayls-sovereign-relayer",
+          "commit": "b01b427de4cfc2ac66e75eba0d5070b73a3b137c",
+          "path": "cts/domain/rayls_view_keys.go",
+          "lines": [
+            1,
+            58
+          ],
+          "url": "https://github.com/raylsnetwork/rayls-sovereign-relayer/blob/b01b427de4cfc2ac66e75eba0d5070b73a3b137c/cts/domain/rayls_view_keys.go#L1-L58"
+        },
+        {
+          "repository": "raylsnetwork/rayls-sovereign-relayer",
+          "commit": "b01b427de4cfc2ac66e75eba0d5070b73a3b137c",
+          "path": "cts/repo/rayls_view_keys.go",
+          "lines": [
+            33,
+            118
+          ],
+          "url": "https://github.com/raylsnetwork/rayls-sovereign-relayer/blob/b01b427de4cfc2ac66e75eba0d5070b73a3b137c/cts/repo/rayls_view_keys.go#L33-L118"
+        },
+        {
+          "repository": "raylsnetwork/rayls-sovereign-relayer",
+          "commit": "b01b427de4cfc2ac66e75eba0d5070b73a3b137c",
+          "path": "cts/repo/migrations/000001_create_rayls_view_keys.up.sql",
+          "lines": [
+            1,
+            20
+          ],
+          "url": "https://github.com/raylsnetwork/rayls-sovereign-relayer/blob/b01b427de4cfc2ac66e75eba0d5070b73a3b137c/cts/repo/migrations/000001_create_rayls_view_keys.up.sql#L1-L20"
+        }
+      ],
+      "next_action": "Inspect the remaining storage and service wiring for database credentials, KMS identity assignment and service boundary; obtain deployment-specific sanitized evidence before resolving ST7-R17."
+    },
+    {
+      "id": "BV-KEY-003",
+      "title": "CTS at-rest encryption is configurable and includes a plaintext mode",
+      "evidence_class": "SOURCE_OBSERVATION",
+      "evidence_strength": "High for supported code configuration options; deployed mode unknown",
+      "observations": [
+        "CTS config declares CTS_ENCRYPTORSERVICE as a required value restricted to plaintext, aws or gcp.",
+        "The encryptor factory selects a plaintext, AWS KMS or GCP KMS implementation based on that value.",
+        "The plaintext encryptor returns input bytes unchanged. AWS and GCP encryptors call their respective KMS Encrypt and Decrypt APIs.",
+        "KeysService uses the selected Encryptor when persisting and retrieving participant view private-key material."
+      ],
+      "interpretation": "It is not justified to state that every deployment encrypts participant view private keys at rest with a cloud KMS. The source supports AWS, GCP and plaintext modes; which mode is active is a deployment configuration question.",
+      "limitations": [
+        "No deployment environment variables or secret values were inspected.",
+        "No AWS/GCP account, KMS key policy, IAM principal or production database was inspected."
+      ],
+      "sources": [
+        {
+          "repository": "raylsnetwork/rayls-sovereign-relayer",
+          "commit": "b01b427de4cfc2ac66e75eba0d5070b73a3b137c",
+          "path": "cts/config/config.go",
+          "lines": [
+            10,
+            49
+          ],
+          "url": "https://github.com/raylsnetwork/rayls-sovereign-relayer/blob/b01b427de4cfc2ac66e75eba0d5070b73a3b137c/cts/config/config.go#L10-L49"
+        },
+        {
+          "repository": "raylsnetwork/rayls-sovereign-relayer",
+          "commit": "b01b427de4cfc2ac66e75eba0d5070b73a3b137c",
+          "path": "cts/crypto/factory.go",
+          "lines": [
+            20,
+            125
+          ],
+          "url": "https://github.com/raylsnetwork/rayls-sovereign-relayer/blob/b01b427de4cfc2ac66e75eba0d5070b73a3b137c/cts/crypto/factory.go#L20-L125"
+        },
+        {
+          "repository": "raylsnetwork/rayls-sovereign-relayer",
+          "commit": "b01b427de4cfc2ac66e75eba0d5070b73a3b137c",
+          "path": "cts/crypto/aws.go",
+          "lines": [
+            20,
+            95
+          ],
+          "url": "https://github.com/raylsnetwork/rayls-sovereign-relayer/blob/b01b427de4cfc2ac66e75eba0d5070b73a3b137c/cts/crypto/aws.go#L20-L95"
+        },
+        {
+          "repository": "raylsnetwork/rayls-sovereign-relayer",
+          "commit": "b01b427de4cfc2ac66e75eba0d5070b73a3b137c",
+          "path": "cts/crypto/gcp.go",
+          "lines": [
+            20,
+            110
+          ],
+          "url": "https://github.com/raylsnetwork/rayls-sovereign-relayer/blob/b01b427de4cfc2ac66e75eba0d5070b73a3b137c/cts/crypto/gcp.go#L20-L110"
+        },
+        {
+          "repository": "raylsnetwork/rayls-sovereign-relayer",
+          "commit": "b01b427de4cfc2ac66e75eba0d5070b73a3b137c",
+          "path": "cts/crypto/plaintext.go",
+          "lines": [
+            1,
+            20
+          ],
+          "url": "https://github.com/raylsnetwork/rayls-sovereign-relayer/blob/b01b427de4cfc2ac66e75eba0d5070b73a3b137c/cts/crypto/plaintext.go#L1-L20"
+        },
+        {
+          "repository": "raylsnetwork/rayls-sovereign-relayer",
+          "commit": "b01b427de4cfc2ac66e75eba0d5070b73a3b137c",
+          "path": "cts/service/keys.go",
+          "lines": [
+            85,
+            163
+          ],
+          "url": "https://github.com/raylsnetwork/rayls-sovereign-relayer/blob/b01b427de4cfc2ac66e75eba0d5070b73a3b137c/cts/service/keys.go#L85-L163"
+        }
+      ],
+      "next_action": "Ask which CTS_ENCRYPTORSERVICE mode is enabled in a publicly discussable deployment and request a sanitized description of KMS identity and access policy."
+    },
+    {
+      "id": "BV-CON-001",
+      "title": "ParticipantStorage audit and key-agreement getters are public view functions; setters are restricted",
+      "evidence_class": "SOURCE_OBSERVATION",
+      "evidence_strength": "High for the Solidity declarations in the pinned source",
+      "observations": [
+        "ParticipantStorageV1 declares getAuditInfo, getChainViewData, getKeyAgreements and getParticipantDataBatch as external view functions without the restricted modifier.",
+        "The corresponding write functions setAuditInfo, setChainViewData and initiateKeyAgreement are declared external restricted.",
+        "AuditManagerV1 stores auditInfoData containing the participant chain ID, view public key, encrypted view private key, MAC and block number. It exposes getAuditInfo, getChainViewData, getKeyAgreements and getParticipantDataBatch as public view functions.",
+        "The governance listener's GatherParticipantsData calls the bulk participant-data getter and the key-agreement getter."
+      ],
+      "interpretation": "The reviewed contracts do not use a Solidity role modifier to restrict reads of these audit/key-agreement getters. A caller able to reach the deployed contract through an RPC interface can invoke the view methods and retrieve the stored records. The source shows encrypted private-key material and ciphertexts, not plaintext private keys.",
+      "limitations": [
+        "RPC endpoint accessibility, network-level permissions, private-network membership and provider/API ACLs are outside these Solidity declarations.",
+        "Public view access to ciphertext does not itself establish the ability to decrypt it.",
+        "No deployed contract address, runtime bytecode or live call was inspected in this batch."
+      ],
+      "sources": [
+        {
+          "repository": "raylsnetwork/rayls-sovereign-contracts",
+          "commit": "ed8863885c8ed5d5d317d47a34c063907192687a",
+          "path": "src/privateHub/ParticipantStorage/ParticipantStorageV1.sol",
+          "lines": [
+            136,
+            219
+          ],
+          "url": "https://github.com/raylsnetwork/rayls-sovereign-contracts/blob/ed8863885c8ed5d5d317d47a34c063907192687a/src/privateHub/ParticipantStorage/ParticipantStorageV1.sol#L136-L219"
+        },
+        {
+          "repository": "raylsnetwork/rayls-sovereign-contracts",
+          "commit": "ed8863885c8ed5d5d317d47a34c063907192687a",
+          "path": "src/privateHub/ParticipantStorage/modules/AuditManager/AuditManagerV1.sol",
+          "lines": [
+            29,
+            55
+          ],
+          "url": "https://github.com/raylsnetwork/rayls-sovereign-contracts/blob/ed8863885c8ed5d5d317d47a34c063907192687a/src/privateHub/ParticipantStorage/modules/AuditManager/AuditManagerV1.sol#L29-L55"
+        },
+        {
+          "repository": "raylsnetwork/rayls-sovereign-contracts",
+          "commit": "ed8863885c8ed5d5d317d47a34c063907192687a",
+          "path": "src/privateHub/ParticipantStorage/modules/AuditManager/AuditManagerV1.sol",
+          "lines": [
+            81,
+            125
+          ],
+          "url": "https://github.com/raylsnetwork/rayls-sovereign-contracts/blob/ed8863885c8ed5d5d317d47a34c063907192687a/src/privateHub/ParticipantStorage/modules/AuditManager/AuditManagerV1.sol#L81-L125"
+        },
+        {
+          "repository": "raylsnetwork/rayls-sovereign-contracts",
+          "commit": "ed8863885c8ed5d5d317d47a34c063907192687a",
+          "path": "src/privateHub/ParticipantStorage/modules/AuditManager/AuditManagerV1.sol",
+          "lines": [
+            130,
+            163
+          ],
+          "url": "https://github.com/raylsnetwork/rayls-sovereign-contracts/blob/ed8863885c8ed5d5d317d47a34c063907192687a/src/privateHub/ParticipantStorage/modules/AuditManager/AuditManagerV1.sol#L130-L163"
+        },
+        {
+          "repository": "raylsnetwork/rayls-sovereign-contracts",
+          "commit": "ed8863885c8ed5d5d317d47a34c063907192687a",
+          "path": "src/privateHub/ParticipantStorage/modules/AuditManager/AuditManagerV1.sol",
+          "lines": [
+            168,
+            285
+          ],
+          "url": "https://github.com/raylsnetwork/rayls-sovereign-contracts/blob/ed8863885c8ed5d5d317d47a34c063907192687a/src/privateHub/ParticipantStorage/modules/AuditManager/AuditManagerV1.sol#L168-L285"
+        },
+        {
+          "repository": "raylsnetwork/rayls-sovereign-pnh-governance",
+          "commit": "2f2bf83ab08805e42c7d4f0f60cbb232572c6ac3",
+          "path": "cmd/listener/adapters/crypto/decryptor.go",
+          "lines": [
+            66,
+            141
+          ],
+          "url": "https://github.com/raylsnetwork/rayls-sovereign-pnh-governance/blob/2f2bf83ab08805e42c7d4f0f60cbb232572c6ac3/cmd/listener/adapters/crypto/decryptor.go#L66-L141"
+        }
+      ],
+      "next_action": "Keep this as a source-level read/write boundary observation. Verify the deployed contract version and external RPC/API access policy before making deployment-specific claims."
+    },
+    {
+      "id": "BV-CON-002",
+      "title": "NETWORK_AUDITOR business role is separate from the operator decryption key and is not mapped to the cited ParticipantStorage getters in the activation task",
+      "evidence_class": "SOURCE_OBSERVATION",
+      "evidence_strength": "High for the pinned role setup task; deployment activation/membership unknown",
+      "observations": [
+        "The PNH business-role activation task registers PRIVATE_NETWORK_OPERATOR, NETWORK_AUDITOR, COMPLIANCE_OFFICER and TOKEN_MANAGER as separate roles.",
+        "The task sets PRIVATE_NETWORK_OPERATOR as the admin role for NETWORK_AUDITOR, COMPLIANCE_OFFICER and TOKEN_MANAGER; ADMIN_ROLE is configured as guardian of PRIVATE_NETWORK_OPERATOR.",
+        "The task's explicit function mappings assign participant-management selectors to PRIVATE_NETWORK_OPERATOR and token freeze/unfreeze selectors to COMPLIANCE_OFFICER. It does not map getAuditInfo, getChainViewData, getKeyAgreements or getParticipantDataBatch to NETWORK_AUDITOR.",
+        "The cited ParticipantStorage getters are external view functions without restricted. The governance decryptor instead imports PNH_RAYLS_VIEW_SECRET_KEY from its configuration; the reviewed decryptor code does not query NETWORK_AUDITOR role membership before using that key.",
+        "The activation task prints an additional next step to grant PRIVATE_NETWORK_OPERATOR to an address, after which that role can grant sub-roles. The task source therefore does not prove any specific auditor account was granted the role on a live deployment."
+      ],
+      "interpretation": "Do not equate the NETWORK_AUDITOR on-chain business role with possession of the operator ML-KEM secret or with a contract-level gate on the cited getters. The source paths reviewed show these are separate mechanisms.",
+      "limitations": [
+        "This finding is limited to the pinned activation task and cited getter declarations; it does not prove no other service/UI layer applies auditor-specific authorization.",
+        "No live AccessManager state, role members, role mappings or auditor account was queried.",
+        "The separate activation task may or may not have been run on any particular deployment."
+      ],
+      "sources": [
+        {
+          "repository": "raylsnetwork/rayls-sovereign-contracts",
+          "commit": "ed8863885c8ed5d5d317d47a34c063907192687a",
+          "path": "hardhat/tasks/interact/access-control/activate-business-roles-pnh.ts",
+          "lines": [
+            1,
+            95
+          ],
+          "url": "https://github.com/raylsnetwork/rayls-sovereign-contracts/blob/ed8863885c8ed5d5d317d47a34c063907192687a/hardhat/tasks/interact/access-control/activate-business-roles-pnh.ts#L1-L95"
+        },
+        {
+          "repository": "raylsnetwork/rayls-sovereign-contracts",
+          "commit": "ed8863885c8ed5d5d317d47a34c063907192687a",
+          "path": "hardhat/tasks/interact/access-control/activate-business-roles-pnh.ts",
+          "lines": [
+            118,
+            188
+          ],
+          "url": "https://github.com/raylsnetwork/rayls-sovereign-contracts/blob/ed8863885c8ed5d5d317d47a34c063907192687a/hardhat/tasks/interact/access-control/activate-business-roles-pnh.ts#L118-L188"
+        },
+        {
+          "repository": "raylsnetwork/rayls-sovereign-contracts",
+          "commit": "ed8863885c8ed5d5d317d47a34c063907192687a",
+          "path": "hardhat/tasks/interact/access-control/activate-business-roles-pnh.ts",
+          "lines": [
+            224,
+            253
+          ],
+          "url": "https://github.com/raylsnetwork/rayls-sovereign-contracts/blob/ed8863885c8ed5d5d317d47a34c063907192687a/hardhat/tasks/interact/access-control/activate-business-roles-pnh.ts#L224-L253"
+        },
+        {
+          "repository": "raylsnetwork/rayls-sovereign-contracts",
+          "commit": "ed8863885c8ed5d5d317d47a34c063907192687a",
+          "path": "src/privateHub/AccessControl/libraries/AccessManagerAuthLib.sol",
+          "lines": [
+            18,
+            50
+          ],
+          "url": "https://github.com/raylsnetwork/rayls-sovereign-contracts/blob/ed8863885c8ed5d5d317d47a34c063907192687a/src/privateHub/AccessControl/libraries/AccessManagerAuthLib.sol#L18-L50"
+        },
+        {
+          "repository": "raylsnetwork/rayls-sovereign-contracts",
+          "commit": "ed8863885c8ed5d5d317d47a34c063907192687a",
+          "path": "src/privateHub/ParticipantStorage/ParticipantStorageV1.sol",
+          "lines": [
+            177,
+            219
+          ],
+          "url": "https://github.com/raylsnetwork/rayls-sovereign-contracts/blob/ed8863885c8ed5d5d317d47a34c063907192687a/src/privateHub/ParticipantStorage/ParticipantStorageV1.sol#L177-L219"
+        },
+        {
+          "repository": "raylsnetwork/rayls-sovereign-pnh-governance",
+          "commit": "2f2bf83ab08805e42c7d4f0f60cbb232572c6ac3",
+          "path": "cmd/listener/adapters/crypto/decryptor.go",
+          "lines": [
+            52,
+            64
+          ],
+          "url": "https://github.com/raylsnetwork/rayls-sovereign-pnh-governance/blob/2f2bf83ab08805e42c7d4f0f60cbb232572c6ac3/cmd/listener/adapters/crypto/decryptor.go#L52-L64"
+        }
+      ],
+      "next_action": "Ask Rayls to clarify the intended Network Auditor capability, whether an auditor-specific API/view-key workflow exists, and how that identity is prevented from receiving the operator decryption secret."
+    },
+    {
+      "id": "BV-KEY-004",
+      "title": "PNH deployment task prints PNH_RAYLS_VIEW_SECRET_KEY in its generated governance environment output",
+      "evidence_class": "SOURCE_OBSERVATION",
+      "evidence_strength": "High for the source output template; no actual task execution or secret value observed",
+      "observations": [
+        "The deploy:private-hub source builds a governanceConfig text block containing PNH_RAYLS_VIEW_SECRET_KEY interpolated from raylsViewSecretKey.",
+        "The same function logs the governanceConfig string to stdout under the Governance, Listener & Flagger Configuration heading.",
+        "The deploy task calls printDeploymentConfig with the in-memory raylsViewSecretKey variable after final configuration."
+      ],
+      "interpretation": "When this source path executes, the deployment configuration output includes the operator view secret. This creates a secret-handling concern for terminal capture, CI logs, shell recording, shared session transcripts or copied deployment notes. It is not evidence that a real key was exposed or retained in any particular environment.",
+      "limitations": [
+        "The deployment task was not executed in this review.",
+        "No actual secret value was read, copied or stored in the research repository.",
+        "The source does not establish logging retention, terminal recording, access controls or whether operators suppress/redact the output."
+      ],
+      "sources": [
+        {
+          "repository": "raylsnetwork/rayls-sovereign-contracts",
+          "commit": "ed8863885c8ed5d5d317d47a34c063907192687a",
+          "path": "hardhat/tasks/deploy/private-hub.ts",
+          "lines": [
+            65,
+            85
+          ],
+          "url": "https://github.com/raylsnetwork/rayls-sovereign-contracts/blob/ed8863885c8ed5d5d317d47a34c063907192687a/hardhat/tasks/deploy/private-hub.ts#L65-L85"
+        },
+        {
+          "repository": "raylsnetwork/rayls-sovereign-contracts",
+          "commit": "ed8863885c8ed5d5d317d47a34c063907192687a",
+          "path": "hardhat/tasks/deploy/private-hub.ts",
+          "lines": [
+            460,
+            475
+          ],
+          "url": "https://github.com/raylsnetwork/rayls-sovereign-contracts/blob/ed8863885c8ed5d5d317d47a34c063907192687a/hardhat/tasks/deploy/private-hub.ts#L460-L475"
+        },
+        {
+          "repository": "raylsnetwork/rayls-sovereign-contracts",
+          "commit": "ed8863885c8ed5d5d317d47a34c063907192687a",
+          "path": "hardhat/tasks/deploy/private-hub.ts",
+          "lines": [
+            701,
+            742
+          ],
+          "url": "https://github.com/raylsnetwork/rayls-sovereign-contracts/blob/ed8863885c8ed5d5d317d47a34c063907192687a/hardhat/tasks/deploy/private-hub.ts#L701-L742"
+        }
+      ],
+      "next_action": "Request a sanitized deployment procedure that avoids printing the raw operator secret to shared or retained logs. Do not copy deployment output containing real secret values into the evidence repository."
+    }
+  ],
+  "test_inventory": [
+    {
+      "repository": "raylsnetwork/rayls-sovereign-pnh-governance",
+      "commit": "2f2bf83ab08805e42c7d4f0f60cbb232572c6ac3",
+      "path": "cmd/listener/adapters/crypto/decryptor_test.go",
+      "status": "TEST_FILE_FOUND_NOT_EXECUTED",
+      "note": "A decryptor unit-test file exists in the pinned tree. Its assertions were not analyzed exhaustively and no test command was run."
+    },
+    {
+      "repository": "raylsnetwork/rayls-sovereign-relayer",
+      "commit": "b01b427de4cfc2ac66e75eba0d5070b73a3b137c",
+      "path": "cts/keymanager/participantregistrar_test.go",
+      "status": "TEST_FILE_FOUND_NOT_EXECUTED",
+      "note": "Participant registrar test file exists in the pinned tree; not executed."
+    },
+    {
+      "repository": "raylsnetwork/rayls-sovereign-relayer",
+      "commit": "b01b427de4cfc2ac66e75eba0d5070b73a3b137c",
+      "path": "cts/service/encrypt_test.go",
+      "status": "TEST_FILE_FOUND_NOT_EXECUTED",
+      "note": "Encrypt-service test file exists in the pinned tree; not executed."
+    },
+    {
+      "repository": "raylsnetwork/rayls-sovereign-contracts",
+      "commit": "ed8863885c8ed5d5d317d47a34c063907192687a",
+      "path": "src/test/unit/access-control/ParticipantStorageV1_Governance_Access.t.sol",
+      "status": "TEST_FILE_FOUND_NOT_EXECUTED",
+      "note": "The test source includes unauthorized-caller checks for restricted governance/write functions such as setAuditInfo. It does not establish live deployment ACLs; test was not run."
+    },
+    {
+      "repository": "raylsnetwork/rayls-sovereign-contracts",
+      "commit": "ed8863885c8ed5d5d317d47a34c063907192687a",
+      "path": "src/test/unit/access-control/RaylsAccessManagerV1.t.sol",
+      "status": "TEST_FILE_FOUND_NOT_EXECUTED",
+      "note": "The test source includes AccessManager role/authorization cases. It was not run."
+    }
+  ],
+  "status_by_batch_workstream": {
+    "A_operator_key_custody": "SOURCE_PATH_CONFIRMED; production custody and access controls UNKNOWN",
+    "B_governance_validator_separation": "UNKNOWN for a named deployment; source paths show components but not production process/network isolation",
+    "C_participant_key_recovery": "SOURCE_PATH_CONFIRMED; KMS mode and deployed access policy UNKNOWN",
+    "D_auditor_authorization": "SOURCE_OBSERVATIONS_RECORDED; deployed role membership and auditor-specific service/API behavior UNKNOWN",
+    "E_test_coverage": "TEST_FILES_FOUND_NOT_EXECUTED"
+  },
+  "unresolved_findings": {
+    "ST7_R15": "Remain OFFICIAL_CLAIM unless genuinely new contradictory evidence appears. This source review does not establish production isolation.",
+    "ST7_R17": "Remain UNKNOWN; no named deployment key custody, process isolation, network/API ACL, or plaintext-data access evidence was inspected.",
+    "ST7_R16": "Remain UNKNOWN; this review does not resolve the /docs/auditing route/version discrepancy."
+  },
+  "key_non_conflation_rules": [
+    "Do not equate PNH_RAYLS_VIEW_SECRET_KEY (the operator-side ML-KEM decapsulation key configured for the governance listener) with PNH_PRIVATE_KEY (the Hub signer key).",
+    "Do not equate the NETWORK_AUDITOR business role with possession of the operator view secret or with automatic access to decrypted payloads.",
+    "Do not equate public on-chain visibility of ciphertexts and metadata with the ability to decrypt them.",
+    "Do not state every CTS deployment uses KMS: the pinned source supports plaintext, AWS and GCP encryptor modes.",
+    "Do not interpret source code or a test file as proof that a named production deployment has the same configuration or behavior."
+  ],
+  "limitations": [
+    "No customer or production environment was inspected.",
+    "No process tree, OS-level ACL, container security policy, secret manager policy, database ACL, network/API ACL, or runtime memory state was inspected.",
+    "No KMS role, key policy or actual CTS_ENCRYPTORSERVICE selection was inspected.",
+    "No AccessManager state or role membership was read from a live deployment.",
+    "No unit or integration test in these three repositories was executed.",
+    "The finding about printed secret output is a source-level output-template observation only; no actual secret value was exposed or retained in this record."
+  ],
+  "next_actions": [
+    "Inspect remaining deployment wiring and configuration for the named governance listener, CTS/KOS, Hub validator and relayer service boundaries.",
+    "Identify the tests most relevant to key recovery, unauthorized key retrieval, and access-control enforcement; read setup/build instructions before any execution.",
+    "Prepare the Batch Plan P1 moderator questions on operator ML-KEM secret confinement, governance-vs-validator process/network controls, and components able to access governance services or decrypted data.",
+    "Keep ST7-R17 and ST7-R16 open until deployment-specific or authoritative documentation evidence is obtained."
+  ],
+  "safety": {
+    "secret_values_copied": false,
+    "customer_payloads_copied": false,
+    "upstream_source_repositories_modified": false,
+    "deployment_or_transactions_performed": false,
+    "docker_state_changed": false
+  }
+}
