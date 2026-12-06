@@ -139,3 +139,10 @@ Six additional files from `matter-labs/era-contracts` were preserved and line-in
 The additional source review identifies getter functions for the chain ID, admin, Bridgehub, ChainTypeManager, transaction filterer, and settlement-layer fields; separates Priority Mode permission (`canBeActivated`) from active state (`activated`); and documents its source-level activation prerequisites, including a four-day priority-transaction expiry. It also maps the relevant access modifiers and ChainTypeManager deactivation forwarding path.
 
 **Evidence boundary:** these are source-level findings only. No named deployment, live getter value, live role holder, active Priority Mode state, or deployed-bytecode match has been established. U01, U03, and U04 are partially advanced, not closed. See report Section 9.7 for the updated tracker.
+
+
+## 8. Supplemental Rayls Enygma two-participant stack recovery review
+
+A pinned-source analysis of the failed local two-participant stack separates the observed deployment errors from the causes that are supported by source code and those that still require runtime confirmation. The source review indicates that the missing `PRIVACY_NODE_DEPLOYMENT_PROXY_REGISTRY` required by CTS/KOS can be a downstream consequence of the contracts deployment aborting at Batch 2 before participant configuration files are written. The PostgreSQL authentication failure and the pulled-image/`PUBLIC_CHAIN_ID` discrepancy remain unresolved pending inspection of the archived runtime configuration and image digest.
+
+See [Rayls Enygma two-participant stack recovery analysis](findings/rayls-enygma-two-participant-stack-recovery-analysis-2026-12-06.md). Experiment 2 remains NOT COMPLETE; no failed-stack volumes were deleted.
