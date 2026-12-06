@@ -180,11 +180,40 @@ The backup archive directory is on the separate `/tmp` filesystem. Its 11 GB siz
 
 The Relayer repository's developer documentation describes approximately 3 GB of memory use for its two-participant local development environment. That is contextual documentation, not a measurement of this exact CLI stack or Codespaces session.
 
-The latest read-only preflight reported 7.8 GiB total RAM, 132 MiB immediately free, and 5.8 GiB available. The distinction matters because most memory not listed as immediately free was in cache/buffers and remains available to the system. Docker's data-root filesystem had 11 GB available (`32 GB` total, `19 GB` used). The separate `/tmp` filesystem had 28 GB available (`44 GB` total, `15 GB` used). `docker system df` reported 13 images using 6.871 GB, 20 stopped containers across the Docker daemon using 24.2 MB, seven volumes using 16.94 GB, and no build cache. The project-filtered inventory listed 18 stopped containers for the old Experiment 2 stack. The six failed-stack volumes account for the old project data; the seventh volume is outside the six-volume cleanup set and must not be inferred to be safe for deletion.
+The latest post-cleanup read-only preflight reported the following resource state:
+
+| Resource | Observed value |
+|---|---:|
+| VM memory | 7.8 GiB total; 5.8 GiB available; 203 MiB immediately free |
+| Swap | 0 B |
+| Docker data-root filesystem | 32 GB total; 19 GB used; 11 GB available (64% used) |
+| Separate `/tmp` filesystem | 44 GB total; 15 GB used; 28 GB available (35% used) |
+| Docker images | 13 images; 6.871 GB total |
+| Docker containers | 2 remaining Experiment 1 containers, both exited; 24.2 MB total writable layer usage |
+| Docker volumes | 7 volumes; 16.94 GB total |
+| Build cache | 0 B |
+
+The volume-level report gave these sizes:
+
+| Volume | Reported size | Scope |
+|---|---:|---|
+| `rayls-enygma-full-2p_privacy-node-a-data` | 5.37 GB | Experiment 2, preserved |
+| `rayls-enygma-full-2p_privacy-node-b-data` | 5.37 GB | Experiment 2, preserved |
+| `rayls-enygma-full-2p_shared-config` | 684 MB | Experiment 2, preserved |
+| `rayls-enygma-full-2p_postgres-data` | 141.6 MB | Experiment 2, preserved |
+| `rayls-enygma-full-2p_commit-chain-data` | 3.179 MB | Experiment 2, preserved |
+| `rayls-enygma-full-2p_rayls-certs` | 37.02 kB | Experiment 2, preserved |
+| `rayls-sovereign-node-test-c356f921_privacy-node-a-data` | 5.372 GB | Experiment 1, preserved |
+
+The Experiment 1 volume showed `LINKS=2`. The container listing identified two Experiment 1 containers referencing it, both exited: the node container and its init container. They were not removed by the Experiment 2 cleanup. The six Experiment 2 volumes showed `LINKS=0` after their old project containers were removed.
+
+The six Experiment 2 volumes occupy approximately 11.57 GB based on the displayed per-volume sizes. A separate, clean project with two new participant Axyl data volumes would need storage for those two node databases again. If the recovery also enables `--public-chain local`, it adds a third Axyl data volume. The existing participant volumes are each approximately 5.37 GB; if the new public-chain volume were similar, the three Axyl volumes alone would be approximately 16.1 GB. This is a planning estimate, not a measurement of the new public-chain volume, and it excludes additional service volumes and data growth.
+
+The available Docker space is only 11 GB. Therefore, the current evidence does **not** support starting a fully fresh three-Axyl-node deployment with new volumes in the present Docker filesystem. The estimate indicates a likely storage shortfall even before accounting for additional volume growth. The separate 28 GB of `/tmp` capacity does not increase Docker's data-root capacity.
 
 The previous logs do not establish OOM as the cause of the service failures. The reported exit code 137 occurred during stack shutdown and is insufficient by itself to prove an out-of-memory kill.
 
-**Current conclusion:** the 11 GB of Docker free space is the clearest quantified constraint before another stack deployment. The third Axyl volume's actual size remains unknown. RAM/CPU require monitoring, but the evidence does not justify claiming that OOM is inevitable.
+**Current conclusion:** storage, not currently available RAM, is the immediate deployment constraint. Do not launch a fresh isolated two-participant stack plus local public-chain node in the current 11 GB Docker headroom. A capacity strategy is required first. The third Axyl volume's actual size remains unknown.
 
 ## 7. Backup and data-safety status
 
@@ -205,6 +234,8 @@ All six Experiment 2 volumes were then inspected successfully and reported as pr
 
 The user-provided terminal output is preserved at [`evidence/raw/experiment-2/container-network-cleanup-2026-12-06.log`](../evidence/raw/experiment-2/container-network-cleanup-2026-12-06.log). It is a transcript of the pasted terminal result; the shell-command text in the message was truncated/corrupted, so the log explicitly identifies that limitation.
 
+The subsequent post-cleanup storage and capacity inspection is preserved at [`evidence/raw/experiment-2/post-cleanup-storage-preflight-2026-12-06.log`](../evidence/raw/experiment-2/post-cleanup-storage-preflight-2026-12-06.log). It records the six successful backup checksum checks, absence of the old project containers and network, all seven preserved volume paths, individual volume sizes, Docker image/container usage, RAM, disk capacity, and image IDs. The shell-command text in the pasted message was truncated; the transcript identifies that limitation.
+
 ## 8. Read-only preflight results and remaining checks
 
 The read-only preflight has now completed. It confirmed:
@@ -224,13 +255,13 @@ Remaining read-only questions are the exact governance role password stored in t
 
 The source review supports the following cautious path:
 
-1. Preserve the six archives and the completed Experiment 1 volume.
-2. Complete the read-only inspection in Section 8.
-3. Reconcile the pulled contracts image digest with the CLI source assumptions.
-4. If the chosen deployment requires a public chain, use an explicit, source-supported public-chain preset. The local preset supplies chain ID 7331 without requiring an external testnet key, but it adds a third Axyl data volume.
-5. Before launching, re-check Docker free space and RAM. Do not infer success from a container's `healthy` state alone.
-6. Verify the Hub and both participants, then test the A→B transfer, settlement, and auditor visibility independently.
-7. Record any unresolved or failed stage as such.
+1. Preserve the six archives and the completed Experiment 1 volume. This is complete.
+2. Complete the read-only inspection of the old stack. The inspected runtime configuration, image identity, volume sizes, and post-cleanup capacity are now recorded in this report.
+3. Keep the pulled Contracts image digest separate from source commits until an image-to-source provenance link is established.
+4. Decide how to obtain enough Docker storage before creating a fresh three-Axyl-node deployment. Current Docker headroom is 11 GB. The planning estimate for three Axyl data volumes alone is approximately 16.1 GB if the new public-chain volume is similar in size to the two existing participant volumes. Additional service volumes and data growth also need space.
+5. Do not delete the six old Experiment 2 volumes without separate explicit approval. Their backups pass SHA-256 verification, but the live volumes and archives consume separate filesystem capacity. The Experiment 1 volume and its two exited container objects are out of scope for cleanup.
+6. Once a capacity strategy is selected and approved, prepare a clean recovery configuration, reconcile the PostgreSQL credential setup and image/configuration compatibility, and inspect the generated Compose configuration before launch.
+7. Verify the Hub and both participants, then test the A→B transfer, settlement, and auditor visibility independently. Record any unresolved or failed stage as such.
 
 The user explicitly approved removing the old Experiment 2 container and network objects only. This cleanup was executed with `docker compose down --remove-orphans` and without `-v`. The terminal output confirms the old project containers and default network were removed, while all six old Enygma volumes and the Experiment 1 volume remained present. No images or volumes were removed. Deleting any of the six old Enygma volumes still requires separate explicit user approval. The Experiment 1 volume remains excluded from any cleanup allowlist.
 
@@ -257,6 +288,6 @@ These component repositories were inspected at the exact source commits shown. T
 
 ---
 
-**Current finding:** the failed stack's read-only inspection confirms that the Contracts container used image digest `sha256:2d11c35434cbea4e5ae606c04f91fbe7518b71c5c65973a429d466291a3b879d` with `PUBLIC_CHAIN_ENABLED=false`; both participant configs lack the Privacy Node registry and Public Chain registry while retaining the PNH registry; and the governance DSN password does not match the stopped PostgreSQL container's configured password. The registry dependency chain is strongly supported by pinned source, while the exact original database-role password and image-to-source provenance remain unknown. All six volume backups passed SHA-256 verification. The old Experiment 2 containers and project network have now been removed; all six associated volumes and the Experiment 1 volume remain preserved. No volume deletion has been approved or performed.
+**Current finding:** the failed stack's read-only inspection confirms that the Contracts container used image digest `sha256:2d11c35434cbea4e5ae606c04f91fbe7518b71c5c65973a429d466291a3b879d` with `PUBLIC_CHAIN_ENABLED=false`; both participant configs lack the Privacy Node registry and Public Chain registry while retaining the PNH registry; and the governance DSN password does not match the stopped PostgreSQL container's configured password. The registry dependency chain is strongly supported by pinned source, while the exact original database-role password and image-to-source provenance remain unknown. All six volume backups passed SHA-256 verification. The old Experiment 2 containers and project network have been removed; all six associated volumes and the Experiment 1 volume remain preserved. The post-cleanup inventory reports 11 GB Docker headroom, while a fresh three-Axyl-node setup is estimated to require approximately 16.1 GB for those node volumes alone if the third volume is similar in size to the two existing participant volumes. That estimate is not a measurement, but it is sufficient to treat current capacity as a blocker pending a storage strategy. No volume deletion has been approved or performed.
 
 **Experiment 2 status: NOT PASS / NOT COMPLETE.**
