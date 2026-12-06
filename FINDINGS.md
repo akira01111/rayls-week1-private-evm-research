@@ -141,6 +141,32 @@ The additional source review identifies getter functions for the chain ID, admin
 **Evidence boundary:** these are source-level findings only. No named deployment, live getter value, live role holder, active Priority Mode state, or deployed-bytecode match has been established. U01, U03, and U04 are partially advanced, not closed. See report Section 9.7 for the updated tracker.
 
 
+## 7. Experiment status and evidence classification
+
+The current research plan records two experiments, with different evidence types:
+
+| Experiment | Type | Status |
+|---|---|---|
+| **1 — Rayls Sovereign EVM local runtime** | Direct local runtime observation on a single Axyl `--privacy-node-only` node | Completed within the recorded local scope |
+| **2 — Enygma Public Testnet historical transaction and governance analysis** | Read-only analysis of a historical transaction receipt, current source comparison, proxy chronology, and scoped OwnerMultisig records | Main investigation complete within defined scope; historical-state and attribution limitations remain open |
+
+Experiment 2 is a retrospective case study, not a fresh deployment, fresh transaction, or two-participant Private Network test. Its underlying evidence remains in the separate [rayls-private-transactions-research source report](https://github.com/akira01111/rayls-private-transactions-research/blob/main/analysis/rayls-enygma/enygma-findings-summary-2026-11-28.md). A concise project-level summary is in [Experiment 2](experiments/experiment-2-enygma-historical-analysis-2026-11-28.md).
+
+The Enygma Public testnet pilot is on Rayls Public Chain. It is not a separate private-EVM blockchain and must not be classified as one. The historical receipt demonstrates public verification of emitted artifacts (one Nullifier, three Commitments, and three EncryptedNote events) without exposing plaintext payment contents to ordinary observers. The statement Nullifier and commitment values match their corresponding events. The receipt alone does not reveal plaintext sender, recipient, amount, token identity, or output-note ownership.
+
+The SharedVault chronology and scoped role review support `0xad966...` as the best-supported implementation reconstruction for the 21 November 2026 transaction. This is not a direct historical storage-slot observation. Historical state at the target block was reported as pruned, and the review does not exclude every indirect or non-multisig administrative path.
+
+Unresolved items include historical EIP-1967 implementation-slot value, indirect upgrade paths, historical verifier key/circuit, token identity/denomination/decimals, the meaning of statement[8], third output-note ownership, and independent auditor-key decryption. Do not upgrade any of these into verified claims.
+
+### Excluded local deployment attempt — archive only
+
+The attempted two-participant local Enygma Private Network stack did not complete. Transfer, settlement, and auditor-visibility workflows were not verified. This attempt is not counted as a successful experiment and is retained only in the recovery analysis and raw cleanup transcripts:
+
+- [Failure and recovery analysis](findings/rayls-enygma-two-participant-stack-recovery-analysis-2026-12-06.md)
+- [Container/network cleanup](evidence/raw/experiment-2/container-network-cleanup-2026-12-06.log)
+- [Storage preflight](evidence/raw/experiment-2/post-cleanup-storage-preflight-2026-12-06.log)
+- [Approved volume cleanup](evidence/raw/experiment-2/approved-volume-cleanup-2026-12-06.log)
+
 ## 8. Supplemental Rayls Enygma two-participant stack recovery review
 
 The failed stack's read-only inspection confirmed these runtime facts:
