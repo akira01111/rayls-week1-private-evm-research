@@ -200,6 +200,7 @@ The active area is intentionally compact and findings-oriented:
 | `findings/rayls-sovereign-local-runtime-verification-2026-12-06.md` | Pinned CLI and Axyl image provenance, local node initialization, three JSON-RPC results, and test limitations |
 | `findings/rayls-enygma-two-participant-stack-recovery-analysis-2026-12-06.md` | Source-based failure analysis for the incomplete two-participant Enygma stack, configuration dependencies, resource implications, and remaining runtime checks |
 | `evidence/raw/experiment-2/container-network-cleanup-2026-12-06.log` | User-provided terminal-output transcript documenting removal of old Experiment 2 containers/network and post-cleanup preservation checks for all six Experiment 2 volumes and the Experiment 1 volume |
+| `evidence/raw/experiment-2/post-cleanup-storage-preflight-2026-12-06.log` | User-provided terminal-output transcript confirming backup checksums, absence of old containers/network, all seven volumes and their sizes, Docker/VM capacity, and retained image IDs |
 | `findings/rayls-public-chain-rpc-verification.md` | Method and interpretation of the Public Chain RPC check |
 | `findings/rayls-public-chain-rpc-check.json` | Preserved RPC responses |
 | `findings/rayls-public-chain-rpc-ledger.csv` | Structured record of the RPC check |
