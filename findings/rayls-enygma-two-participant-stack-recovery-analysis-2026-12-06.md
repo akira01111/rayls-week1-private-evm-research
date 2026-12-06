@@ -77,15 +77,19 @@ Therefore, `--public-chain local` adds a third Axyl data volume to the two parti
 
 The local public-chain volume's actual size has not yet been measured in this environment. The previous approximately 5.37 GB measurements apply to the two participant-node volumes, not to the public-chain volume.
 
-### 3.3 Unresolved version/configuration discrepancy
+### 3.3 Source-version discrepancy and observed runtime
 
-The pinned CLI comments say that the pulled-image `:latest` contracts deployment supports the full commit-chain-only demo. However, the actual pulled-image deployment log in this experiment failed at Batch 2 with `PUBLIC_CHAIN_ID not set`.
+The pinned CLI source contains conflicting comments about the pulled `:latest` contracts deployment:
 
-These two pieces of evidence do not align.
+- `cmd/init.go` describes `--full` with pulled images as a 3.0.0-era deployment where the public chain is optional.
+- `internal/docker/docker_config.go` elsewhere describes the pulled `:latest` contracts image as the 3.0.1 `HUB_ENABLED`-aware deployment, while other comments in the same file describe the pulled deployment as 3.0.0-era.
+- The separately inspected contracts source at commit `ed8863885c8ed5d5d317d47a34c063907192687a` explicitly requires `PUBLIC_CHAIN_ID` in the Batch 2 deployment function.
 
-The cause cannot be resolved from the CLI source alone. Plausible items to inspect include the actual contracts image digest, the effective Compose environment, a retained/generated Compose file, and whether the running image matched the image generation assumed by the pinned CLI comments.
+These source comments and component-source observations do not establish unambiguously which contracts generation was present in the actual container used by the failed run. The runtime log itself does establish that the contracts process reached Batch 2 without `PUBLIC_CHAIN_ID`.
 
-**Current conclusion:** adding `--public-chain local` would supply `PUBLIC_CHAIN_ID=7331` and satisfy the observed missing-variable check if the deployment follows the inspected source path. It has not yet been runtime-tested as the recovery, and it should not be described as a proven fix for the image/configuration discrepancy.
+A mismatch between the CLI's image assumptions and the actual pulled image/configuration is a plausible explanation, but the immutable contracts image digest and effective Compose environment from the failed run have not yet been captured.
+
+**Current conclusion:** `--public-chain local` is a source-supported way to configure `PUBLIC_CHAIN_ID=7331`, the internal RPC endpoint, and an additional local public-chain node/volume. It is a candidate recovery path, not a proven end-to-end fix. Before another deployment, inspect the failed contracts container's immutable image digest and effective environment to understand the mismatch.
 
 ## 4. Registry configuration failure: source-supported causal chain
 
