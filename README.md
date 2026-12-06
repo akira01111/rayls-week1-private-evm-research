@@ -198,6 +198,7 @@ The active area is intentionally compact and findings-oriented:
 | `findings/rayls-access-visibility-matrix.csv` | Rayls access and visibility observations, including their limits |
 | `findings/rayls-chain-identifiers.md` | Sovereign and Public Chain ID evidence kept separate |
 | `findings/rayls-sovereign-local-runtime-verification-2026-12-06.md` | Pinned CLI and Axyl image provenance, local node initialization, three JSON-RPC results, and test limitations |
+| `findings/rayls-enygma-two-participant-stack-recovery-analysis-2026-12-06.md` | Source-based failure analysis for the incomplete two-participant Enygma stack, configuration dependencies, resource implications, and remaining runtime checks |
 | `findings/rayls-public-chain-rpc-verification.md` | Method and interpretation of the Public Chain RPC check |
 | `findings/rayls-public-chain-rpc-check.json` | Preserved RPC responses |
 | `findings/rayls-public-chain-rpc-ledger.csv` | Structured record of the RPC check |
