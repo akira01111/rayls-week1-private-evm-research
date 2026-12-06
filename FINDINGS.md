@@ -143,10 +143,10 @@ The additional source review identifies getter functions for the chain ID, admin
 
 ## 8. Supplemental Rayls Enygma two-participant stack recovery review
 
-The read-only preflight of the preserved failed stack now confirms the following runtime facts:
+The read-only preflight and subsequent approved container/network cleanup confirm the following runtime facts:
 
-- All 20 old Experiment 2 container objects were stopped; none was running.
-- All six old project volumes still exist and are still referenced by the stopped containers.
+- All 20 old Experiment 2 container objects were stopped before cleanup; the subsequent approved cleanup removed the old containers and project network.
+- Post-cleanup checks confirmed all six old project volumes still exist. The Experiment 1 volume was also verified as preserved.
 - All six backup archives passed `sha256sum -c SHA256SUMS`.
 - The failed Contracts container used image digest `sha256:2d11c35434cbea4e5ae606c04f91fbe7518b71c5c65973a429d466291a3b879d` and reported `PUBLIC_CHAIN_ENABLED=false`.
 - Both participant configurations are missing `PRIVACY_NODE_DEPLOYMENT_PROXY_REGISTRY` and `PUBLIC_CHAIN_DEPLOYMENT_PROXY_REGISTRY`, while `PNH_DEPLOYMENT_PROXY_REGISTRY` is set.
@@ -157,4 +157,4 @@ The missing Privacy Node registry is observed in both participant configs. The p
 
 The pinned CLI source supports `--public-chain local` as a candidate configuration for chain ID 7331 and the in-stack RPC endpoint. It also adds a third Axyl node and data volume. This is not yet a verified end-to-end recovery fix, and Docker disk capacity must be rechecked before deployment.
 
-See [Rayls Enygma two-participant stack recovery analysis](findings/rayls-enygma-two-participant-stack-recovery-analysis-2026-12-06.md). Experiment 2 remains NOT COMPLETE. The user has approved removal of the old Experiment 2 containers and network only; this has not yet been executed. No volume deletion has been approved, and the Experiment 1 volume remains excluded.
+See [Rayls Enygma two-participant stack recovery analysis](findings/rayls-enygma-two-participant-stack-recovery-analysis-2026-12-06.md). Experiment 2 remains NOT COMPLETE. The old Experiment 2 containers and project network have been removed. All six Experiment 2 volumes and the Experiment 1 volume remain preserved; no volume deletion has been approved or performed. The terminal result is retained in [the cleanup output transcript](evidence/raw/experiment-2/container-network-cleanup-2026-12-06.log).
