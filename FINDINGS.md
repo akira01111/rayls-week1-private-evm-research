@@ -143,20 +143,20 @@ The additional source review identifies getter functions for the chain ID, admin
 
 ## 8. Supplemental Rayls Enygma two-participant stack recovery review
 
-The read-only preflight and subsequent approved container/network cleanup confirm the following runtime facts:
+The failed stack's read-only inspection confirmed these runtime facts:
 
-- All 20 old Experiment 2 container objects were stopped before cleanup; the subsequent approved cleanup removed the old containers and project network.
-- Post-cleanup checks confirmed all six old project volumes still exist. The Experiment 1 volume was also verified as preserved.
-- All six backup archives passed `sha256sum -c SHA256SUMS`.
-- The failed Contracts container used image digest `sha256:2d11c35434cbea4e5ae606c04f91fbe7518b71c5c65973a429d466291a3b879d` and reported `PUBLIC_CHAIN_ENABLED=false`.
-- Both participant configurations are missing `PRIVACY_NODE_DEPLOYMENT_PROXY_REGISTRY` and `PUBLIC_CHAIN_DEPLOYMENT_PROXY_REGISTRY`, while `PNH_DEPLOYMENT_PROXY_REGISTRY` is set.
-- The governance DSN identifies user `governance`, host `postgres`, and database `governance`; its redacted password does not match the stopped PostgreSQL container's configured `POSTGRES_PASSWORD`.
-- Post-cleanup Docker storage remained at 11 GB available; `/tmp` had 28 GB available. RAM was 7.8 GiB total with 5.8 GiB available and no swap.
-- The six Experiment 2 volumes occupy approximately 11.57 GB in total. The two participant Axyl volumes are each approximately 5.37 GB; the Experiment 1 Axyl volume is 5.372 GB and remains preserved.
-- A fresh setup with two new participant nodes and `--public-chain local` would require three Axyl data volumes. If the third is similar in size to the existing participant volumes, those three volumes alone would be approximately 16.1 GB. This is an estimate, not a measurement, and already exceeds the current 11 GB Docker headroom before additional service-volume growth.
+- The Contracts container used image digest `sha256:2d11c35434cbea4e5ae606c04f91fbe7518b71c5c65973a429d466291a3b879d` and reported `PUBLIC_CHAIN_ENABLED=false`.
+- Both participant configurations lacked `PRIVACY_NODE_DEPLOYMENT_PROXY_REGISTRY` and `PUBLIC_CHAIN_DEPLOYMENT_PROXY_REGISTRY`, while `PNH_DEPLOYMENT_PROXY_REGISTRY` was set.
+- The governance DSN identified user `governance`, host `postgres`, and database `governance`; its redacted password did not match the stopped PostgreSQL container's configured `POSTGRES_PASSWORD`.
+- The registry dependency chain is strongly supported by pinned Contracts source, but the causal link has not been independently proven.
+- The exact database-role password stored in the old PostgreSQL data directory and the image-to-source provenance remain unknown.
 
-The missing Privacy Node registry is observed in both participant configs. The pinned Contracts deployment sequence makes it a strongly supported inference that the missing registry is downstream of the Batch 2 abort, but the causal link is not independently proven. The DSN-to-container-environment password mismatch is now directly observed; the password stored for the existing PostgreSQL role remains unknown because the persistent data directory may have been initialized earlier. The captured image digest is known, but its exact source-build provenance and packaged governance template have not been established.
+The user approved removal of old Experiment 2 containers/network and then separately approved deletion of exactly six old Experiment 2 volumes. All six archives passed SHA-256 verification before and after deletion. The Experiment 1 volume remains preserved with its two exited containers; no Docker images were deleted.
 
-The pinned CLI source supports `--public-chain local` as a candidate configuration for chain ID 7331 and the in-stack RPC endpoint. It also adds a third Axyl node and data volume. This is not yet a verified end-to-end recovery fix, and Docker disk capacity must be rechecked before deployment.
+After volume deletion, Docker reported one remaining volume (Experiment 1, 5.372 GB), 13 images using 6.871 GB, and 12 GB filesystem headroom. The filesystem-level free-space result was 12 GB both immediately before and after volume deletion, so the Docker-reported logical sizes of deleted volumes must not be represented as equivalent physical space recovered.
 
-See [Rayls Enygma two-participant stack recovery analysis](findings/rayls-enygma-two-participant-stack-recovery-analysis-2026-12-06.md). Experiment 2 remains NOT COMPLETE. The old Experiment 2 containers and project network have been removed. All six Experiment 2 volumes and the Experiment 1 volume remain preserved; no volume deletion has been approved or performed. The cleanup transcript is retained in [the cleanup output log](evidence/raw/experiment-2/container-network-cleanup-2026-12-06.log), and the subsequent [post-cleanup storage preflight](evidence/raw/experiment-2/post-cleanup-storage-preflight-2026-12-06.log) records volume sizes and current capacity. The storage review makes current Docker capacity a blocker for a fresh three-Axyl-node deployment unless a capacity strategy is chosen.
+A source-supported lower-storage candidate exists: the pinned CLI provides an explicit `--public-chain rayls-testnet` preset for the full two-participant pulled-image stack. This uses the external Rayls Testnet (RPC `https://testnet-rpc.rayls.com/`, chain ID `7295799`) and does not add a third local Axyl node/data volume. It requires a user-funded deployer key held only in the stack's mode-0600 `.env` file and approximately 7 USDr for a fresh two-participant deployment according to the pinned CLI balance check. This is a configuration candidate, not a successful deployment. The official docs list the testnet RPC, chain ID and faucet.
+
+The Governance/PostgreSQL password mismatch remains to be reconciled before starting services. Current Docker storage headroom also needs a physical-allocation check before deployment. Experiment 2 remains NOT COMPLETE.
+
+See [the detailed Enygma recovery analysis](findings/rayls-enygma-two-participant-stack-recovery-analysis-2026-12-06.md), [old-container cleanup output](evidence/raw/experiment-2/container-network-cleanup-2026-12-06.log), [post-cleanup storage preflight](evidence/raw/experiment-2/post-cleanup-storage-preflight-2026-12-06.log), and [approved volume deletion output](evidence/raw/experiment-2/approved-volume-cleanup-2026-12-06.log).
