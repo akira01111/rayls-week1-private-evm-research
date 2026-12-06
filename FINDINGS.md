@@ -1,0 +1,105 @@
+# Findings — Rayls Deep Answer Week 1
+
+**Review date:** 6 December 2026 (Asia/Jakarta)  
+**Question:** What is a private EVM blockchain, and who offers one?
+
+## 1. Operational definition
+
+For this research, a **private EVM blockchain** is:
+
+> A distinct distributed blockchain ledger that executes EVM-compatible smart-contract bytecode and whose network membership or peer participation is restricted to an identified organization or bounded group, rather than being open to arbitrary public participation.
+
+This is an operational screening rule adopted for this research. It is not presented as a verbatim ISO definition. The exact term-level wording of ISO 22739:2024 was not inspected.
+
+A direct candidate must pass three gates:
+
+1. **Distinct ledger:** it provides or instantiates a blockchain ledger with blocks and a validation or block-production process.
+2. **EVM execution:** it executes EVM-compatible smart-contract bytecode through an identifiable execution environment. Solidity support, JSON-RPC compatibility, a chain ID, or a bridge alone is insufficient.
+3. **Bounded network participation:** admission, peer participation, or validator participation is restricted to an identified organization or bounded group at the network layer.
+
+These properties must remain distinct: private membership does not by itself prove confidential transactions; validator permissioning does not prove private read access; a contract allowlist does not create a private network; and EVM compatibility does not imply identical behavior across all forks, opcodes, precompiles, gas schedules, or system contracts.
+
+## 2. Provider findings
+
+| Offer | Finding | What the evidence supports |
+|---|---|---|
+| **Rayls Sovereign** | Leading direct private-EVM product candidate | Rayls describes an institution-operated EVM-compatible ledger. Current architecture documentation identifies Axyl consensus and a Reth execution layer. This is provider documentation supported by source observations, not an independent audit of a named customer deployment or a full EVM conformance test. |
+| **ZKsync Prividium** | Direct private-chain / Validium stack candidate | The documented architecture describes a private ZKsync Chain with its own sequencer and prover, off-chain state/transaction data, and a Proxy RPC authorization layer. The execution target and runtime for a named instance remain unresolved. |
+| **Polygon CDK** | Chain-building framework with an announced institution-private Validium configuration | The announcement is an official provider claim. The exact maintained implementation, AltDA server operation, and a named deployment were not verified. The reviewed OP Succinct AltDA documentation describes the feature as experimental / under active development. |
+| **Avalanche L1** | Sovereign L1 framework; private behavior is configuration-dependent | The documented `validatorOnly` setting is node-specific and defaults to false; full private P2P visibility requires the relevant setting on every validator. Transaction-submission and contract-deployer controls are separate. No named EVM L1 configuration was inspected. |
+| **Cosmos EVM** | EVM framework for Cosmos SDK chains | Documented address allow/deny controls govern selected contract calls and creation; they do not establish private validator membership or network-wide read privacy. |
+| **Kotal Operator** | Ethereum deployment tooling | It can help deploy private Ethereum networks; it is not itself a managed private-chain product. Current maintenance and production-support status remain unknown. |
+| **Hyperledger Besu** | EVM execution client | Besu can participate in private networks. Its local permissioning rules do not automatically impose a shared policy on every other operator. |
+| **Kaleido** | Managed blockchain platform with a Besu option | It can provision and operate permissioned networks, but it is not one specific EVM ledger. |
+
+The reviewed evidence set therefore supports **Rayls Sovereign** and **ZKsync Prividium** as the leading direct product/stack candidates. The remaining offers belong to different categories and must not be counted as interchangeable direct private-chain products.
+
+The provider search is bounded. It must not be described as an exhaustive market census.
+
+## 3. Rayls architecture and privacy boundary
+
+The following Rayls components are distinct:
+
+- **Rayls Sovereign:** the institution-operated ledger.
+- **Rayls Private Network:** a permissioned, multi-institution architecture connecting participant Sovereign ledgers through a shared Hub; it is not one single Sovereign ledger.
+- **Rayls Public Chain:** a separate permissionless public EVM Layer 1, not a private chain.
+- **Enygma:** a privacy protocol/framework used in Rayls environments, not a separate blockchain product. **Enygma Public** is described as a testnet pilot on the Public Chain, not a separate private-EVM chain.
+
+For cross-Hub activity in the Rayls Private Network, current provider documentation describes an operator-side view capability: the operator's governance services hold the operator view secret and the Governance Listener decrypts cross-Hub traffic, including Enygma transfers, DvP terms, and inter-chain message payloads. Activity confined to one Sovereign ledger does not cross the Hub and is outside this documented cross-Hub audit path.
+
+The Auditor Explorer is documented as a reader of data already decrypted by the Governance Listener; it does not perform the decryption itself. The Explorer documentation says it has no built-in login or roles. The documentation also says that anyone able to reach the Explorer or underlying Governance API can see the decrypted cross-chain view. Do **not** broaden this into a claim that the Governance API itself has no authentication mechanism in every deployment: API authentication and deployment ingress were not independently verified for a named customer environment.
+
+The operator's view capability is read-only with respect to spending; it does not provide the institution's spend key or spending authority. Named-deployment key custody, process isolation, network/API ACLs, and access to governance services or decrypted data remain **UNKNOWN**.
+
+## 4. Rayls chain identity: do not conflate Sovereign and Public Chain
+
+The chain ID evidence is summarized in [Rayls chain ID distinctions](findings/rayls-chain-identifiers.md).
+
+The key distinction is:
+
+- Rayls Sovereign documentation lists **487** for Production Mainnet and **2017** for the default Devnet configuration. These are documentation declarations, not runtime-verified Sovereign chain IDs.
+- The old Axyl `test-and-attest.sh` script paired `rpc.testnet.rayls` with `2017`, but the current Axyl repository documentation says the on-chain attestation script is retained for historical reference and is no longer part of the active build/release flow. It is not proof of a currently operating Sovereign Testnet endpoint.
+- The observed Rayls **Public Testnet** RPC endpoint `https://testnet-rpc.rayls.com` returns chain ID **7,295,799**. The previously captured Public Mainnet RPC check returned **72,957**. These public-chain observations do not verify Sovereign Mainnet or Devnet runtime identity.
+
+A DNS failure for the historical `rpc.testnet.rayls` hostname is not proof that a network does not exist or that another endpoint is unavailable.
+
+## 5. Personally checked public-chain RPC result
+
+A read-only RPC check dated 3 December 2026 called `eth_chainId`, `web3_clientVersion`, and `eth_blockNumber` against Rayls Public Mainnet and Public Testnet endpoints. The preserved record shows:
+
+| Endpoint | Chain ID (decimal) | Scope |
+|---|---:|---|
+| `https://mainnet-rpc.rayls.com/` | 72,957 | Rayls Public Mainnet |
+| `https://testnet-rpc.rayls.com/` | 7,295,799 | Rayls Public Testnet |
+
+This verifies those two public endpoints at the time and scope of the observation. It does not test private Sovereign membership, privacy, validator access, or runtime configuration. The exact UTC execution time and original request bodies were not preserved.
+
+## 6. Residual limitations
+
+The following remain unresolved and must not be relabelled as verified:
+
+- **Rayls:** named-deployment key custody, governance process isolation, network/API ACLs, and access to decrypted cross-Hub data.
+- **Rayls documentation:** exact `/docs/auditing` route/version discrepancy.
+- **Rayls Sovereign:** Mainnet `487` and default Devnet `2017` have not been confirmed by a runtime RPC check against a Sovereign node.
+- **ZKsync Prividium:** named deployment target/runtime/version, Proxy RPC exposure, forced L1-to-L2 transaction filtering, and data-availability/database configuration.
+- **Polygon CDK:** exact maintained private Validium implementation/release and named deployment.
+- **Avalanche L1:** named EVM chain, VM version, all validator visibility settings, allowed peers, transaction/deployer controls, and read/API exposure.
+- **EVM compatibility:** complete fork/opcode/precompile conformance for each offer.
+- **Provider coverage:** exhaustive market completeness.
+- **ISO terminology:** full ISO 22739:2024 definitions.
+
+These are evidence limitations, not proof that a provider lacks a feature, that a control is absent, or that a vulnerability exists.
+
+## 7. Canonical evidence records
+
+- [Full provider adjudication](findings/provider-adjudication.md)
+- [Provider adjudication matrix](findings/provider-adjudication.csv)
+- [Claim-to-source map](findings/claim-source-map.csv)
+- [Rayls access-visibility matrix](findings/rayls-access-visibility-matrix.csv)
+- [Rayls source observations](findings/stage7-approved-source-observations.csv)
+- [Rayls Public Chain RPC report](findings/rayls-public-chain-rpc-verification.md)
+- [Preserved RPC responses](findings/rayls-public-chain-rpc-check.json)
+- [RPC verification ledger](findings/rayls-public-chain-rpc-ledger.csv)
+- [Source registers](sources/)
+
+No named customer production deployment was independently audited, and no production security audit or penetration test was performed.

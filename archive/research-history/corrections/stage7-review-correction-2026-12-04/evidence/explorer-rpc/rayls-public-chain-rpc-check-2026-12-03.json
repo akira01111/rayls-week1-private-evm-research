@@ -1,0 +1,235 @@
+{
+  "record_id": "RAYLS-PUBLIC-CHAIN-RPC-BATCH-2-2026-12-03",
+  "research_project": "Rayls Week 1 private EVM research",
+  "capture_date": "2026-12-03",
+  "capture_timestamp_utc": null,
+  "capture_timestamp_status": "NOT_CAPTURED_IN_TERMINAL_OUTPUT",
+  "capture_provenance": "User-supplied terminal output from the second read-only Bash RPC batch.",
+  "method": {
+    "transport": "HTTPS JSON-RPC using curl",
+    "calls_per_public_endpoint": [
+      "eth_chainId",
+      "web3_clientVersion",
+      "eth_blockNumber"
+    ],
+    "read_only": true,
+    "transaction_methods_called": false,
+    "raw_request_body_capture": "NOT_AVAILABLE; request bodies were assembled by the shell script but not printed in the captured output.",
+    "raw_response_capture": "Available exactly as printed in the supplied terminal output; preserved below without normalization in raw_response_text.",
+    "timestamp_precision": "Date only; no execution timestamp in UTC was captured."
+  },
+  "public_chain_runtime_observations": {
+    "public_testnet": {
+      "network_scope": "RAYLS_PUBLIC_CHAIN_TESTNET",
+      "endpoint": "https://testnet-rpc.rayls.com/",
+      "http_status_by_call": 200,
+      "chain_id": {
+        "decimal": 7295799,
+        "hexadecimal": "0x6f5337",
+        "evidence_status": "RUNTIME VERIFIED",
+        "calculation_note": "Decimal value is the base-16 conversion of the raw eth_chainId result."
+      },
+      "client": {
+        "raw_client_version_result": "1.5.2 (08d5f4442b633a88e96ee80dca78d00613e4e943)",
+        "version_reported_by_endpoint": "1.5.2",
+        "commit_reported_by_endpoint": "08d5f4442b633a88e96ee80dca78d00613e4e943",
+        "commit_interpretation": "Client-reported build identifier; not independently mapped to an Axyl source commit or release tag."
+      },
+      "block_height": {
+        "hexadecimal": "0x19837aa",
+        "decimal": 26752938,
+        "calculation_note": "Decimal value is the base-16 conversion of the raw eth_blockNumber result."
+      },
+      "calls": [
+        {
+          "request": {
+            "method": "eth_chainId",
+            "jsonrpc_id": 1,
+            "raw_body": null,
+            "raw_body_capture_status": "NOT_CAPTURED_IN_TERMINAL_OUTPUT"
+          },
+          "http_status": 200,
+          "raw_response_text": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":\"0x6f5337\"}",
+          "parsed_response": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": "0x6f5337"
+          }
+        },
+        {
+          "request": {
+            "method": "web3_clientVersion",
+            "jsonrpc_id": 2,
+            "raw_body": null,
+            "raw_body_capture_status": "NOT_CAPTURED_IN_TERMINAL_OUTPUT"
+          },
+          "http_status": 200,
+          "raw_response_text": "{\"jsonrpc\":\"2.0\",\"id\":2,\"result\":\"1.5.2 (08d5f4442b633a88e96ee80dca78d00613e4e943)\"}",
+          "parsed_response": {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "result": "1.5.2 (08d5f4442b633a88e96ee80dca78d00613e4e943)"
+          }
+        },
+        {
+          "request": {
+            "method": "eth_blockNumber",
+            "jsonrpc_id": 3,
+            "raw_body": null,
+            "raw_body_capture_status": "NOT_CAPTURED_IN_TERMINAL_OUTPUT"
+          },
+          "http_status": 200,
+          "raw_response_text": "{\"jsonrpc\":\"2.0\",\"id\":3,\"result\":\"0x19837aa\"}",
+          "parsed_response": {
+            "jsonrpc": "2.0",
+            "id": 3,
+            "result": "0x19837aa"
+          }
+        }
+      ],
+      "scope_limitations": [
+        "This verifies the public Testnet RPC endpoint response at the time of the user-supplied check.",
+        "It does not verify a Rayls Sovereign/Privacy Node endpoint or a private institutional deployment.",
+        "No block hash, block contents, consensus proof, or endpoint operator identity was independently checked."
+      ]
+    },
+    "public_mainnet": {
+      "network_scope": "RAYLS_PUBLIC_CHAIN_MAINNET",
+      "endpoint": "https://mainnet-rpc.rayls.com/",
+      "http_status_by_call": 200,
+      "chain_id": {
+        "decimal": 72957,
+        "hexadecimal": "0x11cfd",
+        "evidence_status": "RUNTIME VERIFIED",
+        "calculation_note": "Decimal value is the base-16 conversion of the raw eth_chainId result."
+      },
+      "client": {
+        "raw_client_version_result": "1.5.3 (6611b476d571e09b10b7e580a82e218cd68696b0)",
+        "version_reported_by_endpoint": "1.5.3",
+        "commit_reported_by_endpoint": "6611b476d571e09b10b7e580a82e218cd68696b0",
+        "commit_interpretation": "Client-reported build identifier; not independently mapped to an Axyl source commit or release tag."
+      },
+      "block_height": {
+        "hexadecimal": "0xefc178",
+        "decimal": 15712632,
+        "calculation_note": "Decimal value is the base-16 conversion of the raw eth_blockNumber result."
+      },
+      "calls": [
+        {
+          "request": {
+            "method": "eth_chainId",
+            "jsonrpc_id": 1,
+            "raw_body": null,
+            "raw_body_capture_status": "NOT_CAPTURED_IN_TERMINAL_OUTPUT"
+          },
+          "http_status": 200,
+          "raw_response_text": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":\"0x11cfd\"}",
+          "parsed_response": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": "0x11cfd"
+          }
+        },
+        {
+          "request": {
+            "method": "web3_clientVersion",
+            "jsonrpc_id": 2,
+            "raw_body": null,
+            "raw_body_capture_status": "NOT_CAPTURED_IN_TERMINAL_OUTPUT"
+          },
+          "http_status": 200,
+          "raw_response_text": "{\"jsonrpc\":\"2.0\",\"id\":2,\"result\":\"1.5.3 (6611b476d571e09b10b7e580a82e218cd68696b0)\"}",
+          "parsed_response": {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "result": "1.5.3 (6611b476d571e09b10b7e580a82e218cd68696b0)"
+          }
+        },
+        {
+          "request": {
+            "method": "eth_blockNumber",
+            "jsonrpc_id": 3,
+            "raw_body": null,
+            "raw_body_capture_status": "NOT_CAPTURED_IN_TERMINAL_OUTPUT"
+          },
+          "http_status": 200,
+          "raw_response_text": "{\"jsonrpc\":\"2.0\",\"id\":3,\"result\":\"0xefc178\"}",
+          "parsed_response": {
+            "jsonrpc": "2.0",
+            "id": 3,
+            "result": "0xefc178"
+          }
+        }
+      ],
+      "scope_limitations": [
+        "This verifies the public Mainnet RPC endpoint response at the time of the user-supplied check.",
+        "It does not verify a Rayls Sovereign/Privacy Node endpoint or a private institutional deployment.",
+        "No block hash, block contents, consensus proof, or endpoint operator identity was independently checked."
+      ]
+    }
+  },
+  "source_cross_checks": {
+    "axyl_network_profile": {
+      "source_url": "https://github.com/raylsnetwork/axyl/blob/580419b6394b083f55bbd32c1ae2396c4a459d65/crates/infrastructure/types/src/network.rs",
+      "repository": "raylsnetwork/axyl",
+      "commit": "580419b6394b083f55bbd32c1ae2396c4a459d65",
+      "source_status": "SOURCE OBSERVATION",
+      "mapping": {
+        "mainnet": 72957,
+        "testnet": 7295799,
+        "devnet": 503,
+        "local": 487
+      },
+      "interpretation": "The observed Public Mainnet and Public Testnet RPC chain IDs match the Mainnet and Testnet values in this inspected Axyl source mapping.",
+      "limitation": "This match does not prove that these Axyl profile values are the chain IDs of every Sovereign or institution-operated Privacy Node deployment."
+    },
+    "public_network_documentation": {
+      "source_url": "https://github.com/raylsnetwork/rayls-sovereign-docs/blob/fb802b267a200771de61a89a3cebf14da708c6d8/docs/deploy/network/index.md",
+      "source_status": "OFFICIAL CLAIM / DOCUMENTATION",
+      "observation": "The deployment guide describes Rayls Mainnet as an external public settlement chain with chain ID 72957, separate from the participant-deployed Axyl Privacy Node and Besu Private Network Hub.",
+      "limitation": "Documentation is not itself a live runtime measurement."
+    },
+    "public_testnet_cli_preset": {
+      "source_url": "https://github.com/raylsnetwork/rayls-sovereign-cli/blob/c356f9211b168c643d8f25d26df709af7dc4dd92/internal/docker/docker_config.go",
+      "source_status": "SOURCE OBSERVATION",
+      "observation": "The official CLI source maps the rayls-testnet public-chain preset to https://testnet-rpc.rayls.com/ and chain ID 7295799.",
+      "limitation": "CLI source configuration is not itself a live runtime measurement."
+    },
+    "sovereign_documentation_claims": {
+      "source_url": "https://docs.rayls.com/docs/rayls-sovereign-architecture",
+      "mainnet_chain_id": 487,
+      "testnet_chain_id": 2017,
+      "evidence_status": "OFFICIAL CLAIM",
+      "limitation": "These Sovereign documentation claims are retained separately and are not replaced by the Public Chain runtime results."
+    }
+  },
+  "sovereign_testnet_runtime_attempt": {
+    "network_scope": "RAYLS_SOVEREIGN_TESTNET_CANDIDATE",
+    "candidate_endpoint": "https://rpc.testnet.rayls",
+    "candidate_source_url": "https://github.com/raylsnetwork/axyl/blob/580419b6394b083f55bbd32c1ae2396c4a459d65/etc/test/test-and-attest.sh",
+    "candidate_source_observation": "The inspected Axyl test-and-attest script declares RPC_ENDPOINT=https://rpc.testnet.rayls and CHAIN_ID=2017. The script was inspected only; it was not executed.",
+    "methods_attempted": [
+      "eth_chainId",
+      "net_version",
+      "web3_clientVersion",
+      "eth_blockNumber"
+    ],
+    "http_status": 0,
+    "curl_exit_code": 6,
+    "raw_error": "curl: (6) Could not resolve host: rpc.testnet.rayls",
+    "evidence_status": "UNRESOLVED",
+    "interpretation": "DNS resolution failed from the user terminal environment during this attempt.",
+    "explicit_non_inference": "This failure does not prove that the Sovereign Testnet endpoint or network is unavailable. No RPC server response was received and no chain ID was measured.",
+    "raw_request_body_capture_status": "NOT_CAPTURED_IN_TERMINAL_OUTPUT",
+    "capture_timestamp_utc": null
+  },
+  "claim_boundary": {
+    "public_testnet_7295799": "RUNTIME VERIFIED",
+    "public_mainnet_72957": "RUNTIME VERIFIED",
+    "axyl_network_id_mapping": "SOURCE OBSERVATION",
+    "sovereign_mainnet_487": "OFFICIAL CLAIM",
+    "sovereign_testnet_2017": "OFFICIAL CLAIM",
+    "sovereign_testnet_runtime": "UNRESOLVED",
+    "sovereign_chain_id_discrepancy_resolved": false
+  }
+}
