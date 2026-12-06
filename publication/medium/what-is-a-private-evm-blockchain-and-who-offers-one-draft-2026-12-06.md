@@ -1,6 +1,6 @@
 # What is a private EVM blockchain, and who offers one?
 
-A private EVM blockchain is a distinct distributed ledger that executes EVM-compatible smart-contract bytecode while restricting network membership to an identified organization or bounded participant group. That definition is about who can participate in the ledger, not automatically who can read every transaction or what every participant can do.
+A private EVM blockchain is a distinct distributed ledger that executes EVM-compatible smart-contract bytecode while restricting network membership to an identified organization or bounded participant group. In the evidence reviewed here, **Rayls Sovereign** and **ZKsync Prividium** are the two leading direct product/stack candidates; **Polygon CDK** and **Avalanche L1** are configurable frameworks, while **Cosmos EVM**, **Kotal**, **Besu** and **Kaleido** are an EVM framework, deployment tooling, an execution client and a managed platform, respectively.
 
 That distinction matters because "private", "permissioned", "EVM-compatible" and "confidential" are often used as though they describe the same feature. They do not.
 
