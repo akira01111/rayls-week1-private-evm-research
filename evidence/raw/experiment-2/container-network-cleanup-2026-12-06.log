@@ -1,0 +1,51 @@
+# User-provided terminal output transcript
+# Experiment 2 old-container and project-network cleanup
+# Date: 2026-12-06 (Asia/Jakarta)
+# Source: terminal output pasted by the user in the project conversation.
+# Note: the pasted shell-command text was visibly truncated/corrupted in transit.
+# The stdout/stderr result lines below are preserved as provided.
+# No credentials or secret values appear in this transcript.
+
+========== 1. SAFETY CHECKS ==========
+Safety checks passed.
+All six Experiment 2 volumes exist.
+Experiment 1 volume exists.
+No old project container is running.
+
+========== 2. REMOVE OLD CONTAINERS AND NETWORKS ==========
+[+] down 19/19
+ ✔ Container rayls-enygma-full-2p-governance-listener-1 Removed                                                                                               0.2s
+ ✔ Container rayls-enygma-full-2p-governance-flagger-1  Removed                                                                                               0.2s
+ ✔ Container rayls-enygma-full-2p-audit-explorer-1      Removed                                                                                               0.2s
+ ✔ Container rayls-enygma-full-2p-relayer-b-1           Removed                                                                                               0.2s
+ ✔ Container rayls-enygma-full-2p-relayer-a-1           Removed                                                                                               0.2s
+ ✔ Container rayls-enygma-full-2p-kos-a-1               Removed                                                                                               0.1s
+ ✔ Container rayls-enygma-full-2p-governance-api-1      Removed                                                                                               0.1s
+ ✔ Container rayls-enygma-full-2p-kos-b-1               Removed                                                                                               0.1s
+ ✔ Container rayls-enygma-full-2p-nats-1                Removed                                                                                               0.1s
+ ✔ Container rayls-enygma-full-2p-postgres-1            Removed                                                                                               0.2s
+ ✔ Container rayls-enygma-full-2p-contracts-1           Removed                                                                                               0.2s
+ ✔ Container rayls-enygma-full-2p-certs-init-1          Removed                                                                                               0.1s
+ ✔ Container rayls-enygma-full-2p-private-network-hub-1 Removed                                                                                               0.1s
+ ✔ Container rayls-enygma-full-2p-proofs-api-1          Removed                                                                                               0.1s
+ ✔ Container rayls-enygma-full-2p-privacy-node-a-1      Removed                                                                                               0.1s
+ ✔ Container rayls-enygma-full-2p-privacy-node-b-1      Removed                                                                                               0.1s
+ ✔ Container rayls-enygma-full-2p-privacy-node-b-init-1 Removed                                                                                               0.0s
+ ✔ Container rayls-enygma-full-2p-privacy-node-a-init-1 Removed                                                                                               0.0s
+ ✔ Network rayls-enygma-full-2p_default                 Removed                                                                                               0.1s
+
+========== 3. VERIFY VOLUMES WERE PRESERVED ==========
+PRESERVED: rayls-enygma-full-2p_commit-chain-data
+PRESERVED: rayls-enygma-full-2p_postgres-data
+PRESERVED: rayls-enygma-full-2p_privacy-node-a-data
+PRESERVED: rayls-enygma-full-2p_privacy-node-b-data
+PRESERVED: rayls-enygma-full-2p_rayls-certs
+PRESERVED: rayls-enygma-full-2p_shared-config
+PRESERVED: rayls-sovereign-node-test-c356f921_privacy-node-a-data
+
+========== 4. VERIFY OLD CONTAINERS ==========
+No old project containers remain.
+
+========== CLEANUP COMPLETE ==========
+Containers and project networks removed.
+Images and all checked volumes preserved.
