@@ -65,14 +65,16 @@ The Stage 4–7 records and the 5 December 2026 synthesis establish the followin
 
 ### 8.1 — Final research adjudication
 
-- Freeze the operational definition and its limitations for the Week 1 article.
-- Finalize the three qualification tests: distinct blockchain ledger, EVM bytecode execution, and bounded network participation.
-- Keep network privacy, permissioned actions, EVM execution, and transaction confidentiality as separate dimensions.
-- Finalize the provider comparison and the offer-type categories. Do not call frameworks, clients, tooling, or managed platforms direct private-chain products.
-- Review material claims and contradictions against primary sources and the central evidence records.
-- Preserve the known limitations, including lack of named production deployment verification.
+- [x] Retain Stage 4 working definition v0.1 as historical; adopt the clarified Stage 8 operational definition v0.2 for the Week 1 answer.
+- [x] Lock three qualification gates: distinct ledger, EVM bytecode execution, and bounded network participation.
+- [x] Separate network membership, permissioned actions, read visibility, EVM execution, and transaction confidentiality.
+- [x] Adjudicate direct product/stack candidates and distinguish frameworks, EVM frameworks, tooling, clients, managed platforms, and exclusions.
+- [x] Review current official product documentation and pinned source observations; preserve provider claims versus source observations versus inference.
+- [x] Preserve residual UNKNOWNs and named-deployment limitations.
 
-**Deliverable:** reviewed final provider comparison and claim-to-source map.
+**Deliverables:** `research/stage8-final-research-adjudication-2026-12-06.md` and `research/stage8-provider-adjudication-matrix-2026-12-06.csv`.
+
+**8.1 disposition:** COMPLETE for the Week 1 operational definition and provider taxonomy. This is not a named-deployment audit, production survey, or exhaustive market census.
 
 ### 8.2 — Publication-blocker review and personally checked item
 
@@ -180,9 +182,7 @@ Stage 8 may be marked COMPLETE only when all criteria below are satisfied:
 
 ## 9. Stage 8 status and next action
 
-**Stage 8 is IN_PROGRESS as of 6 December 2026.** Work package 8.0 has completed repository baseline and status consistency work. The live quest page/deadline/submission rules are still unverified and must be checked before publication or submission.
-
-The next execution step is **8.1 — Final research adjudication**. Do not jump directly into drafting the article before the publication-blocker review and evidence freeze.
+**Stage 8 is IN_PROGRESS as of 6 December 2026.** Work package 8.0 is complete for repository baseline/status consistency; live quest page/deadline/submission rules remain unverified. Work package 8.1 is complete for the operational definition and provider taxonomy. The next execution step is **8.2 — Publication-blocker review and personally checked item**. Do not draft before this review and the subsequent evidence freeze.
 
 ## 10. Key repository references
 
