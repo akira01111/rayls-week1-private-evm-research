@@ -121,25 +121,28 @@ This means the KOS/Relayer registry error should not currently be classified as 
 
 ## 5. Governance PostgreSQL authentication failure
 
+A further source comparison identifies a concrete credential mismatch between the pinned CLI's generated PostgreSQL service and the separately inspected contracts configuration template.
+
 The pinned CLI Compose source configures the shared PostgreSQL service with:
 
 - user: `governance`
 - database: `governance`
-- a fixed development password
+- a development password (value intentionally not reproduced here)
 - persistent volume: `postgres-data`
 
-The same database service is also used for participant CTS/relayer databases. Governance services read a configuration file from the shared `/parfin` volume, written as part of the contracts/Hub deployment process.
+The contracts source template at commit `ed8863885c8ed5d5d317d47a34c063907192687a`, file `docker/dev/parfin-env-templates/pnh-governance-api/.env`, sets `DATABASE_CONNECTIONSTRING` for the same database/user but uses a different development password (value intentionally redacted).
 
-The observed error was a password-authentication failure for user `governance`. The error alone does not identify which side of the credential pair is wrong.
+If the contracts image used in the failed stack contains this template unchanged, the governance API and listener would attempt to authenticate with a password that does not match the PostgreSQL service's configured password. That is a direct, technically plausible explanation for the observed:
 
-Two plausible failure mechanisms remain:
+`FATAL: password authentication failed for user "governance"`.
 
-1. The reused PostgreSQL data volume contains a role password initialized by a previous stack configuration. Reusing the volume does not reinitialize the database role merely because the current Compose environment contains a password value.
-2. The governance connection string written into the shared configuration volume does not match the credentials with which the current PostgreSQL role was initialized.
+This is stronger than the earlier generic stale-volume hypothesis. However, it is still a source-level mismatch, not proof of the exact runtime image contents. The pulled `rayls-contracts:latest` image digest and the actual governance `.env` from the preserved `shared-config` volume have not yet been captured.
 
-The current evidence does not distinguish these possibilities. The actual governance database connection string (with its password redacted), the PostgreSQL container's effective non-secret settings, and the origin/state of the reused database volume must be checked.
+A second possibility remains: the PostgreSQL data volume was initialized under a previous password. The Postgres initialization environment does not rewrite an existing role password in an already-initialized data directory merely because a later Compose environment supplies a different value.
 
-**Evidence classification:** OBSERVED authentication failure; ROOT CAUSE UNKNOWN. Reused-volume credential drift is plausible but not yet proven.
+**Required runtime confirmation:** inspect the governance connection string without printing its password, compare its username/database/password match status with the stopped PostgreSQL container's effective Compose environment, and record the contracts image's immutable digest. Do not print or commit either password.
+
+**Evidence classification:** OBSERVED authentication failure; SOURCE OBSERVATION of a mismatched default credential pair; STRONGLY SUSPECTED root cause if the deployed contracts image contains the inspected template; runtime confirmation pending.
 
 ## 6. Resource feasibility
 
@@ -224,6 +227,7 @@ These component repositories were inspected at the exact source commits shown. T
 - [Contracts Privacy Node deployment task — commit `ed8863885c8ed5d5d317d47a34c063907192687a`](https://github.com/raylsnetwork/rayls-sovereign-contracts/blob/ed8863885c8ed5d5d317d47a34c063907192687a/hardhat/tasks/deploy/privacy-node.ts)
 - [Contracts Batch 2 implementation — same commit](https://github.com/raylsnetwork/rayls-sovereign-contracts/blob/ed8863885c8ed5d5d317d47a34c063907192687a/hardhat/tasks/deploy/privacy-node-batches.ts)
 - [Contracts deployment shell orchestration — same commit](https://github.com/raylsnetwork/rayls-sovereign-contracts/blob/ed8863885c8ed5d5d317d47a34c063907192687a/docker/dev/deploy_contracts.sh)
+- [Contracts PNH Governance baseline environment template — same commit](https://github.com/raylsnetwork/rayls-sovereign-contracts/blob/ed8863885c8ed5d5d317d47a34c063907192687a/docker/dev/parfin-env-templates/pnh-governance-api/.env) — contains the governance database connection-string default compared against the CLI Compose PostgreSQL environment.
 - [Relayer local-development resource note — commit `b01b427de4cfc2ac66e75eba0d5070b73a3b137c`](https://github.com/raylsnetwork/rayls-sovereign-relayer/blob/b01b427de4cfc2ac66e75eba0d5070b73a3b137c/docs/dev/README.md)
 
 ---
