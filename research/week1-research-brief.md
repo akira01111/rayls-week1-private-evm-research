@@ -40,13 +40,19 @@ The handoff says the supplied quest brief gives a Week 1 close of 6 December 202
 
 Prior research titled “How can financial institutions make private transactions on a public blockchain?” and its repository are separate. Earlier methods may inform the process, but earlier transaction evidence must not be reused as if it answers this question.
 
-## Current status
+## Current status — updated 6 December 2026
 
-- Question/title: locked.
-- Stage 1 discovery synthesis: received; not treated as independent verification.
-- Definition: open.
-- Provider qualification criteria and matrix: not finalized.
-- Rayls architecture: open for fresh verification.
-- Auditor documentation discrepancy: unresolved.
-- Original technical check: not selected.
-- Article and video: not started; gated on research review.
+- **Question/title:** locked — "What is a private EVM blockchain, and who offers one?"
+- **Early discovery history:** the handoff records a Stage 1 discovery synthesis as received; it was not treated as independent verification. The current repository branch does not contain dedicated Stage 2 or Stage 3 stage reports, so their detailed activities and exit decisions are not reconstructed here.
+- **Stage 4:** complete for starting provider screening, with operational working definition v0.1. Full ISO 22739:2024 term-level wording remains UNKNOWN; additional taxonomy questions remain open.
+- **Stage 5:** initial provider screening completed; its classifications were explicitly preliminary.
+- **Stage 6:** partial documentation/source verification and Polygon/Avalanche follow-up completed. It is not a runtime audit or named-deployment survey.
+- **Stage 7:** CLOSED on 5 December 2026 at documentation/source-review scope, following explicit user sign-off. Its final closure checklist and validation summary govern the closure record.
+- **Provider synthesis:** the 5 December research synthesis and supplemental provider discovery are available. Direct product/stack candidates in the reviewed evidence remain Rayls Sovereign and ZKsync Prividium Ledger; other offers retain their distinct framework, tooling, client, or managed-platform classifications.
+- **Residual UNKNOWNs:** ST7-R16, ST7-R17, ST7-P05, and ST7-PC05 remain unresolved. They are not converted to PASS and are not automatically publication blockers if accurately scoped and disclosed.
+- **Personally checked technical item:** not yet selected or recorded for the Week 1 publication requirement.
+- **Medium article:** not started; publication gate remains open.
+- **YouTube deliverable:** planned but not started; publication gate remains open.
+- **Stage 8:** DEFINED_NOT_STARTED as of 6 December 2026. Its scope and exit criteria are in `research/stage8-research-finalization-and-publication-plan-2026-12-06.md`.
+
+This status update supersedes the earlier preliminary status bullets above; it does not rewrite the historical findings in the dated Stage 4–7 records.

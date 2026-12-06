@@ -5,7 +5,7 @@
 **Branch:** `stage7-correction-integration-2026-12-04`  
 **Parent baseline:** `b611b437d7556e5cfacffffc6b3d42d40771c3cb`  
 **Scope:** Eight user-approved source-code observations across Rayls, ZKsync Prividium and Avalanche L1.  
-**Disposition:** Additive evidence record only. Stage 7 remains OPEN; Stage 8 remains HELD.
+**Disposition at review date (4 December 2026):** Additive evidence record only. Stage 7 was OPEN and Stage 8 was HELD at the time this addendum was prepared. **Status update (6 December 2026):** Stage 7 was formally CLOSED on 5 December 2026 at documentation/source-review scope; Stage 8 is now DEFINED_NOT_STARTED under the Stage 8 plan dated 6 December 2026. No technical finding in this addendum is changed by this status note.
 
 ## 1. Purpose and review standard
 
@@ -131,4 +131,4 @@ The addendum was reviewed against the pinned source paths and the Stage 7 correc
 
 The user-approved exclusion `ST7-B03` is intentionally absent. Existing Stage 7 artefacts are not replaced by this addendum.
 
-**Stage 7 remains OPEN.** This addendum records the eight accepted source observations but does not resolve the remaining deployment-level unknowns or constitute user sign-off to close Stage 7. **Stage 8 remains HELD.**
+**Historical disposition at the time of this addendum (4 December 2026):** Stage 7 was OPEN and Stage 8 was HELD. Stage 7 was subsequently closed on 5 December 2026 at documentation/source-review scope. This addendum remains an eight-item source-observation record only; it does not resolve deployment-level unknowns or provide runtime verification. Stage 8 was defined, but not started, on 6 December 2026.

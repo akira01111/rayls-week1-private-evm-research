@@ -5,7 +5,7 @@
 **Repository:** `akira01111/rayls-week1-private-evm-research`  
 **Research snapshot:** 5 December 2026 (Asia/Jakarta)  
 **Target branch:** `stage7-correction-integration-2026-12-04`  
-**Status:** Week 1 research synthesis and supplemental provider discovery are documented. Stage 7 remains **OPEN**; Stage 8 remains **HELD**. Medium and YouTube publication drafts have not started.
+**Status (6 December 2026):** Stages 4–7 research records and the Week 1 synthesis are documented. Stage 7 is **CLOSED** at documentation/source-review scope. Stage 8 is **DEFINED_NOT_STARTED** under the approved project plan; Medium and YouTube drafts have not started.
 
 ## Purpose
 
@@ -92,8 +92,8 @@ The file `research/provider-qualification-matrix.csv` is an early handoff/scaffo
 - [x] Rayls architecture and access-boundary review/correction evidence recorded in Stage 7 materials.
 - [x] Week 1 research synthesis and provider comparison prepared.
 - [x] Supplemental GitHub discovery and pinned-source review added on 5 December 2026.
-- [ ] Stage 7 formally closed.
-- [ ] Stage 8 started (currently held).
+- [x] Stage 7 formally closed on 5 December 2026 at documentation/source-review scope.
+- [ ] Stage 8 started (defined on 6 December 2026; work has not started).
 - [ ] Medium article drafted and reviewed.
 - [ ] YouTube/video deliverable prepared.
 
