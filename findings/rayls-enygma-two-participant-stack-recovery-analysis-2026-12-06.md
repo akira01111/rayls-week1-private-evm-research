@@ -4,8 +4,9 @@
 **Repository:** `akira01111/rayls-week1-private-evm-research`  
 **Target branch:** `findings-only-cleanup-2026-12-06`  
 **Experiment status:** Experiment 2 NOT COMPLETE  
-**Review type:** Pinned-source analysis plus previously captured local deployment logs  
-**Destructive actions:** None performed
+**Review type:** Pinned-source analysis, initial deployment logs, and read-only inspection of the preserved failed stack
+**Latest preflight:** 6 December 2026; backup checksums and runtime configuration comparisons completed  
+**Destructive actions:** None performed; old-container/network cleanup approved by the user but not yet executed; volume deletion not approved
 
 ## 1. Scope
 
@@ -42,7 +43,7 @@ The user-provided logs showed:
 
 The CLI also reported reuse of six existing project volumes and that the deployment was one-shot while the OpenZeppelin manifests remained present. A later retry therefore did not constitute a clean contract deployment.
 
-The logs establish the errors and container states shown above. They do not independently establish the underlying cause of every service failure.
+The logs establish the errors and container states shown above. A subsequent read-only inspection on 6 December 2026 confirmed that all 20 old stack container objects were stopped (`Exited`) and that the six project volumes still existed. No deployment, cleanup, or volume mutation was performed during that inspection.
 
 ## 3. Pinned CLI source review: public-chain behavior
 
@@ -87,9 +88,16 @@ The pinned CLI source contains conflicting comments about the pulled `:latest` c
 
 These source comments and component-source observations do not establish unambiguously which contracts generation was present in the actual container used by the failed run. The runtime log itself does establish that the contracts process reached Batch 2 without `PUBLIC_CHAIN_ID`.
 
-A mismatch between the CLI's image assumptions and the actual pulled image/configuration is a plausible explanation, but the immutable contracts image digest and effective Compose environment from the failed run have not yet been captured.
+The read-only inspection has now captured the failed Contracts container's immutable image identity:
 
-**Current conclusion:** `--public-chain local` is a source-supported way to configure `PUBLIC_CHAIN_ID=7331`, the internal RPC endpoint, and an additional local public-chain node/volume. It is a candidate recovery path, not a proven end-to-end fix. Before another deployment, inspect the failed contracts container's immutable image digest and effective environment to understand the mismatch.
+- Image reference: `public.ecr.aws/w0k9o1t3/rayls-demo/rayls-contracts:latest`
+- Image ID: `sha256:2d11c35434cbea4e5ae606c04f91fbe7518b71c5c65973a429d466291a3b879d`
+- Repository digest: `public.ecr.aws/w0k9o1t3/rayls-demo/rayls-contracts@sha256:2d11c35434cbea4e5ae606c04f91fbe7518b71c5c65973a429d466291a3b879d`
+- Effective container environment reported `PUBLIC_CHAIN_ENABLED=false`.
+
+This confirms the exact image digest and that the failed Contracts container was configured with the public-chain feature disabled. It does not yet map that image digest to the separately inspected Contracts source commit or establish exactly which template/configuration was packaged in the image. The preflight output did not establish values for `PUBLIC_CHAIN_RPC_URL` or `PUBLIC_CHAIN_ID`; they should not be assumed absent solely from the `PUBLIC_CHAIN_ENABLED` line.
+
+**Current conclusion:** `--public-chain local` is a source-supported way to configure `PUBLIC_CHAIN_ID=7331`, the internal RPC endpoint, and an additional local public-chain node/volume. It is a candidate recovery path, not a proven end-to-end fix. The image digest is now known, but the image-to-source provenance and the complete effective environment remain unresolved.
 
 ## 4. Registry configuration failure: source-supported causal chain
 
@@ -115,9 +123,19 @@ This provides a strong source-supported explanation for the observed sequence:
 
 The same general dependency applies to the private relayer, whose inspected config also requires a Privacy Node registry value.
 
-**Evidence classification:** STRONGLY SUPPORTED INFERENCE. The source explains how the failure can occur, but the actual archived `.A.env` and `.B.env` files have not yet been inspected. The missing key must be checked in those files before this is upgraded to a runtime-confirmed root cause.
+**New runtime inspection:** the preserved shared-config volume was inspected without exposing secret values. Both participant files showed:
 
-This means the KOS/Relayer registry error should not currently be classified as an independent root cause. It may be downstream of the failed contracts deployment.
+| Key | Participant A | Participant B |
+|---|---|---|
+| `PRIVACY_NODE_DEPLOYMENT_PROXY_REGISTRY` | MISSING | MISSING |
+| `PNH_DEPLOYMENT_PROXY_REGISTRY` | SET | SET |
+| `PUBLIC_CHAIN_DEPLOYMENT_PROXY_REGISTRY` | MISSING | MISSING |
+
+This confirms the required Privacy Node registry was absent from both participant configurations and that the PNH registry was present. The Public Chain registry was also absent.
+
+**Evidence classification:** the missing participant registry values are now **OBSERVED** in the preserved configuration. The causal explanation remains a **STRONGLY SUPPORTED INFERENCE**: the inspected Contracts source shows that the Privacy Node registry is emitted and written to participant files only after the relevant deployment succeeds, while Batch 2 aborts when `PUBLIC_CHAIN_ID` is unavailable. The source sequence explains the observed state, but does not by itself prove that no other process or configuration issue contributed.
+
+The KOS/Relayer registry error should therefore not be treated as a separate confirmed root cause. The missing values are confirmed; the deployment failure as their cause remains a strongly supported inference.
 
 ## 5. Governance PostgreSQL authentication failure
 
@@ -140,9 +158,11 @@ This is stronger than the earlier generic stale-volume hypothesis. However, it i
 
 A second possibility remains: the PostgreSQL data volume was initialized under a previous password. The Postgres initialization environment does not rewrite an existing role password in an already-initialized data directory merely because a later Compose environment supplies a different value.
 
-**Required runtime confirmation:** inspect the governance connection string without printing its password, compare its username/database/password match status with the stopped PostgreSQL container's effective Compose environment, and record the contracts image's immutable digest. Do not print or commit either password.
+**New runtime inspection:** the preserved governance connection string was checked with its credential value redacted. It reported user `governance`, host `postgres`, and database `governance`. Its password did **not** match the `POSTGRES_PASSWORD` configured in the stopped PostgreSQL container. No password value was printed or committed. The Contracts image digest was also captured and is recorded in Section 3.
 
-**Evidence classification:** OBSERVED authentication failure; SOURCE OBSERVATION of a mismatched default credential pair; STRONGLY SUSPECTED root cause if the deployed contracts image contains the inspected template; runtime confirmation pending.
+This confirms a runtime configuration mismatch between the governance DSN and the PostgreSQL container's current Compose environment. It strengthens the password-mismatch diagnosis beyond a source-template comparison. It does **not**, by itself, prove the password stored for the `governance` role inside the already-initialized PostgreSQL data directory. The persistent database volume may have been initialized earlier with a different role password, because changing the container's initialization environment does not retroactively rewrite an existing database role.
+
+**Evidence classification:** OBSERVED PostgreSQL authentication failure; OBSERVED DSN-to-container-environment password mismatch; source-level mismatch between defaults; exact password of the existing database role remains UNKNOWN. Do not print or commit either password.
 
 ## 6. Resource feasibility
 
@@ -160,9 +180,11 @@ The backup archive directory is on the separate `/tmp` filesystem. Its 11 GB siz
 
 The Relayer repository's developer documentation describes approximately 3 GB of memory use for its two-participant local development environment. That is contextual documentation, not a measurement of this exact CLI stack or Codespaces session.
 
+The latest read-only preflight reported 7.8 GiB total RAM, 132 MiB immediately free, and 5.8 GiB available. The distinction matters because most memory not listed as immediately free was in cache/buffers and remains available to the system. Docker's data-root filesystem had 11 GB available (`32 GB` total, `19 GB` used). The separate `/tmp` filesystem had 28 GB available (`44 GB` total, `15 GB` used). `docker system df` reported 13 images using 6.871 GB, 20 stopped containers using 24.2 MB, seven volumes using 16.94 GB, and no build cache. The six failed-stack volumes account for the old project data; the seventh volume is outside the six-volume cleanup set and must not be inferred to be safe for deletion.
+
 The previous logs do not establish OOM as the cause of the service failures. The reported exit code 137 occurred during stack shutdown and is insufficient by itself to prove an out-of-memory kill.
 
-**Current conclusion:** storage headroom is the clearest quantified risk if a third Axyl volume is enabled. RAM/CPU require monitoring, but the evidence does not justify claiming that OOM is inevitable.
+**Current conclusion:** the 11 GB of Docker free space is the clearest quantified constraint before another stack deployment. The third Axyl volume's actual size remains unknown. RAM/CPU require monitoring, but the evidence does not justify claiming that OOM is inevitable.
 
 ## 7. Backup and data-safety status
 
@@ -170,30 +192,31 @@ The six volumes associated with the failed Enygma project were archived under:
 
 `/tmp/rayls-enygma-volume-backup-20261206/`
 
-The user-provided terminal output confirms:
+The latest user-provided terminal output confirms:
 
-- all six expected project volumes were archived;
-- all six tar archives passed a `tar -tf` listing/integrity check;
-- SHA-256 hashes were generated into `SHA256SUMS`;
-- the archive directory occupied approximately 11 GB;
-- approximately 28 GB remained available on `/tmp`.
+- all six expected project volumes still exist and carry the `rayls-enygma-full-2p` Compose project label;
+- all six archives passed `sha256sum -c SHA256SUMS` with `OK`;
+- the earlier `tar -tf` listing checks had also passed;
+- approximately 28 GB remained available on `/tmp` at the latest preflight.
 
-The shown terminal output generated the SHA-256 manifest but did not show a subsequent `sha256sum -c SHA256SUMS` verification. That check remains pending.
+The latest Docker inventory showed that the stopped container objects still reference the six old volumes. No container was running, but the containers had not yet been removed. This is why the volume references remain visible and why removing only old container/network objects is the next safe cleanup step.
 
-No volume has been deleted. In particular, the Experiment 1 volume `rayls-sovereign-node-test-c356f921_privacy-node-a-data` must remain untouched.
+No volume has been deleted. In particular, the Experiment 1 volume `rayls-sovereign-node-test-c356f921_privacy-node-a-data` remains outside the target list and must remain untouched.
 
-## 8. Required read-only checks before cleanup or another deployment
+## 8. Read-only preflight results and remaining checks
 
-Before removing any volume or starting another full stack, inspect the preserved failed deployment to establish:
+The read-only preflight has now completed. It confirmed:
 
-1. Whether `PRIVACY_NODE_DEPLOYMENT_PROXY_REGISTRY` is present in each participant's `.A.env` and `.B.env` files.
-2. Whether the governance config file contains a database endpoint/user that matches the PostgreSQL configuration. Do not expose or commit the password.
-3. The exact contracts container image reference and immutable image digest used in the failed run.
-4. Whether the effective Compose environment contained `PUBLIC_CHAIN_ENABLED`, `PUBLIC_CHAIN_RPC_URL`, and `PUBLIC_CHAIN_ID`.
-5. Whether the retained Compose file or environment differed from the pinned CLI-generated defaults.
-6. Re-run `sha256sum -c SHA256SUMS` against the six backups.
+1. `PRIVACY_NODE_DEPLOYMENT_PROXY_REGISTRY` is missing from both participant configuration files. `PNH_DEPLOYMENT_PROXY_REGISTRY` is set for both; `PUBLIC_CHAIN_DEPLOYMENT_PROXY_REGISTRY` is missing for both.
+2. The governance DSN points to host `postgres`, database `governance`, and user `governance`. Its password does not match the password configured in the stopped PostgreSQL container. Credential values were redacted.
+3. The failed Contracts image reference and immutable digest are recorded in Section 3.
+4. `PUBLIC_CHAIN_ENABLED=false` was present in the failed Contracts container's effective environment. The preflight output did not report `PUBLIC_CHAIN_RPC_URL` or `PUBLIC_CHAIN_ID`; their values remain unverified by this output.
+5. The old Compose file is located at `/tmp/rayls-enygma-full-2p/docker-compose.yaml`, with project working directory `/tmp/rayls-enygma-full-2p`. A full content comparison against the exact CLI-generated configuration has not yet been performed.
+6. All six backup archives passed `sha256sum -c SHA256SUMS`.
 
-The first four checks should be read-only and must redact credential values. Their output should be reviewed before cleanup.
+The preflight also confirmed that all 20 old stack container objects were stopped and that all six target volumes still exist. The container objects still reference their corresponding volumes. No containers, networks, images, configurations, or volumes were modified by the inspection.
+
+Remaining read-only questions are the exact governance role password stored in the persistent PostgreSQL data directory, the content/configuration bundled into the pulled Contracts image at the captured digest, and whether the retained Compose configuration differs from the pinned CLI output.
 
 ## 9. Recovery decision
 
@@ -207,7 +230,7 @@ The source review supports the following cautious path:
 6. Verify the Hub and both participants, then test the A→B transfer, settlement, and auditor visibility independently.
 7. Record any unresolved or failed stage as such.
 
-No destructive cleanup is authorized by this report. Removing the six failed Enygma volumes still requires explicit user approval. The Experiment 1 volume is excluded from any cleanup allowlist.
+The user has explicitly approved removing the old Experiment 2 container and network objects only. This cleanup has **not yet been executed**. It must use the old Compose project and configuration without the `-v` option, and must not request image removal. The six old Enygma volumes remain preserved. Deleting any of those six volumes requires separate explicit user approval. The Experiment 1 volume is excluded from any cleanup allowlist.
 
 ## 10. Source provenance
 
@@ -232,6 +255,6 @@ These component repositories were inspected at the exact source commits shown. T
 
 ---
 
-**Current finding:** the missing Privacy Node registry required by KOS/Relayer is strongly consistent with the upstream contracts deployment aborting before the participant environment files are written. The PostgreSQL authentication failure and the mismatch between the observed contracts runtime and the pinned CLI's expected pulled-image behavior remain unresolved pending read-only inspection of the preserved stack state.
+**Current finding:** the failed stack's read-only inspection confirms that the Contracts container used image digest `sha256:2d11c35434cbea4e5ae606c04f91fbe7518b71c5c65973a429d466291a3b879d` with `PUBLIC_CHAIN_ENABLED=false`; both participant configs lack the Privacy Node registry and Public Chain registry while retaining the PNH registry; and the governance DSN password does not match the stopped PostgreSQL container's configured password. The registry dependency chain is strongly supported by pinned source, while the exact original database-role password and image-to-source provenance remain unknown. All six volume backups passed SHA-256 verification. Old container/network cleanup is approved but not executed; volume deletion is not approved.
 
 **Experiment 2 status: NOT PASS / NOT COMPLETE.**
