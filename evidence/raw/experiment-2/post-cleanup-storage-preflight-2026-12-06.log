@@ -1,0 +1,90 @@
+# User-provided terminal output transcript
+# Experiment 2 post-cleanup storage and capacity inspection
+# Date: 6 December 2026 (Asia/Jakarta)
+# Source: terminal output pasted by the user in the project conversation.
+# Note: the shell-command text in the pasted message was truncated.
+# The terminal result below is preserved from the pasted output.
+# No containers, images, networks, or volumes were modified by this inspection.
+
+========== 1. BACKUP CHECKSUMS ==========
+/tmp/rayls-enygma-volume-backup-20261206/rayls-enygma-full-2p_commit-chain-data.tar: OK
+/tmp/rayls-enygma-volume-backup-20261206/rayls-enygma-full-2p_postgres-data.tar: OK
+/tmp/rayls-enygma-volume-backup-20261206/rayls-enygma-full-2p_privacy-node-a-data.tar: OK
+/tmp/rayls-enygma-volume-backup-20261206/rayls-enygma-full-2p_privacy-node-b-data.tar: OK
+/tmp/rayls-enygma-volume-backup-20261206/rayls-enygma-full-2p_rayls-certs.tar: OK
+/tmp/rayls-enygma-volume-backup-20261206/rayls-enygma-full-2p_shared-config.tar: OK
+
+========== 2. OLD PROJECT CONTAINERS ==========
+PASS: no old project containers remain.
+
+========== 3. OLD PROJECT NETWORK ==========
+PASS: old project network is absent.
+
+========== 4. VOLUME PRESENCE ==========
+PRESENT: rayls-enygma-full-2p_commit-chain-data | /var/lib/docker/volumes/rayls-enygma-full-2p_commit-chain-data/_data
+PRESENT: rayls-enygma-full-2p_postgres-data | /var/lib/docker/volumes/rayls-enygma-full-2p_postgres-data/_data
+PRESENT: rayls-enygma-full-2p_privacy-node-a-data | /var/lib/docker/volumes/rayls-enygma-full-2p_privacy-node-a-data/_data
+PRESENT: rayls-enygma-full-2p_privacy-node-b-data | /var/lib/docker/volumes/rayls-enygma-full-2p_privacy-node-b-data
+PRESENT: rayls-enygma-full-2p_rayls-certs | /var/lib/docker/volumes/rayls-enygma-full-2p_rayls-certs/_data
+PRESENT: rayls-enygma-full-2p_shared-config | /var/lib/docker/volumes/rayls-enygma-full-2p_shared-config/_data
+PRESENT: rayls-sovereign-node-test-c356f921_privacy-node-a-data | /var/lib/docker/volumes/rayls-sovereign-node-test-c356f921_privacy-node-a-data/_data
+
+========== 5. DOCKER VOLUME SIZE ==========
+Images space usage:
+
+REPOSITORY                                                     TAG             IMAGE ID       CREATED         SIZE      SHARED SIZE   UNIQUE SIZE   CONTAINERS
+public.ecr.aws/w0k9o1t3/rayls-demo/rayls-contracts             latest          2d11c35434cb   3 months ago    3.13GB    32B           3.129GB       0
+public.ecr.aws/w0k9o1t3/rayls-demo/rayls-proof-api             latest          794e6742ac61   3 months ago    1.01GB    32B           1.015GB       0
+public.ecr.aws/w0k9o1t3/rayls-demo/rayls-governance-flagger    latest          4a931ab33c06   3 months ago    40MB      366kB         39.66MB       0
+public.ecr.aws/w0k9o1t3/rayls-demo/rayls-governance-listener   latest          b855e0444f45   3 months ago   56.7MB     366kB         56.3MB        0
+public.ecr.aws/w0k9o1t3/rayls-demo/rayls-governance-api        latest          07a2d4484be2   3 months ago   71.9MB     366kB         71.58MB       0
+public.ecr.aws/w0k9o1t3/rayls-demo/rayls-relayer               latest          5dce19f7ee2b   3 months ago   81.3MB     8.285kB       81.32MB       0
+public.ecr.aws/w0k9o1t3/rayls-demo/rayls-kos                   latest          52734b37fa92   3 months ago   87.3MB     8.285kB       87.28MB       0
+public.ecr.aws/w0k9o1t3/rayls-demo/rayls-private-network-hub   latest          a5c725388047   4 months ago   1.15GB     32B           1.152GB       0
+public.ecr.aws/w0k9o1t3/rayls-demo/rayls-nats                  latest          c534333e5589   4 months ago   40.9MB     0B            40.88MB       0
+public.ecr.aws/w0k9o1t3/rayls-demo/rayls-audit-explorer        latest          115a157b7b2d   4 months ago   309MB      0B            308.7MB       0
+public.ecr.aws/w0k9o1t3/rayls-demo/rayls-privacy-axyl          latest          375b0f88a3bd   4 months ago   250MB      0B            250MB         2
+alpine                                                         3.20            d9e853e87e55   7 months ago   12.2MB     0B            12.18MB       0
+postgres                                                       17.3-bookworm   0321e2252ebf   21 months ago 626MB       0B            626.5MB       0
+
+Containers space usage:
+
+CONTAINER ID   IMAGE                                                          COMMAND                  LOCAL VOLUMES   SIZE      CREATED       STATUS                   NAMES
+4e49c4fea44d   public.ecr.aws/w0k9o1t3/rayls-demo/rayls-privacy-axyl:latest   "/usr/local/bin/rayl…"   1               13.2MB    3 hours ago   Exited (0) 2 hours ago   rayls-sovereign-node-test-c356f921-privacy-node-a-1
+38ad53d51d41   public.ecr.aws/w0k9o1t3/rayls-demo/rayls-privacy-axyl:latest   "bash -c 'set -euo p…"   1               49.2kB    3 hours ago   Exited (0) 3 hours ago   rayls-sovereign-node-test-c356f921-privacy-node-a-init-1
+
+Local Volumes space usage:
+
+VOLUME NAME                                              LINKS     SIZE
+rayls-enygma-full-2p_rayls-certs                         0         37.02kB
+rayls-sovereign-node-test-c356f921_privacy-node-a-data   2         5.372GB
+rayls-enygma-full-2p_commit-chain-data                   0         3.179MB
+rayls-enygma-full-2p_postgres-data                       0         141.6MB
+rayls-enygma-full-2p_privacy-node-a-data                 0         5.37GB
+rayls-enygma-full-2p_shared-config                       0         684MB
+rayls-enygma-full-2p_privacy-node-b-data                 0         5.37GB
+
+Build cache usage: 0B
+
+CACHE ID   CACHE TYPE   SIZE      CREATED   LAST USED   USAGE     SHARED
+
+========== 6. CURRENT CAPACITY ==========
+--- RAM ---
+               total        used        free      shared  buff/cache   available
+Mem:           7.8Gi       2.0Gi       203Mi        66Mi       6.0Gi       5.8Gi
+Swap:             0B          0B          0B
+
+--- Docker filesystem ---
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/loop4       32G   19G   11G  64% /var/lib/docker
+
+--- /tmp filesystem ---
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdb1        44G   15G   28G  35% /tmp
+
+========== 7. IMAGE PRESENCE ==========
+Contracts image=sha256:2d11c35434cbea4e5ae606c04f91fbe7518b71c5c65973a429d466291a3b879d
+Axyl image=sha256:375b0f88a3bdcdcaeed130b369c8f5ab618a737ddbb4525693b95c7440d8f1e6
+
+========== POST-CLEANUP INSPECTION COMPLETE ==========
+READ-ONLY: no containers, images, networks, or volumes modified.
