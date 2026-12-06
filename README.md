@@ -183,6 +183,28 @@ The following are limitations, not findings that a feature or control is absent:
 
 These limits should remain visible in any later article, video, or external explanation. Do not upgrade a vendor claim into an independently verified deployment claim without new evidence.
 
+## 7. Experiments
+
+This repository records two experiments relevant to the private-EVM research question. Their evidence types must remain distinct.
+
+| Experiment | Type | Status | Scope |
+|---|---|---|---|
+| **Experiment 1 — Rayls Sovereign EVM local runtime** | Direct local runtime observation | Completed | A single Axyl `--privacy-node-only` node was initialized and checked through JSON-RPC. See [the local runtime verification record](findings/rayls-sovereign-local-runtime-verification-2026-12-06.md). |
+| **Experiment 2 — Enygma Public Testnet historical transaction and governance analysis** | Historical on-chain evidence analysis (read-only) | Main investigation complete within defined scope; limitations remain open | A 21 November 2026 historical transaction receipt, current SharedVault source comparison, proxy chronology, and scoped OwnerMultisig role review. See [Experiment 2 summary](experiments/experiment-2-enygma-historical-analysis-2026-11-28.md) and its [original source report](https://github.com/akira01111/rayls-private-transactions-research/blob/main/analysis/rayls-enygma/enygma-findings-summary-2026-11-28.md). |
+
+**Experiment 2 is not a new deployment or a live two-participant Private Network test.** Enygma Public is described by the source report as a testnet pilot on Rayls Public Chain, not a separate private-EVM blockchain. The historical analysis is included as a bounded technical case study of public observability and encrypted transaction artifacts; it must not be presented as proof of a private EVM network or production readiness.
+
+### Excluded deployment attempt — retained as recovery archive
+
+The attempted local two-participant Enygma Private Network stack did not complete its deployment or functional transfer, settlement, and auditor-visibility checks. It is **not counted as a completed experiment** in the two-experiment plan. Its failure analysis and user-authorized cleanup records remain preserved for provenance:
+
+- [Two-participant stack failure and recovery analysis](findings/rayls-enygma-two-participant-stack-recovery-analysis-2026-12-06.md)
+- [Container/network cleanup transcript](evidence/raw/experiment-2/container-network-cleanup-2026-12-06.log)
+- [Post-cleanup storage preflight transcript](evidence/raw/experiment-2/post-cleanup-storage-preflight-2026-12-06.log)
+- [Approved volume cleanup transcript](evidence/raw/experiment-2/approved-volume-cleanup-2026-12-06.log)
+
+The failed deployment attempt is retained as project history only; it is not represented as a successful result.
+
 ## 8. Repository map
 
 The active area is intentionally compact and findings-oriented:
