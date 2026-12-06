@@ -143,6 +143,10 @@ The additional source review identifies getter functions for the chain ID, admin
 
 ## 8. Supplemental Rayls Enygma two-participant stack recovery review
 
-A pinned-source analysis of the failed local two-participant stack separates the observed deployment errors from the causes that are supported by source code and those that still require runtime confirmation. The source review indicates that the missing `PRIVACY_NODE_DEPLOYMENT_PROXY_REGISTRY` required by CTS/KOS can be a downstream consequence of the contracts deployment aborting at Batch 2 before participant configuration files are written. The PostgreSQL authentication failure and the pulled-image/`PUBLIC_CHAIN_ID` discrepancy remain unresolved pending inspection of the archived runtime configuration and image digest.
+A pinned-source analysis of the failed local two-participant stack separates observed deployment errors from source-supported causes and runtime unknowns. The missing `PRIVACY_NODE_DEPLOYMENT_PROXY_REGISTRY` required by CTS/KOS is strongly consistent with the contracts deployment aborting at Batch 2 before participant configuration files are written.
+
+The PostgreSQL review found a concrete mismatch between the pinned CLI Compose service's configured development password and the database password embedded in the separately inspected contracts governance environment template. If that template is present in the pulled contracts image used by the failed stack, it could directly explain the observed password-authentication failure. The exact runtime image digest and mounted governance configuration remain to be inspected.
+
+The CLI source also has inconsistent comments about the expected contracts image generation and whether the pulled full stack requires a public chain. The actual failed run reached Batch 2 without `PUBLIC_CHAIN_ID`; the local `--public-chain` preset is a supported candidate configuration, but is not yet proven as an end-to-end fix.
 
 See [Rayls Enygma two-participant stack recovery analysis](findings/rayls-enygma-two-participant-stack-recovery-analysis-2026-12-06.md). Experiment 2 remains NOT COMPLETE; no failed-stack volumes were deleted.
