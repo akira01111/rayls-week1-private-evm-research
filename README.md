@@ -175,6 +175,7 @@ The active area is intentionally compact and findings-oriented:
 | `README.md` | Project overview, research approach, key conclusions, evidence labels, limitations, and navigation |
 | `FINDINGS.md` | Concise consolidated findings for the Week 1 question |
 | `findings/provider-adjudication.md` | Detailed reasoning behind provider classification and publication-safe treatment |
+| `findings/zksync-prividium-l1-to-l2-filtering.md` | Pinned source-code review of Bridgehub-to-Mailbox L1-to-L2 filtering, filterer controls, and separate priority-operation paths |
 | `findings/provider-adjudication.csv` | Structured provider comparison matrix |
 | `findings/claim-source-map.csv` | Mapping between planned claims and their supporting sources |
 | `findings/rayls-access-visibility-matrix.csv` | Rayls access and visibility observations, including their limits |
@@ -184,6 +185,7 @@ The active area is intentionally compact and findings-oriented:
 | `findings/rayls-public-chain-rpc-ledger.csv` | Structured record of the RPC check |
 | `findings/stage7-approved-source-observations.csv` | Reviewed Rayls source observations carried forward from Stage 7 |
 | `sources/` | Source registers supporting the adjudicated findings and historical review stages |
+| `sources/source-register-zksync-prividium-2026-12-06.csv` | Pinned era-contracts source paths, inspected locations, access status, and local SHA-256 fingerprints |
 | `archive/` | Historical research notes, stage reports, earlier matrices, templates, working publication files, and supporting records retained for provenance |
 
 ### How to navigate the research
@@ -208,3 +210,13 @@ Do not silently rewrite historical evidence records or remove unresolved limitat
 ---
 
 **Current conclusion:** the reviewed evidence supports Rayls Sovereign and ZKsync Prividium as the two leading direct private-EVM product/stack candidates in this bounded source set. Polygon CDK and Avalanche L1 are configurable frameworks; Cosmos EVM, Kotal, Besu, and Kaleido belong to different infrastructure categories. Network privacy and transaction confidentiality remain separate questions, and no named customer production deployment was independently audited in this research.
+
+## 10. Supplemental Prividium source evidence
+
+The ZKsync Prividium L1-to-L2 filterer investigation has a supplemental source review covering public getters, access modifiers, Priority Mode state, and activation/deactivation conditions. Start here:
+
+- Detailed findings and updated U01–U07 tracker: [`findings/zksync-prividium-l1-to-l2-filtering.md`](findings/zksync-prividium-l1-to-l2-filtering.md), Section 9.
+- Source register: [`sources/source-register-zksync-prividium-2026-12-06.csv`](sources/source-register-zksync-prividium-2026-12-06.csv).
+- Six pinned source snapshots: [`sources/source-snapshots/zksync-prividium/`](sources/source-snapshots/zksync-prividium/).
+
+The supplement remains source-level evidence. Do not infer live deployment configuration, role identities, active Priority Mode, or bytecode provenance from these source files alone.

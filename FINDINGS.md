@@ -81,18 +81,44 @@ The following remain unresolved and must not be relabelled as verified:
 - **Rayls:** named-deployment key custody, governance process isolation, network/API ACLs, and access to decrypted cross-Hub data.
 - **Rayls documentation:** exact `/docs/auditing` route/version discrepancy.
 - **Rayls Sovereign:** Mainnet `487` and default Devnet `2017` have not been confirmed by a runtime RPC check against a Sovereign node.
-- **ZKsync Prividium:** named deployment target/runtime/version, Proxy RPC exposure, forced L1-to-L2 transaction filtering, and data-availability/database configuration.
+- **ZKsync Prividium:** a pinned source review confirms conditional filtering on the standard Bridgehub-to-Mailbox L1-to-L2 request path. The actual filterer address and runtime state, owner/admin/governance identities, Priority Mode runtime state, named deployment target/runtime/version, Proxy RPC exposure, and data-availability/database configuration remain UNKNOWN. See the [Prividium source review](findings/zksync-prividium-l1-to-l2-filtering.md).
 - **Polygon CDK:** exact maintained private Validium implementation/release and named deployment.
 - **Avalanche L1:** named EVM chain, VM version, all validator visibility settings, allowed peers, transaction/deployer controls, and read/API exposure.
 - **EVM compatibility:** complete fork/opcode/precompile conformance for each offer.
 - **Provider coverage:** exhaustive market completeness.
 - **ISO terminology:** full ISO 22739:2024 definitions.
 
+
+### ZKsync Prividium source-code review
+
+A source review pinned to `matter-labs/era-contracts` commit
+`dff4535dec9f92c5f8a98208641f65823aee1ef1` confirms that standard
+Bridgehub L1-to-L2 requests reach a conditional Mailbox transaction-filter
+check. The check is skipped when the configured filterer address is zero.
+The reviewed Prividium filterer permits arbitrary transactions from
+whitelisted senders and applies specific deposit conditions to other senders.
+
+The review also identifies separate Gateway and service priority-operation
+paths that use `_requestL2TransactionFree()` rather than the standard
+filter-check helper. Those paths have their own source-level access
+restrictions; their existence is not evidence of a permissionless user
+bypass. Priority Mode configuration and its actual runtime state must also
+be kept separate.
+
+This is source-code evidence only. It does not establish the active
+filterer address, deployment configuration, role-holder identities,
+or runtime state of a named Prividium deployment. See the detailed
+[Prividium source review](findings/zksync-prividium-l1-to-l2-filtering.md)
+and its [source register](sources/source-register-zksync-prividium-2026-12-06.csv).
+
+
 These are evidence limitations, not proof that a provider lacks a feature, that a control is absent, or that a vulnerability exists.
 
 ## 7. Canonical evidence records
 
 - [Full provider adjudication](findings/provider-adjudication.md)
+- [ZKsync Prividium L1-to-L2 filterer source review](findings/zksync-prividium-l1-to-l2-filtering.md)
+- [ZKsync Prividium source register](sources/source-register-zksync-prividium-2026-12-06.csv)
 - [Provider adjudication matrix](findings/provider-adjudication.csv)
 - [Claim-to-source map](findings/claim-source-map.csv)
 - [Rayls access-visibility matrix](findings/rayls-access-visibility-matrix.csv)
@@ -103,3 +129,11 @@ These are evidence limitations, not proof that a provider lacks a feature, that 
 - [Source registers](sources/)
 
 No named customer production deployment was independently audited, and no production security audit or penetration test was performed.
+
+### Supplemental Prividium source review — 6 December 2026
+
+Six additional files from `matter-labs/era-contracts` were preserved and line-inspected at pinned commit `dff4535dec9f92c5f8a98208641f65823aee1ef1`. The snapshots and SHA-256 fingerprints are in [`sources/source-snapshots/zksync-prividium/`](sources/source-snapshots/zksync-prividium/) and [`sources/source-register-zksync-prividium-2026-12-06.csv`](sources/source-register-zksync-prividium-2026-12-06.csv). The detailed supplement is in [`findings/zksync-prividium-l1-to-l2-filtering.md`](findings/zksync-prividium-l1-to-l2-filtering.md), Section 9.
+
+The additional source review identifies getter functions for the chain ID, admin, Bridgehub, ChainTypeManager, transaction filterer, and settlement-layer fields; separates Priority Mode permission (`canBeActivated`) from active state (`activated`); and documents its source-level activation prerequisites, including a four-day priority-transaction expiry. It also maps the relevant access modifiers and ChainTypeManager deactivation forwarding path.
+
+**Evidence boundary:** these are source-level findings only. No named deployment, live getter value, live role holder, active Priority Mode state, or deployed-bytecode match has been established. U01, U03, and U04 are partially advanced, not closed. See report Section 9.7 for the updated tracker.
