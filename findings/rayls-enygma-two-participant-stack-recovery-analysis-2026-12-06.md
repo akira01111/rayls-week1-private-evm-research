@@ -43,7 +43,7 @@ The user-provided logs showed:
 
 The CLI also reported reuse of six existing project volumes and that the deployment was one-shot while the OpenZeppelin manifests remained present. A later retry therefore did not constitute a clean contract deployment.
 
-The logs establish the errors and container states shown above. A subsequent read-only inspection on 6 December 2026 confirmed that all 20 old stack container objects were stopped (`Exited`) and that the six project volumes still existed. No deployment, cleanup, or volume mutation was performed during that inspection.
+The logs establish the errors and container states shown above. A subsequent read-only inspection on 6 December 2026 confirmed that all 18 old Experiment 2 project container objects shown by the project-filtered inventory were stopped (`Exited`) and that the six project volumes still existed. No deployment, cleanup, or volume mutation was performed during that inspection.
 
 ## 3. Pinned CLI source review: public-chain behavior
 
@@ -180,7 +180,7 @@ The backup archive directory is on the separate `/tmp` filesystem. Its 11 GB siz
 
 The Relayer repository's developer documentation describes approximately 3 GB of memory use for its two-participant local development environment. That is contextual documentation, not a measurement of this exact CLI stack or Codespaces session.
 
-The latest read-only preflight reported 7.8 GiB total RAM, 132 MiB immediately free, and 5.8 GiB available. The distinction matters because most memory not listed as immediately free was in cache/buffers and remains available to the system. Docker's data-root filesystem had 11 GB available (`32 GB` total, `19 GB` used). The separate `/tmp` filesystem had 28 GB available (`44 GB` total, `15 GB` used). `docker system df` reported 13 images using 6.871 GB, 20 stopped containers using 24.2 MB, seven volumes using 16.94 GB, and no build cache. The six failed-stack volumes account for the old project data; the seventh volume is outside the six-volume cleanup set and must not be inferred to be safe for deletion.
+The latest read-only preflight reported 7.8 GiB total RAM, 132 MiB immediately free, and 5.8 GiB available. The distinction matters because most memory not listed as immediately free was in cache/buffers and remains available to the system. Docker's data-root filesystem had 11 GB available (`32 GB` total, `19 GB` used). The separate `/tmp` filesystem had 28 GB available (`44 GB` total, `15 GB` used). `docker system df` reported 13 images using 6.871 GB, 20 stopped containers across the Docker daemon using 24.2 MB, seven volumes using 16.94 GB, and no build cache. The project-filtered inventory listed 18 stopped containers for the old Experiment 2 stack. The six failed-stack volumes account for the old project data; the seventh volume is outside the six-volume cleanup set and must not be inferred to be safe for deletion.
 
 The previous logs do not establish OOM as the cause of the service failures. The reported exit code 137 occurred during stack shutdown and is insufficient by itself to prove an out-of-memory kill.
 
@@ -216,7 +216,7 @@ The read-only preflight has now completed. It confirmed:
 5. The old Compose file is located at `/tmp/rayls-enygma-full-2p/docker-compose.yaml`, with project working directory `/tmp/rayls-enygma-full-2p`. A full content comparison against the exact CLI-generated configuration has not yet been performed.
 6. All six backup archives passed `sha256sum -c SHA256SUMS`.
 
-The preflight confirmed that all 20 old stack container objects were stopped and that all six target volumes existed. The subsequent approved cleanup removed the old project containers and network only. Post-cleanup checks confirmed all six Experiment 2 volumes and the Experiment 1 volume remained present. No image or volume was removed.
+The preflight confirmed that all 18 old Experiment 2 project container objects listed by the project-filtered inventory were stopped and that all six target volumes existed. The subsequent approved cleanup removed the old project containers and network only. Post-cleanup checks confirmed all six Experiment 2 volumes and the Experiment 1 volume remained present. No image or volume was removed.
 
 Remaining read-only questions are the exact governance role password stored in the persistent PostgreSQL data directory, the content/configuration bundled into the pulled Contracts image at the captured digest, and whether the retained Compose configuration differs from the pinned CLI output.
 
