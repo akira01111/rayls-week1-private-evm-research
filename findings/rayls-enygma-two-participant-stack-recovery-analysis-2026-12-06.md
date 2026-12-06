@@ -6,7 +6,7 @@
 **Experiment status:** Experiment 2 NOT COMPLETE  
 **Review type:** Pinned-source analysis, initial deployment logs, and read-only inspection of the preserved failed stack
 **Latest preflight:** 6 December 2026; backup checksums and runtime configuration comparisons completed  
-**Destructive actions:** None performed; old-container/network cleanup approved by the user but not yet executed; volume deletion not approved
+**Cleanup status:** Old Experiment 2 containers and project network removed on 6 December 2026; all six Experiment 2 volumes and the Experiment 1 volume verified preserved; no volume or image deletion performed
 
 ## 1. Scope
 
@@ -199,9 +199,11 @@ The latest user-provided terminal output confirms:
 - the earlier `tar -tf` listing checks had also passed;
 - approximately 28 GB remained available on `/tmp` at the latest preflight.
 
-The latest Docker inventory showed that the stopped container objects still reference the six old volumes. No container was running, but the containers had not yet been removed. This is why the volume references remain visible and why removing only old container/network objects is the next safe cleanup step.
+On 6 December 2026, after explicit approval, the old Experiment 2 Compose project was cleaned with `docker compose down --remove-orphans` and without `-v`. The terminal output reported removal of the old stack containers and `rayls-enygma-full-2p_default` network. A post-cleanup check confirmed that no old project containers remained.
 
-No volume has been deleted. In particular, the Experiment 1 volume `rayls-sovereign-node-test-c356f921_privacy-node-a-data` remains outside the target list and must remain untouched.
+All six Experiment 2 volumes were then inspected successfully and reported as preserved. The Experiment 1 volume `rayls-sovereign-node-test-c356f921_privacy-node-a-data` was also inspected successfully and reported as preserved. Images and all checked volumes were retained. No volume was deleted.
+
+The user-provided terminal output is preserved at [`evidence/raw/experiment-2/container-network-cleanup-2026-12-06.log`](../evidence/raw/experiment-2/container-network-cleanup-2026-12-06.log). It is a transcript of the pasted terminal result; the shell-command text in the message was truncated/corrupted, so the log explicitly identifies that limitation.
 
 ## 8. Read-only preflight results and remaining checks
 
@@ -214,7 +216,7 @@ The read-only preflight has now completed. It confirmed:
 5. The old Compose file is located at `/tmp/rayls-enygma-full-2p/docker-compose.yaml`, with project working directory `/tmp/rayls-enygma-full-2p`. A full content comparison against the exact CLI-generated configuration has not yet been performed.
 6. All six backup archives passed `sha256sum -c SHA256SUMS`.
 
-The preflight also confirmed that all 20 old stack container objects were stopped and that all six target volumes still exist. The container objects still reference their corresponding volumes. No containers, networks, images, configurations, or volumes were modified by the inspection.
+The preflight confirmed that all 20 old stack container objects were stopped and that all six target volumes existed. The subsequent approved cleanup removed the old project containers and network only. Post-cleanup checks confirmed all six Experiment 2 volumes and the Experiment 1 volume remained present. No image or volume was removed.
 
 Remaining read-only questions are the exact governance role password stored in the persistent PostgreSQL data directory, the content/configuration bundled into the pulled Contracts image at the captured digest, and whether the retained Compose configuration differs from the pinned CLI output.
 
@@ -230,7 +232,7 @@ The source review supports the following cautious path:
 6. Verify the Hub and both participants, then test the A→B transfer, settlement, and auditor visibility independently.
 7. Record any unresolved or failed stage as such.
 
-The user has explicitly approved removing the old Experiment 2 container and network objects only. This cleanup has **not yet been executed**. It must use the old Compose project and configuration without the `-v` option, and must not request image removal. The six old Enygma volumes remain preserved. Deleting any of those six volumes requires separate explicit user approval. The Experiment 1 volume is excluded from any cleanup allowlist.
+The user explicitly approved removing the old Experiment 2 container and network objects only. This cleanup was executed with `docker compose down --remove-orphans` and without `-v`. The terminal output confirms the old project containers and default network were removed, while all six old Enygma volumes and the Experiment 1 volume remained present. No images or volumes were removed. Deleting any of the six old Enygma volumes still requires separate explicit user approval. The Experiment 1 volume remains excluded from any cleanup allowlist.
 
 ## 10. Source provenance
 
@@ -255,6 +257,6 @@ These component repositories were inspected at the exact source commits shown. T
 
 ---
 
-**Current finding:** the failed stack's read-only inspection confirms that the Contracts container used image digest `sha256:2d11c35434cbea4e5ae606c04f91fbe7518b71c5c65973a429d466291a3b879d` with `PUBLIC_CHAIN_ENABLED=false`; both participant configs lack the Privacy Node registry and Public Chain registry while retaining the PNH registry; and the governance DSN password does not match the stopped PostgreSQL container's configured password. The registry dependency chain is strongly supported by pinned source, while the exact original database-role password and image-to-source provenance remain unknown. All six volume backups passed SHA-256 verification. Old container/network cleanup is approved but not executed; volume deletion is not approved.
+**Current finding:** the failed stack's read-only inspection confirms that the Contracts container used image digest `sha256:2d11c35434cbea4e5ae606c04f91fbe7518b71c5c65973a429d466291a3b879d` with `PUBLIC_CHAIN_ENABLED=false`; both participant configs lack the Privacy Node registry and Public Chain registry while retaining the PNH registry; and the governance DSN password does not match the stopped PostgreSQL container's configured password. The registry dependency chain is strongly supported by pinned source, while the exact original database-role password and image-to-source provenance remain unknown. All six volume backups passed SHA-256 verification. The old Experiment 2 containers and project network have now been removed; all six associated volumes and the Experiment 1 volume remain preserved. No volume deletion has been approved or performed.
 
 **Experiment 2 status: NOT PASS / NOT COMPLETE.**
