@@ -7,7 +7,7 @@
 **Stage 8 definition commit:** `0ef95aa1218b58351fe16994d68bb066ecf9a98d`  
 **Stage 8 execution baseline HEAD:** `0ef95aa1218b58351fe16994d68bb066ecf9a98d`  
 **Stage 7:** CLOSED at documentation/source-review scope  
-**Stage 8 status:** IN_PROGRESS (8.0 baseline/status reconciliation completed; quest-rule verification pending)  
+**Stage 8 status:** IN_PROGRESS (8.0–8.3 completed; live quest-rule verification remains pending before submission)  
 **Research question:** **What is a private EVM blockchain, and who offers one?**
 
 ## 1. Purpose
@@ -78,23 +78,27 @@ The Stage 4–7 records and the 5 December 2026 synthesis establish the followin
 
 ### 8.2 — Publication-blocker review and personally checked item
 
-- Identify which unresolved points are genuinely P0 blockers to the central Week 1 answer and which can remain as explicit limitations.
-- Do not make every Stage 7 UNKNOWN a publication blocker by default.
-- Complete at least one personally checked, relevant item as required by the Week 1 handoff. Choose the check based on the exact research question and available authorized access; do not assume that three Enygma transactions are required.
-- Prefer a bounded, read-only, repeatable check. Record the question, method, exact source/endpoint or interface, timestamp, raw output or screenshot, result, and limitation.
-- Do not probe production without authorization, attempt bypasses, expose secrets, or make state-changing calls.
+- [x] Classify unresolved items as P0 submission blocker, P1 disclosure, or P2 out of scope; do not treat every UNKNOWN as a content blocker.
+- [x] Identify the user's 3 December read-only Public Chain RPC check as the bounded personally checked item for Week 1, with narrow scope and limitations explicitly stated.
+- [x] Preserve its raw response record and companion ledger without reconstructing missing request bodies or timestamps.
+- [x] Confirm no production probing, state-changing transaction, bypass attempt, or secret access was performed for this review.
+- [ ] Recheck the live quest page/form and submission requirements before 8.6; exact active source remains unavailable.
 
-**Deliverable:** a reproducible first-hand check record and a P0/non-P0 evidence-gap disposition.
+**Deliverable:** `research/stage8-publication-blocker-review-2026-12-06.md`, referencing the existing direct-observation JSON and RPC record.
+
+**8.2 disposition:** COMPLETE for blocker classification and selection of a relevant first-hand Public Chain check. Exact live quest instructions remain a P0 submission gate, not a blocker to preparing a research draft.
 
 ### 8.3 — Evidence freeze and editorial source map
 
-- Map every material article claim to a specific source, version/commit, page/section/line, or relevant explorer observation.
-- Attribute vendor statements as official claims where independent verification is absent.
-- Keep source observations and inferences accurately labelled.
-- Use links for material facts and numbers; prioritize primary sources.
-- Do not re-use evidence from the separate prior question, "How can financial institutions make private transactions on a public blockchain?", as though it answers this Week 1 question.
+- [x] Map the current planned article claims to primary documentation, pinned source revisions, and the existing personally checked observation.
+- [x] Attribute vendor statements as official claims and preserve source observations/inferences as separate evidence classes.
+- [x] Add exact source URLs, revisions/access dates, support scope, and caveats in the editorial source map.
+- [x] Exclude the separate prior question's research evidence from claims that purport to answer this Week 1 question.
+- [ ] Update the source map if the final article introduces a material claim not covered by the frozen rows.
 
-**Deliverable:** publication source map / final evidence checklist.
+**Deliverable:** `publication/medium/claim-source-map-stage8-2026-12-06.csv`.
+
+**8.3 disposition:** COMPLETE for the current planned article claim set. The source map is frozen as v1 for drafting; new material claims must be added and checked before publication.
 
 ### 8.4 — Medium article
 
@@ -182,7 +186,7 @@ Stage 8 may be marked COMPLETE only when all criteria below are satisfied:
 
 ## 9. Stage 8 status and next action
 
-**Stage 8 is IN_PROGRESS as of 6 December 2026.** Work package 8.0 is complete for repository baseline/status consistency; live quest page/deadline/submission rules remain unverified. Work package 8.1 is complete for the operational definition and provider taxonomy. The next execution step is **8.2 — Publication-blocker review and personally checked item**. Do not draft before this review and the subsequent evidence freeze.
+**Stage 8 is IN_PROGRESS as of 6 December 2026.** Work packages 8.0–8.3 are complete. The live quest page/deadline/submission rules remain unverified and must be checked before final release or submission. The next execution step is **8.4 — Medium article** using the frozen source map. Drafting is within the approved research scope; public publishing and quest submission still require separate explicit approval.
 
 ## 10. Key repository references
 
@@ -196,4 +200,4 @@ Stage 8 may be marked COMPLETE only when all criteria below are satisfied:
 - `research/corrections/stage7-review-correction-2026-12-04/STAGE7-FINAL-CLOSURE-CHECKLIST-2026-12-05.md`
 - `research/corrections/stage7-review-correction-2026-12-04/research/stage7-architecture-access-boundary-review-2026-12-03.md`
 
-**Stage 8 defined. Work has not started.**
+**Stage 8 is IN_PROGRESS. Work packages 8.0–8.3 are complete; 8.4 is next.**
