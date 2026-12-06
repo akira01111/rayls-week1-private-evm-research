@@ -115,8 +115,11 @@ Chain IDs are especially easy to misattribute when multiple networks share a pro
 |---|---:|---|
 | Sovereign Production Mainnet | `487` | Listed in Sovereign configuration documentation; not runtime-verified against a Sovereign Mainnet node |
 | Sovereign default Devnet | `2017` | Listed in Sovereign configuration documentation; not runtime-verified against a Sovereign Devnet node |
+| Local CLI `--privacy-node-only` Axyl node | `12,345` | Returned by a direct local RPC check on 6 December 2026; applies only to this local CLI profile |
 | Public Mainnet | `72,957` | Returned by the preserved Public Mainnet RPC check |
 | Public Testnet | `7,295,799` | Returned by the preserved Public Testnet RPC check |
+
+A separate local run of the pinned Rayls CLI using `--privacy-node-only` returned chain ID `12,345` from a single Axyl node at `127.0.0.1:8545`. This is a direct runtime observation of that local CLI profile, not a check of Sovereign Mainnet `487`, default Devnet `2017`, or a named customer deployment.
 
 An older Axyl `test-and-attest.sh` script paired `rpc.testnet.rayls` with chain ID `2017`, but the current Axyl repository documentation says that the attestation script is retained for historical reference and is no longer part of the active build/release flow. It is not proof of a currently operating Sovereign Testnet endpoint. A DNS failure for that historical hostname is also not proof that a network does not exist.
 
@@ -149,6 +152,20 @@ The captured responses support the identity of the two **Public Chain** endpoint
 
 See the [RPC verification report](findings/rayls-public-chain-rpc-verification.md), [raw response record](findings/rayls-public-chain-rpc-check.json), and [RPC verification ledger](findings/rayls-public-chain-rpc-ledger.csv).
 
+### Personally checked local Sovereign runtime
+
+On 6 December 2026, a single Axyl node was started locally with the pinned Rayls CLI source commit `c356f9211b168c643d8f25d26df709af7dc4dd92` and the `--privacy-node-only` mode. Its container reached `healthy`, the init container exited with code `0`, and the local RPC returned:
+
+| JSON-RPC method | Result |
+|---|---|
+| `eth_chainId` | `0x3039` = `12345` |
+| `web3_clientVersion` | `1.2.2 (d2f372990fb102c7d0725925b4b36087bd3c87f2)` |
+| `eth_blockNumber` | `0x343` = `835` |
+
+The Axyl image used was pinned by the pulled digest `sha256:375b0f88a3bdcdcaeed130b369c8f5ab618a737ddbb4525693b95c7440d8f1e6`. This observation establishes that the specific local CLI mode started and answered these RPC calls. It does not establish Mainnet or Devnet runtime identity, customer deployment configuration, privacy controls, or production readiness.
+
+See the [full local runtime verification record](findings/rayls-sovereign-local-runtime-verification-2026-12-06.md) for software provenance, environment, raw responses, reproduction commands, and limitations.
+
 ## 7. What this research does not establish
 
 The following are limitations, not findings that a feature or control is absent:
@@ -156,7 +173,7 @@ The following are limitations, not findings that a feature or control is absent:
 - No named customer production deployment for the direct private-chain candidates was independently audited.
 - Rayls named-deployment key custody, governance process isolation, network/API ACLs, and access to decrypted cross-Hub data remain unknown.
 - The exact Rayls `/docs/auditing` route/version discrepancy remains unresolved.
-- Sovereign chain IDs `487` and `2017` remain documentation-level claims until checked against an authorized Sovereign runtime.
+- The local CLI `--privacy-node-only` profile returned chain ID `12345`; this does not verify Sovereign Mainnet `487`, default Devnet `2017`, or any named customer deployment. Those two documented environment values remain unverified by runtime RPC.
 - The target/runtime and configuration of a named Prividium deployment remain unresolved, including Proxy RPC exposure, forced L1-to-L2 transaction filtering, and data-availability/database configuration.
 - Polygon's exact maintained private Validium implementation/release and a named deployment remain unverified.
 - No named Avalanche EVM L1 and complete validator configuration were inspected.
@@ -180,6 +197,7 @@ The active area is intentionally compact and findings-oriented:
 | `findings/claim-source-map.csv` | Mapping between planned claims and their supporting sources |
 | `findings/rayls-access-visibility-matrix.csv` | Rayls access and visibility observations, including their limits |
 | `findings/rayls-chain-identifiers.md` | Sovereign and Public Chain ID evidence kept separate |
+| `findings/rayls-sovereign-local-runtime-verification-2026-12-06.md` | Pinned CLI and Axyl image provenance, local node initialization, three JSON-RPC results, and test limitations |
 | `findings/rayls-public-chain-rpc-verification.md` | Method and interpretation of the Public Chain RPC check |
 | `findings/rayls-public-chain-rpc-check.json` | Preserved RPC responses |
 | `findings/rayls-public-chain-rpc-ledger.csv` | Structured record of the RPC check |

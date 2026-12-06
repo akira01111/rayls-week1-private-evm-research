@@ -57,7 +57,8 @@ The chain ID evidence is summarized in [Rayls chain ID distinctions](findings/ra
 
 The key distinction is:
 
-- Rayls Sovereign documentation lists **487** for Production Mainnet and **2017** for the default Devnet configuration. These are documentation declarations, not runtime-verified Sovereign chain IDs.
+- Rayls Sovereign documentation lists **487** for Production Mainnet and **2017** for the default Devnet configuration. These remain documentation declarations; neither value has been runtime-verified against the corresponding Mainnet or Devnet environment.
+- A separate local run of the pinned Rayls CLI using `--privacy-node-only` returned chain ID **12,345** from a single Axyl node at `127.0.0.1:8545`. This verifies that local CLI profile only. It does not verify Mainnet `487`, Devnet `2017`, or a named customer deployment.
 - The old Axyl `test-and-attest.sh` script paired `rpc.testnet.rayls` with `2017`, but the current Axyl repository documentation says the on-chain attestation script is retained for historical reference and is no longer part of the active build/release flow. It is not proof of a currently operating Sovereign Testnet endpoint.
 - The observed Rayls **Public Testnet** RPC endpoint `https://testnet-rpc.rayls.com` returns chain ID **7,295,799**. The previously captured Public Mainnet RPC check returned **72,957**. These public-chain observations do not verify Sovereign Mainnet or Devnet runtime identity.
 
@@ -80,7 +81,7 @@ The following remain unresolved and must not be relabelled as verified:
 
 - **Rayls:** named-deployment key custody, governance process isolation, network/API ACLs, and access to decrypted cross-Hub data.
 - **Rayls documentation:** exact `/docs/auditing` route/version discrepancy.
-- **Rayls Sovereign:** Mainnet `487` and default Devnet `2017` have not been confirmed by a runtime RPC check against a Sovereign node.
+- **Rayls Sovereign:** the local CLI `--privacy-node-only` profile returned chain ID `12345` in a single-node runtime check. Mainnet `487` and default Devnet `2017` remain documentation-level claims; the local result does not verify either environment or a named customer deployment.
 - **ZKsync Prividium:** a pinned source review confirms conditional filtering on the standard Bridgehub-to-Mailbox L1-to-L2 request path. The actual filterer address and runtime state, owner/admin/governance identities, Priority Mode runtime state, named deployment target/runtime/version, Proxy RPC exposure, and data-availability/database configuration remain UNKNOWN. See the [Prividium source review](findings/zksync-prividium-l1-to-l2-filtering.md).
 - **Polygon CDK:** exact maintained private Validium implementation/release and named deployment.
 - **Avalanche L1:** named EVM chain, VM version, all validator visibility settings, allowed peers, transaction/deployer controls, and read/API exposure.
@@ -124,6 +125,7 @@ These are evidence limitations, not proof that a provider lacks a feature, that 
 - [Rayls access-visibility matrix](findings/rayls-access-visibility-matrix.csv)
 - [Rayls source observations](findings/stage7-approved-source-observations.csv)
 - [Rayls Public Chain RPC report](findings/rayls-public-chain-rpc-verification.md)
+- [Rayls Sovereign local runtime verification](findings/rayls-sovereign-local-runtime-verification-2026-12-06.md)
 - [Preserved RPC responses](findings/rayls-public-chain-rpc-check.json)
 - [RPC verification ledger](findings/rayls-public-chain-rpc-ledger.csv)
 - [Source registers](sources/)
