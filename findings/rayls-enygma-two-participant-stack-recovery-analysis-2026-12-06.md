@@ -1,0 +1,229 @@
+# Rayls Enygma Two-Participant Stack — Failure Analysis and Recovery Review
+
+**Review date:** 6 December 2026 (Asia/Jakarta)  
+**Repository:** `akira01111/rayls-week1-private-evm-research`  
+**Target branch:** `findings-only-cleanup-2026-12-06`  
+**Experiment status:** Experiment 2 NOT COMPLETE  
+**Review type:** Pinned-source analysis plus previously captured local deployment logs  
+**Destructive actions:** None performed
+
+## 1. Scope
+
+This record examines the failed local Rayls Enygma two-participant stack and the proposed recovery path. The agreed experiment remains limited to:
+
+1. Participants A and B.
+2. The Private Network Hub.
+3. A transfer from A to B.
+4. Settlement verification.
+5. Auditor-visibility verification.
+
+This report does not claim that any of those Experiment 2 functions have passed. The completed single-node Sovereign EVM runtime experiment is separate and remains preserved.
+
+## 2. Observed failure record
+
+The initial stack was created under `/tmp/rayls-enygma-full-2p` with the pinned CLI binary built from Rayls CLI commit `c356f9211b168c643d8f25d26df709af7dc4dd92`.
+
+Command used:
+
+```bash
+/tmp/rayls-c356f921 init --full --members 2 --no-blockscout
+```
+
+The user-provided logs showed:
+
+| Component | Observed error | Status |
+|---|---|---|
+| Contracts | `BATCH 2: Rayls Node Dependent Contracts` failed with `PUBLIC_CHAIN_ID not set` | Deployment did not complete successfully |
+| KOS A/B | `Config.PrivateNodeDeploymentProxyRegistry required` | Restarting |
+| Private Relayer A/B | Required node-registry configuration was unavailable | Restarting |
+| Governance API / Listener / Flagger | PostgreSQL password authentication failed for user `governance` | Restarting |
+| Private Network Hub | Container reported healthy during the earlier inspection | Functional Hub workflow not tested |
+| Auditor Explorer | Container was up; functional audit visibility was not tested | Not verified |
+
+The CLI also reported reuse of six existing project volumes and that the deployment was one-shot while the OpenZeppelin manifests remained present. A later retry therefore did not constitute a clean contract deployment.
+
+The logs establish the errors and container states shown above. They do not independently establish the underlying cause of every service failure.
+
+## 3. Pinned CLI source review: public-chain behavior
+
+The CLI source at commit `c356f9211b168c643d8f25d26df709af7dc4dd92` distinguishes three separate choices:
+
+- `--full`: creates the multi-participant Hub/governance stack.
+- `--public-chain local`: explicitly configures the local Axyl public-chain preset while continuing to use pulled component images.
+- `--local`: builds selected Rayls components from source and, when no other preset is supplied, defaults to the local public chain.
+
+These options are not interchangeable.
+
+### 3.1 What the source says about the failed command
+
+In `cmd/init.go`, the pinned CLI source comments that `--full` with pulled images leaves the public chain optional. It contrasts this with `--full --local`, where the 3.0.1 source-built contract deployment requires a public chain and defaults to the in-stack local chain.
+
+The generated contracts-service configuration also sets:
+
+- `PUBLIC_CHAIN_ENABLED=false` when no public-chain preset is configured; and
+- `PUBLIC_CHAIN_RPC_URL` plus `PUBLIC_CHAIN_ID` when a public-chain preset is configured.
+
+The public-chain preset test explicitly expects the local preset to generate:
+
+- RPC URL: `http://public-chain:8845`
+- Chain ID: `7331`
+- a `public-chain` service dependency for contract deployment.
+
+### 3.2 Storage consequence of `--public-chain local`
+
+When the local preset is enabled, the pinned CLI generates a separate Axyl public-chain init/node pair and declares a separate persistent volume named `public-chain-data`.
+
+Therefore, `--public-chain local` adds a third Axyl data volume to the two participant-node volumes. It is a valid configuration path in the pinned CLI source, but it has a material storage consequence.
+
+The local public-chain volume's actual size has not yet been measured in this environment. The previous approximately 5.37 GB measurements apply to the two participant-node volumes, not to the public-chain volume.
+
+### 3.3 Unresolved version/configuration discrepancy
+
+The pinned CLI comments say that the pulled-image `:latest` contracts deployment supports the full commit-chain-only demo. However, the actual pulled-image deployment log in this experiment failed at Batch 2 with `PUBLIC_CHAIN_ID not set`.
+
+These two pieces of evidence do not align.
+
+The cause cannot be resolved from the CLI source alone. Plausible items to inspect include the actual contracts image digest, the effective Compose environment, a retained/generated Compose file, and whether the running image matched the image generation assumed by the pinned CLI comments.
+
+**Current conclusion:** adding `--public-chain local` would supply `PUBLIC_CHAIN_ID=7331` and satisfy the observed missing-variable check if the deployment follows the inspected source path. It has not yet been runtime-tested as the recovery, and it should not be described as a proven fix for the image/configuration discrepancy.
+
+## 4. Registry configuration failure: source-supported causal chain
+
+The required configuration key is:
+
+```text
+PRIVACY_NODE_DEPLOYMENT_PROXY_REGISTRY
+```
+
+The pinned CLI configures KOS to read the participant environment file from the shared `/parfin` volume, under the Rayls relayer configuration directory. The inspected Relayer CTS source maps the key to `PrivateNodeDeploymentProxyRegistry` and marks it as required.
+
+The inspected contracts deployment source establishes the following order:
+
+1. The Privacy Node deployment calls `deployRaylsNodeSystemBatch`.
+2. That batch checks `PUBLIC_CHAIN_ID` and throws `PUBLIC_CHAIN_ID not set` when the value is absent.
+3. The Privacy Node deployment emits `PRIVACY_NODE_DEPLOYMENT_PROXY_REGISTRY` in its output only after the deployment work reaches the configuration-output section.
+4. The deployment shell script first requires the per-node Hardhat deployment command to return successfully.
+5. Only after successful completion does the shell script parse the output and write the registry value into that participant's `.A.env` / `.B.env` file.
+
+This provides a strong source-supported explanation for the observed sequence:
+
+`PUBLIC_CHAIN_ID` failure → Privacy Node deployment exits unsuccessfully → registry value is not emitted/persisted into the participant config → KOS starts with a missing required registry key.
+
+The same general dependency applies to the private relayer, whose inspected config also requires a Privacy Node registry value.
+
+**Evidence classification:** STRONGLY SUPPORTED INFERENCE. The source explains how the failure can occur, but the actual archived `.A.env` and `.B.env` files have not yet been inspected. The missing key must be checked in those files before this is upgraded to a runtime-confirmed root cause.
+
+This means the KOS/Relayer registry error should not currently be classified as an independent root cause. It may be downstream of the failed contracts deployment.
+
+## 5. Governance PostgreSQL authentication failure
+
+The pinned CLI Compose source configures the shared PostgreSQL service with:
+
+- user: `governance`
+- database: `governance`
+- a fixed development password
+- persistent volume: `postgres-data`
+
+The same database service is also used for participant CTS/relayer databases. Governance services read a configuration file from the shared `/parfin` volume, written as part of the contracts/Hub deployment process.
+
+The observed error was a password-authentication failure for user `governance`. The error alone does not identify which side of the credential pair is wrong.
+
+Two plausible failure mechanisms remain:
+
+1. The reused PostgreSQL data volume contains a role password initialized by a previous stack configuration. Reusing the volume does not reinitialize the database role merely because the current Compose environment contains a password value.
+2. The governance connection string written into the shared configuration volume does not match the credentials with which the current PostgreSQL role was initialized.
+
+The current evidence does not distinguish these possibilities. The actual governance database connection string (with its password redacted), the PostgreSQL container's effective non-secret settings, and the origin/state of the reused database volume must be checked.
+
+**Evidence classification:** OBSERVED authentication failure; ROOT CAUSE UNKNOWN. Reused-volume credential drift is plausible but not yet proven.
+
+## 6. Resource feasibility
+
+Previously measured Docker data included:
+
+- Two participant Axyl data volumes at approximately 5.37 GB each.
+- The failed stack's six volumes at approximately 11.56 GB combined.
+- Approximately 11 GB of Docker free space before cleanup.
+- Approximately 7.8 GiB total VM memory and approximately 5.8 GiB available at the last recorded inspection.
+- 2 vCPU.
+
+A clean stack using `--public-chain local` would include three Axyl data volumes. If the third volume approached the measured participant-node volume size, the three Axyl volumes alone would approach 16.1 GB. This is an estimate, not a measurement of the public-chain volume.
+
+The backup archive directory is on the separate `/tmp` filesystem. Its 11 GB size does not create additional free capacity in Docker's data-root filesystem.
+
+The Relayer repository's developer documentation describes approximately 3 GB of memory use for its two-participant local development environment. That is contextual documentation, not a measurement of this exact CLI stack or Codespaces session.
+
+The previous logs do not establish OOM as the cause of the service failures. The reported exit code 137 occurred during stack shutdown and is insufficient by itself to prove an out-of-memory kill.
+
+**Current conclusion:** storage headroom is the clearest quantified risk if a third Axyl volume is enabled. RAM/CPU require monitoring, but the evidence does not justify claiming that OOM is inevitable.
+
+## 7. Backup and data-safety status
+
+The six volumes associated with the failed Enygma project were archived under:
+
+`/tmp/rayls-enygma-volume-backup-20261206/`
+
+The user-provided terminal output confirms:
+
+- all six expected project volumes were archived;
+- all six tar archives passed a `tar -tf` listing/integrity check;
+- SHA-256 hashes were generated into `SHA256SUMS`;
+- the archive directory occupied approximately 11 GB;
+- approximately 28 GB remained available on `/tmp`.
+
+The shown terminal output generated the SHA-256 manifest but did not show a subsequent `sha256sum -c SHA256SUMS` verification. That check remains pending.
+
+No volume has been deleted. In particular, the Experiment 1 volume `rayls-sovereign-node-test-c356f921_privacy-node-a-data` must remain untouched.
+
+## 8. Required read-only checks before cleanup or another deployment
+
+Before removing any volume or starting another full stack, inspect the preserved failed deployment to establish:
+
+1. Whether `PRIVACY_NODE_DEPLOYMENT_PROXY_REGISTRY` is present in each participant's `.A.env` and `.B.env` files.
+2. Whether the governance config file contains a database endpoint/user that matches the PostgreSQL configuration. Do not expose or commit the password.
+3. The exact contracts container image reference and immutable image digest used in the failed run.
+4. Whether the effective Compose environment contained `PUBLIC_CHAIN_ENABLED`, `PUBLIC_CHAIN_RPC_URL`, and `PUBLIC_CHAIN_ID`.
+5. Whether the retained Compose file or environment differed from the pinned CLI-generated defaults.
+6. Re-run `sha256sum -c SHA256SUMS` against the six backups.
+
+The first four checks should be read-only and must redact credential values. Their output should be reviewed before cleanup.
+
+## 9. Recovery decision
+
+The source review supports the following cautious path:
+
+1. Preserve the six archives and the completed Experiment 1 volume.
+2. Complete the read-only inspection in Section 8.
+3. Reconcile the pulled contracts image digest with the CLI source assumptions.
+4. If the chosen deployment requires a public chain, use an explicit, source-supported public-chain preset. The local preset supplies chain ID 7331 without requiring an external testnet key, but it adds a third Axyl data volume.
+5. Before launching, re-check Docker free space and RAM. Do not infer success from a container's `healthy` state alone.
+6. Verify the Hub and both participants, then test the A→B transfer, settlement, and auditor visibility independently.
+7. Record any unresolved or failed stage as such.
+
+No destructive cleanup is authorized by this report. Removing the six failed Enygma volumes still requires explicit user approval. The Experiment 1 volume is excluded from any cleanup allowlist.
+
+## 10. Source provenance
+
+### Pinned CLI source
+
+- [CLI initialization and flag-resolution logic — commit `c356f9211b168c643d8f25d26df709af7dc4dd92`](https://github.com/raylsnetwork/rayls-sovereign-cli/blob/c356f9211b168c643d8f25d26df709af7dc4dd92/cmd/init.go)
+- [CLI Docker Compose configuration — same commit](https://github.com/raylsnetwork/rayls-sovereign-cli/blob/c356f9211b168c643d8f25d26df709af7dc4dd92/internal/docker/docker_config.go)
+- [Local public-chain configuration test — same commit](https://github.com/raylsnetwork/rayls-sovereign-cli/blob/c356f9211b168c643d8f25d26df709af7dc4dd92/internal/docker/docker_config_publicchain_test.go)
+- [Stack volume-reuse detection — same commit](https://github.com/raylsnetwork/rayls-sovereign-cli/blob/c356f9211b168c643d8f25d26df709af7dc4dd92/internal/stacks/stack_manager.go)
+
+### Component source cross-checks
+
+These component repositories were inspected at the exact source commits shown. They provide source-level context; they are **not proof** that the containers in the failed run used images built from these commits.
+
+- [Relayer CTS config — commit `b01b427de4cfc2ac66e75eba0d5070b73a3b137c`](https://github.com/raylsnetwork/rayls-sovereign-relayer/blob/b01b427de4cfc2ac66e75eba0d5070b73a3b137c/cts/config/config.go)
+- [Private Relayer config — same commit](https://github.com/raylsnetwork/rayls-sovereign-relayer/blob/b01b427de4cfc2ac66e75eba0d5070b73a3b137c/private-relayer/config/config.go)
+- [Contracts Privacy Node deployment task — commit `ed8863885c8ed5d5d317d47a34c063907192687a`](https://github.com/raylsnetwork/rayls-sovereign-contracts/blob/ed8863885c8ed5d5d317d47a34c063907192687a/hardhat/tasks/deploy/privacy-node.ts)
+- [Contracts Batch 2 implementation — same commit](https://github.com/raylsnetwork/rayls-sovereign-contracts/blob/ed8863885c8ed5d5d317d47a34c063907192687a/hardhat/tasks/deploy/privacy-node-batches.ts)
+- [Contracts deployment shell orchestration — same commit](https://github.com/raylsnetwork/rayls-sovereign-contracts/blob/ed8863885c8ed5d5d317d47a34c063907192687a/docker/dev/deploy_contracts.sh)
+- [Relayer local-development resource note — commit `b01b427de4cfc2ac66e75eba0d5070b73a3b137c`](https://github.com/raylsnetwork/rayls-sovereign-relayer/blob/b01b427de4cfc2ac66e75eba0d5070b73a3b137c/docs/dev/README.md)
+
+---
+
+**Current finding:** the missing Privacy Node registry required by KOS/Relayer is strongly consistent with the upstream contracts deployment aborting before the participant environment files are written. The PostgreSQL authentication failure and the mismatch between the observed contracts runtime and the pinned CLI's expected pulled-image behavior remain unresolved pending read-only inspection of the preserved stack state.
+
+**Experiment 2 status: NOT PASS / NOT COMPLETE.**
