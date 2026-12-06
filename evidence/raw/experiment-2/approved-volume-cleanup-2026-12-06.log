@@ -1,0 +1,75 @@
+# User-provided terminal output transcript
+# Approved deletion of exactly six failed Experiment 2 Docker volumes
+# Date: 6 December 2026 (Asia/Jakarta)
+# Source: terminal output pasted by the user in the project conversation.
+# Note: pasted shell-command text was truncated/corrupted; output is preserved below.
+# Sensitive values: none shown.
+# Experiment 1 volume is explicitly excluded.
+
+========== 1. VERIFY BACKUPS ==========
+/tmp/rayls-enygma-volume-backup-20261206/rayls-enygma-full-2p_commit-chain-data.tar: OK
+/tmp/rayls-enygma-volume-backup-20261206/rayls-enygma-full-2p_postgres-data.tar: OK
+/tmp/rayls-enygma-volume-backup-20261206/rayls-enygma-full-2p_privacy-node-a-data.tar: OK
+/tmp/rayls-enygma-volume-backup-20261206/rayls-enygma-full-2p_privacy-node-b-data.tar: OK
+/tmp/rayls-enygma-volume-backup-20261206/rayls-enygma-full-2p_rayls-certs.tar: OK
+/tmp/rayls-enygma-volume-backup-20261206/rayls-enygma-full-2p_shared-config.tar: OK
+BACKUP VERIFIED: rayls-enygma-full-2p_commit-chain-data
+BACKUP VERIFIED: rayls-enygma-full-2p_postgres-data
+BACKUP VERIFIED: rayls-enygma-full-2p_privacy-node-a-data
+BACKUP VERIFIED: rayls-enygma-full-2p_privacy-node-b-data
+BACKUP VERIFIED: rayls-enygma-full-2p_rayls-certs
+BACKUP VERIFIED: rayls-enygma-full-2p_shared-config
+
+========== 2. VERIFY EXPERIMENT 1 EXCLUSION ==========
+PRESERVED: rayls-sovereign-node-test-c356f921_privacy-node-a-data
+
+========== 3. VERIFY EXACT VOLUME OWNERSHIP ==========
+VERIFIED: rayls-enygma-full-2p_commit-chain-data
+VERIFIED: rayls-enygma-full-2p_postgres-data
+VERIFIED: rayls-enygma-full-2p_privacy-node-a-data
+VERIFIED: rayls-enygma-full-2p_privacy-node-b-data
+VERIFIED: rayls-enygma-full-2p_rayls-certs
+VERIFIED: rayls-enygma-full-2p_shared-config
+
+========== 4. CHECK ALL CONTAINER REFERENCES ==========
+PASS: no container references the six target volumes.
+
+========== 5. DELETE ONLY SIX APPROVED VOLUMES ==========
+rayls-enygma-full-2p_commit-chain-data
+rayls-enygma-full-2p_postgres-data
+rayls-enygma-full-2p_privacy-node-a-data
+rayls-enygma-full-2p_privacy-node-b-data
+rayls-enygma-full-2p_rayls-certs
+rayls-enygma-full-2p_shared-config
+
+========== 6. VERIFY DELETION AND PRESERVATION ==========
+REMOVED: rayls-enygma-full-2p_commit-chain-data
+REMOVED: rayls-enygma-full-2p_postgres-data
+REMOVED: rayls-enygma-full-2p_privacy-node-a-data
+REMOVED: rayls-enygma-full-2p_privacy-node-b-data
+REMOVED: rayls-enygma-full-2p_rayls-certs
+REMOVED: rayls-enygma-full-2p_shared-config
+PRESERVED: rayls-sovereign-node-test-c356f921_privacy-node-a-data
+
+========== 7. VERIFY BACKUPS AGAIN ==========
+/tmp/rayls-enygma-volume-backup-20261206/rayls-enygma-full-2p_commit-chain-data.tar: OK
+/tmp/rayls-enygma-volume-backup-20261206/rayls-enygma-full-2p_postgres-data.tar: OK
+/tmp/rayls-enygma-volume-backup-20261206/rayls-enygma-full-2p_privacy-node-a-data.tar: OK
+/tmp/rayls-enygma-volume-backup-20261206/rayls-enygma-full-2p_privacy-node-b-data.tar: OK
+/tmp/rayls-enygma-volume-backup-20261206/rayls-enygma-full-2p_rayls-certs.tar: OK
+/tmp/rayls-enygma-volume-backup-20261206/rayls-enygma-full-2p_shared-config.tar: OK
+
+========== 8. CHECK RECOVERED CAPACITY ==========
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/loop4       32G   18G   12G  61% /var/lib/docker
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          13        1         6.871GB   6.621GB (96%)
+Containers      2         0         13.3MB    13.3MB (100%)
+Local Volumes   1         1         5.372GB   0B (0%)
+Build Cache     0B
+
+========== CLEANUP VERIFIED ==========
+Exactly six approved Experiment 2 volumes removed.
+Experiment 1 volume preserved.
+Backup archives preserved and checksums verified.
+No image pruning or volume pruning performed.
