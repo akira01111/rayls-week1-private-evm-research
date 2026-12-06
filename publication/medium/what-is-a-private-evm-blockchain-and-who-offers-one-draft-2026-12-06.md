@@ -73,7 +73,7 @@ Transaction submission and contract deployment are separate controls again. Aval
 
 [**Kaleido**](https://www.kaleido.io/product/permissioned-chains) is a managed blockchain platform that lists Besu among its supported protocols. It can help provision and operate permissioned networks, but it is a platform rather than one specific EVM ledger.
 
-Some adjacent technologies should not be counted as direct private-EVM offers under the criteria used here. The inspected CloudWalk Stratus README describes an EVM-compatible ledger but says the project is not aiming to be a blockchain. Hyperledger Indy-Besu describes a public permissioned EVM-compatible network. The ev-reth integration's contract-deployment allowlist does not establish a bounded network-membership boundary.
+Some adjacent technologies should not be counted as direct private-EVM offers under the criteria used here. The inspected [CloudWalk Stratus README](https://github.com/cloudwalk/stratus/blob/bae42d486176fdff3046e48de1dab2eef2da1045/README.md) describes an EVM-compatible ledger but says the project is not aiming to be a blockchain. [Hyperledger Indy-Besu's README](https://github.com/hyperledger-indy/indy-besu/blob/543ec573921a236e8e9e8a6e850dd650c19b0522/README.md) describes a public permissioned EVM-compatible network. The [ev-reth integration](https://github.com/evstack/ev-reth/blob/155538ed6c2e7af937cd1054755ac7976c6e0a2b/README.md)'s contract-deployment allowlist does not establish a bounded network-membership boundary.
 
 ## One first-hand check, and what it does not prove
 
