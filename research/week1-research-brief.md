@@ -53,6 +53,6 @@ Prior research titled “How can financial institutions make private transaction
 - **Personally checked technical item:** not yet selected or recorded for the Week 1 publication requirement.
 - **Medium article:** not started; publication gate remains open.
 - **YouTube deliverable:** planned but not started; publication gate remains open.
-- **Stage 8:** DEFINED_NOT_STARTED as of 6 December 2026. Its scope and exit criteria are in `research/stage8-research-finalization-and-publication-plan-2026-12-06.md`.
+- **Stage 8:** IN_PROGRESS as of 6 December 2026. Work package 8.0 baseline/status reconciliation is complete; live quest terms remain unverified because no indexable active quest page was located. The scope and exit criteria are in `research/stage8-research-finalization-and-publication-plan-2026-12-06.md`, with the baseline record in `research/stage8-baseline-and-consistency-check-2026-12-06.md`.
 
 This status update supersedes the earlier preliminary status bullets above; it does not rewrite the historical findings in the dated Stage 4–7 records.

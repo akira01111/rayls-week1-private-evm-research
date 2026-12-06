@@ -5,7 +5,7 @@
 **Repository:** `akira01111/rayls-week1-private-evm-research`  
 **Research snapshot:** 5 December 2026 (Asia/Jakarta)  
 **Target branch:** `stage7-correction-integration-2026-12-04`  
-**Status (6 December 2026):** Stages 4–7 research records and the Week 1 synthesis are documented. Stage 7 is **CLOSED** at documentation/source-review scope. Stage 8 is **DEFINED_NOT_STARTED** under the approved project plan; Medium and YouTube drafts have not started.
+**Status (6 December 2026):** Stages 4–7 research records and the Week 1 synthesis are documented. Stage 7 is **CLOSED** at documentation/source-review scope. Stage 8 is **IN_PROGRESS**; baseline/status reconciliation (8.0) is complete, with live quest requirements still unverified. Medium and YouTube drafts have not started.
 
 ## Purpose
 
@@ -93,7 +93,7 @@ The file `research/provider-qualification-matrix.csv` is an early handoff/scaffo
 - [x] Week 1 research synthesis and provider comparison prepared.
 - [x] Supplemental GitHub discovery and pinned-source review added on 5 December 2026.
 - [x] Stage 7 formally closed on 5 December 2026 at documentation/source-review scope.
-- [ ] Stage 8 started (defined on 6 December 2026; work has not started).
+- [x] Stage 8 started on 6 December 2026; work package 8.0 baseline/status reconciliation completed, with quest rules awaiting a verifiable live source.
 - [ ] Medium article drafted and reviewed.
 - [ ] YouTube/video deliverable prepared.
 

@@ -4,9 +4,10 @@
 **Project:** Rayls Deep Answer — Week 1  
 **Repository:** `akira01111/rayls-week1-private-evm-research`  
 **Working branch:** `stage7-correction-integration-2026-12-04`  
-**Baseline HEAD:** `40c03ed8bbb58f16c3c0453ee38b5cd0487e4069`  
+**Stage 8 definition commit:** `0ef95aa1218b58351fe16994d68bb066ecf9a98d`  
+**Stage 8 execution baseline HEAD:** `0ef95aa1218b58351fe16994d68bb066ecf9a98d`  
 **Stage 7:** CLOSED at documentation/source-review scope  
-**Stage 8 status:** DEFINED_NOT_STARTED  
+**Stage 8 status:** IN_PROGRESS (8.0 baseline/status reconciliation completed; quest-rule verification pending)  
 **Research question:** **What is a private EVM blockchain, and who offers one?**
 
 ## 1. Purpose
@@ -51,13 +52,16 @@ The Stage 4–7 records and the 5 December 2026 synthesis establish the followin
 
 ### 8.0 — Baseline and documentation consistency
 
-- Keep the target branch and baseline commit explicit.
-- Reconcile current status references so the repository does not describe Stage 7 as OPEN after its closure.
-- Preserve dated records as historical records; annotate their status at the time rather than silently changing old technical findings.
-- Confirm the live quest deadline, format, and submission requirements before relying on the handoff's stated close time of 6 December 2026, 23:59 UTC.
-- Maintain a clear record of any file changed and why.
+- [x] Verify the target branch, baseline HEAD, and repository tree.
+- [x] Reconcile current README and Week 1 brief status to show Stage 7 CLOSED and Stage 8 IN_PROGRESS.
+- [x] Preserve dated Stage 7 addenda and correction records as historical evidence; do not silently rewrite their technical findings.
+- [x] Record the historical OPEN/HELD wording in pre-sign-off addenda as superseded by the 5 December closure record.
+- [ ] Verify the live quest deadline, format, and submission requirements. Public search did not locate an indexable active quest page; the handoff's stated close time of 6 December 2026, 23:59 UTC remains **UNVERIFIED** pending the exact live quest URL or authorized dashboard view.
+- [x] Record the baseline review, findings, and file changes.
 
-**Deliverable:** updated project status/README and this Stage 8 plan.
+**Deliverables:** updated project status/README, this Stage 8 plan, and the Stage 8 baseline/consistency report.
+
+**8.0 disposition:** COMPLETE for repository baseline and status consistency; external quest-rule verification remains pending and is a mandatory pre-submission check.
 
 ### 8.1 — Final research adjudication
 
@@ -176,9 +180,9 @@ Stage 8 may be marked COMPLETE only when all criteria below are satisfied:
 
 ## 9. Stage 8 status and next action
 
-**Stage 8 is DEFINED_NOT_STARTED as of 6 December 2026.** Defining the scope does not mean the research, drafting, recording, publication, or submission has begun.
+**Stage 8 is IN_PROGRESS as of 6 December 2026.** Work package 8.0 has completed repository baseline and status consistency work. The live quest page/deadline/submission rules are still unverified and must be checked before publication or submission.
 
-The first execution step when the user authorizes work is **8.0 — Baseline and documentation consistency**, followed by 8.1. Do not jump directly into drafting the article before the publication-blocker review and evidence freeze.
+The next execution step is **8.1 — Final research adjudication**. Do not jump directly into drafting the article before the publication-blocker review and evidence freeze.
 
 ## 10. Key repository references
 
