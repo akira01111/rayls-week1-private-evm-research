@@ -143,10 +143,18 @@ The additional source review identifies getter functions for the chain ID, admin
 
 ## 8. Supplemental Rayls Enygma two-participant stack recovery review
 
-A pinned-source analysis of the failed local two-participant stack separates observed deployment errors from source-supported causes and runtime unknowns. The missing `PRIVACY_NODE_DEPLOYMENT_PROXY_REGISTRY` required by CTS/KOS is strongly consistent with the contracts deployment aborting at Batch 2 before participant configuration files are written.
+The read-only preflight of the preserved failed stack now confirms the following runtime facts:
 
-The PostgreSQL review found a concrete mismatch between the pinned CLI Compose service's configured development password and the database password embedded in the separately inspected contracts governance environment template. If that template is present in the pulled contracts image used by the failed stack, it could directly explain the observed password-authentication failure. The exact runtime image digest and mounted governance configuration remain to be inspected.
+- All 20 old Experiment 2 container objects were stopped; none was running.
+- All six old project volumes still exist and are still referenced by the stopped containers.
+- All six backup archives passed `sha256sum -c SHA256SUMS`.
+- The failed Contracts container used image digest `sha256:2d11c35434cbea4e5ae606c04f91fbe7518b71c5c65973a429d466291a3b879d` and reported `PUBLIC_CHAIN_ENABLED=false`.
+- Both participant configurations are missing `PRIVACY_NODE_DEPLOYMENT_PROXY_REGISTRY` and `PUBLIC_CHAIN_DEPLOYMENT_PROXY_REGISTRY`, while `PNH_DEPLOYMENT_PROXY_REGISTRY` is set.
+- The governance DSN identifies user `governance`, host `postgres`, and database `governance`; its redacted password does not match the stopped PostgreSQL container's configured `POSTGRES_PASSWORD`.
+- Docker storage had 11 GB available, while the separate `/tmp` filesystem had 28 GB available. The VM reported 5.8 GiB memory available.
 
-The CLI source also has inconsistent comments about the expected contracts image generation and whether the pulled full stack requires a public chain. The actual failed run reached Batch 2 without `PUBLIC_CHAIN_ID`; the local `--public-chain` preset is a supported candidate configuration, but is not yet proven as an end-to-end fix.
+The missing Privacy Node registry is observed in both participant configs. The pinned Contracts deployment sequence makes it a strongly supported inference that the missing registry is downstream of the Batch 2 abort, but the causal link is not independently proven. The DSN-to-container-environment password mismatch is now directly observed; the password stored for the existing PostgreSQL role remains unknown because the persistent data directory may have been initialized earlier. The captured image digest is known, but its exact source-build provenance and packaged governance template have not been established.
 
-See [Rayls Enygma two-participant stack recovery analysis](findings/rayls-enygma-two-participant-stack-recovery-analysis-2026-12-06.md). Experiment 2 remains NOT COMPLETE; no failed-stack volumes were deleted.
+The pinned CLI source supports `--public-chain local` as a candidate configuration for chain ID 7331 and the in-stack RPC endpoint. It also adds a third Axyl node and data volume. This is not yet a verified end-to-end recovery fix, and Docker disk capacity must be rechecked before deployment.
+
+See [Rayls Enygma two-participant stack recovery analysis](findings/rayls-enygma-two-participant-stack-recovery-analysis-2026-12-06.md). Experiment 2 remains NOT COMPLETE. The user has approved removal of the old Experiment 2 containers and network only; this has not yet been executed. No volume deletion has been approved, and the Experiment 1 volume remains excluded.
