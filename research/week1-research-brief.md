@@ -51,8 +51,8 @@ Prior research titled “How can financial institutions make private transaction
 - **Provider synthesis:** the 5 December research synthesis and supplemental provider discovery are available. Direct product/stack candidates in the reviewed evidence remain Rayls Sovereign and ZKsync Prividium Ledger; other offers retain their distinct framework, tooling, client, or managed-platform classifications.
 - **Residual UNKNOWNs:** ST7-R16, ST7-R17, ST7-P05, and ST7-PC05 remain unresolved. They are not converted to PASS and are not automatically publication blockers if accurately scoped and disclosed.
 - **Personally checked technical item:** not yet selected or recorded for the Week 1 publication requirement.
-- **Medium article:** not started; publication gate remains open.
-- **YouTube deliverable:** planned but not started; publication gate remains open.
+- **Medium article:** draft v1 created on 6 December 2026 and internally source-checked; user editorial review is pending. Not published or submitted.
+- **YouTube deliverable:** planned but not started; gated on review of the Medium draft and current quest requirements.
 - **Stage 8:** IN_PROGRESS as of 6 December 2026. Work package 8.0 baseline/status reconciliation is complete; live quest terms remain unverified because no indexable active quest page was located. The scope and exit criteria are in `research/stage8-research-finalization-and-publication-plan-2026-12-06.md`, with the baseline record in `research/stage8-baseline-and-consistency-check-2026-12-06.md`.
 
 This status update supersedes the earlier preliminary status bullets above; it does not rewrite the historical findings in the dated Stage 4–7 records.

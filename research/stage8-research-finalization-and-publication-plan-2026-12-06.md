@@ -7,7 +7,7 @@
 **Stage 8 definition commit:** `0ef95aa1218b58351fe16994d68bb066ecf9a98d`  
 **Stage 8 execution baseline HEAD:** `0ef95aa1218b58351fe16994d68bb066ecf9a98d`  
 **Stage 7:** CLOSED at documentation/source-review scope  
-**Stage 8 status:** IN_PROGRESS (8.0–8.3 completed; live quest-rule verification remains pending before submission)  
+**Stage 8 status:** IN_PROGRESS (8.0–8.3 complete; 8.4 Medium draft v1 created and internally source-checked; user review pending; live quest-rule verification remains open)  
 **Research question:** **What is a private EVM blockchain, and who offers one?**
 
 ## 1. Purpose
@@ -102,15 +102,18 @@ The Stage 4–7 records and the 5 December 2026 synthesis establish the followin
 
 ### 8.4 — Medium article
 
-- Draft under the exact locked title.
-- Make the first two sentences directly answer the question.
-- Use concise, reader-facing investigative narrative, not a dump of the repository.
-- Include the provider-type distinctions and only the strongest relevant evidence.
-- Preserve uncertainty and explicit evidence boundaries.
-- Apply the quest restrictions: no anonymity/untraceability/mixer framing, no token-price/buying/yield/APY/airdrop claims, no roadmap items described as live, no unsupported production or security claims, and no copying vendor pages or community articles.
-- Complete an independent fact-check against the frozen source map.
+- [x] Draft v1 created under the exact locked title.
+- [x] First two sentences directly answer both the definition and provider portions of the question.
+- [x] Use a reader-facing investigative narrative rather than reproducing the research repository.
+- [x] Include the provider-type distinctions and strongest relevant evidence.
+- [x] Preserve uncertainty, deployment caveats and explicit evidence boundaries.
+- [x] Apply the editorial guardrails: no anonymity/untraceability/mixer framing, no token-price/buying/yield/APY/airdrop claims, no roadmap items described as live, no unsupported production/security claims, and no copying vendor pages or community articles.
+- [x] Conduct an internal claim-to-source review against the 28-row source map; correct the Auditor Explorer/API access wording and explicitly identify Enygma Public as a testnet pilot.
+- [ ] Incorporate user editorial review and any requested corrections before calling the draft final.
 
-**Deliverable:** complete Medium draft plus its citations/source list.
+**Deliverables:** `publication/medium/what-is-a-private-evm-blockchain-and-who-offers-one-draft-2026-12-06.md`, `publication/medium/claim-source-map-stage8-2026-12-06.csv`, and `research/stage8-medium-draft-fact-check-2026-12-06.md`.
+
+**8.4 disposition:** DRAFT V1 CREATED; internal source QA PASS WITH LIMITATIONS; user editorial review remains pending. The draft is not published or submitted.
 
 ### 8.5 — YouTube companion
 
@@ -186,7 +189,7 @@ Stage 8 may be marked COMPLETE only when all criteria below are satisfied:
 
 ## 9. Stage 8 status and next action
 
-**Stage 8 is IN_PROGRESS as of 6 December 2026.** Work packages 8.0–8.3 are complete. The live quest page/deadline/submission rules remain unverified and must be checked before final release or submission. The next execution step is **8.4 — Medium article** using the frozen source map. Drafting is within the approved research scope; public publishing and quest submission still require separate explicit approval.
+**Stage 8 is IN_PROGRESS as of 6 December 2026.** Work packages 8.0–8.3 are complete. A Medium draft v1 has been created and internally source-checked under 8.4; user editorial review is pending. The next immediate action is to review the draft, then proceed to **8.5 — YouTube companion** after the article/evidence review. The live quest page/deadline/submission rules remain unverified and must be checked before final release or submission. Public publishing and quest submission still require separate explicit approval.
 
 ## 10. Key repository references
 
