@@ -1,9 +1,4 @@
-# Rayls Deep Answer — Week 1 Research
-
-**Research question:** What is a private EVM blockchain, and who offers one?  
-**Research review date:** 6 December 2026 (Asia/Jakarta)  
-**Repository:** `akira01111/rayls-week1-private-evm-research`  
-**Research status:** Findings adjudicated for the reviewed source set; deployment-specific and market-coverage limitations remain open.
+What is a private EVM blockchain, and who offers one?  
 
 ---
 
